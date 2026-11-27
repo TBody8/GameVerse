@@ -1,17 +1,18 @@
 import { useBridges } from './hooks/useBridges'
+import { type Difficulty } from '@/types/game'
 import Board from './components/Board'
 import GameHeaderWidget from '@/components/game-shared/GameHeader'
 import DifficultySelector from '@/components/game-shared/DifficultySelector'
 import VictoryScreen from '@/components/game-shared/VictoryScreen'
 import GameInfoModal from '@/components/game-shared/GameInfoModal'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePageTransition } from '@/components/layout/PageTransitionWrapper'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 
 export default function Bridges() {
   useLingui() // Suscripción activa al cambio de idioma
-  const { state, selectIsland, setDifficulty, nextPuzzle, resetPuzzle, applyHint, saveProgress, clearProgress } = useBridges('easy')
+  const { state, selectIsland, toggleBridge, setDifficulty, nextPuzzle, resetPuzzle, applyHint, saveProgress, clearProgress } = useBridges('easy')
   const [showVictory, setShowVictory] = useState(false)
   const [showInfo, setShowInfo] = useState(false)
   const { navigateWithTransition } = usePageTransition()
@@ -42,32 +43,48 @@ export default function Bridges() {
     }
   ]
 
-  // FIX: Eliminar showVictory del array de dependencias para evitar el bucle infinito
   useEffect(() => {
-    if (state.isVictory) {
-      const t = setTimeout(() => setShowVictory(true), 500)
-      return () => clearTimeout(t)
-    } else {
-      setShowVictory(false)
-    }
+    if (!state.isVictory) return
+    const timer = setTimeout(() => setShowVictory(true), 500)
+    return () => clearTimeout(timer)
   }, [state.isVictory])
 
-  const handleBack = () => {
+  const handleDifficultyChange = (diff: Difficulty) => {
+    setShowVictory(false)
+    setDifficulty(diff)
+  }
+
+  const handleReset = () => {
+    setShowVictory(false)
+    resetPuzzle()
+  }
+
+  const handleNext = () => {
+    setShowVictory(false)
+    nextPuzzle()
+  }
+
+  const handleBack = useCallback(() => {
     if (state.moves > 0 && !state.isVictory) {
       saveProgress()
     } else if (state.isVictory || state.moves === 0) {
       clearProgress()
     }
     navigateWithTransition('/')
-  }
+  }, [state.moves, state.isVictory, saveProgress, clearProgress, navigateWithTransition])
+
+  const handleBackRef = useRef(handleBack)
+  useEffect(() => {
+    handleBackRef.current = handleBack
+  }, [handleBack])
 
   useEffect(() => {
     const onGlobalExitRequest = () => {
-      handleBack()
+      handleBackRef.current()
     }
     window.addEventListener('request-game-exit', onGlobalExitRequest)
     return () => window.removeEventListener('request-game-exit', onGlobalExitRequest)
-  }, [state.isVictory, state.moves, state.difficulty])
+  }, [])
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', gap: 'var(--space-6)', position: 'relative' }}>
@@ -79,8 +96,8 @@ export default function Bridges() {
           state.difficulty === 'hard' ? t`Difícil` : t`Experto`
         }
         time={state.time}
-        onReset={resetPuzzle}
-        onNext={nextPuzzle}
+        onReset={handleReset}
+        onNext={handleNext}
         onBack={handleBack}
         onHint={applyHint}
         onInfo={() => setShowInfo(true)}
@@ -88,25 +105,18 @@ export default function Bridges() {
 
       <DifficultySelector
         current={state.difficulty}
-        onChange={(diff) => {
-          if (state.moves > 0 && !state.isVictory) {
-            saveProgress()
-          } else if (state.isVictory || state.moves === 0) {
-            clearProgress()
-          }
-          setShowVictory(false)
-          setDifficulty(diff)
-        }}
+        onChange={handleDifficultyChange}
         labels={{ easy: '5x5', medium: '7x7', hard: '10x10', expert: '13x13' }}
       />
 
-      <Board 
-        puzzle={state.puzzle} 
-        bridges={state.bridges} 
-        validation={state.validation} 
+      <Board
+        puzzle={state.puzzle}
+        bridges={state.bridges}
+        validation={state.validation}
         hintedIslandId={state.hintedIslandId}
         selectedIslandId={state.selectedIslandId}
         onSelectIsland={selectIsland}
+        onToggleBridge={toggleBridge}
       />
 
       <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', textAlign: 'center', maxWidth: '48ch', lineHeight: 1.5 }}>
@@ -121,13 +131,13 @@ export default function Bridges() {
         />
       )}
 
-      {showVictory && (
-        <VictoryScreen 
-          time={state.time} 
-          onNext={nextPuzzle} 
-          onReset={resetPuzzle} 
-          gameId="bridges" 
-          difficulty={state.difficulty} 
+      {state.isVictory && showVictory && (
+        <VictoryScreen
+          time={state.time}
+          onNext={handleNext}
+          onReset={handleReset}
+          gameId="bridges"
+          difficulty={state.difficulty}
         />
       )}
     </div>

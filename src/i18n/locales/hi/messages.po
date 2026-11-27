@@ -13,159 +13,338 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/games/kakuro/Kakuro.tsx:205
+#: src/games/sudoku/Sudoku.tsx:54
+msgid "¡Cuidado! Si introduces un número incorrecto (que no coincide con la solución lógica única), perderás 1 vida."
+msgstr "सावधान! यदि आप गलत संख्या दर्ज करते हैं (जो अद्वितीय तार्किक समाधान से मेल नहीं खाती), तो आप 1 जीवन खो देंगे।"
+
+#: src/games/slitherlink/Slitherlink.tsx:255
+msgid "¡Felicidades! Has cerrado el cercado con un bucle láser perfecto."
+msgstr "बधाई हो! आपने एक सटीक लेज़र लूप के साथ घेरा पूरा कर लिया है।"
+
+#: src/games/sudoku/Sudoku.tsx:389
+msgid "¡Felicidades! Has completado el Sudoku con una precisión matemática perfecta."
+msgstr "बधाई हो! आपने सटीक गणितीय शुद्धता के साथ सुडोकू पूरा कर लिया है।"
+
+#: src/games/minesweeper/Minesweeper.tsx:246
+msgid "¡Felicidades! Has desactivado y despejado la cuadrícula de minas de forma segura."
+msgstr "बधाई हो! आपने बारूदी सुरंगों के ग्रिड को सुरक्षित रूप से निष्क्रिय और साफ़ कर दिया है।"
+
+#: src/games/minesweeper/Minesweeper.tsx:52
+msgid "¡Garantía GameVerse! Tu primer movimiento en el tablero nunca tocará una mina y abrirá siempre una zona despejada segura para iniciar tu partida fluidamente."
+msgstr "GameVerse गारंटी! बोर्ड पर आपकी पहली चाल कभी माइन पर नहीं पड़ेगी और खेल को सहजता से शुरू करने के लिए हमेशा एक सुरक्षित क्षेत्र खोलेगी।"
+
+#: src/games/kakuro/Kakuro.tsx:208
 msgid "¡Has completado el Kakuro correctamente!"
-msgstr ""
+msgstr "आपने काकुरो सही ढंग से पूरा कर लिया है!"
 
-#: src/pages/HomePage.tsx:241
+#: src/components/game-shared/VictoryScreen.tsx:158
+msgid "¡Has completado el puzzle con éxito!"
+msgstr "आपने पहेली सफलतापूर्वक पूरी कर ली है!"
+
+#: src/games/battleships/Battleships.tsx:234
+msgid "¡La flota enemiga ha sido completamente hundida!"
+msgstr "दुश्मन का बेड़ा पूरी तरह डूब गया है!"
+
+#: src/games/minesweeper/Minesweeper.tsx:65
+msgid "¡Para profesionales! Si ya has revelado un número y colocas a su alrededor la cantidad exacta de banderas correspondientes, toca el número para revelar automáticamente todas las celdas tapadas restantes de ese vecindario."
+msgstr "प्रो टिप! जब आप कोई संख्या खोल लें और उसके चारों ओर उतने ही झंडे लगा दें, तो उस संख्या पर टैप करके आसपास की बाकी सभी बंद कोशिकाओं को अपने आप खोलें।"
+
+#: src/games/sudoku/Sudoku.tsx:451
+msgid "[ CONSOLA BLOQUEADA ]"
+msgstr "[ कंसोल लॉक ]"
+
+#: src/games/minesweeper/Minesweeper.tsx:308
+msgid "[ DETONACIÓN DETECTADA ]"
+msgstr "[ विस्फोट का पता चला ]"
+
+#: src/components/layout/Footer.tsx:20
+msgid "[ DEVICE STATUS: 100% OFFLINE ]"
+msgstr "[ डिवाइस स्थिति: 100% ऑफ़लाइन ]"
+
+#: src/components/game-shared/GameHeader.tsx:93
+msgid "[ DIFICULTAD: {difficultyLabel} ]"
+msgstr "[ कठिनाई: {difficultyLabel} ]"
+
+#: src/components/game-shared/GameInfoModal.tsx:92
+msgid "[ INFO: {formattedGameName} ]"
+msgstr "[ जानकारी: {formattedGameName} ]"
+
+#: src/games/registry.ts:34
+msgid "[ PRÓXIMAMENTE ]"
+msgstr "[ जल्द आ रहा है ]"
+
+#: src/components/game-shared/VictoryScreen.tsx:148
+msgid "[ PUZZLE COMPLETADO ]"
+msgstr "[ पहेली पूरी हुई ]"
+
+#: src/components/layout/PageLayout.tsx:138
+msgid "[ TOCA PARA ENCENDER ]"
+msgstr "[ चालू करने के लिए टैप करें ]"
+
+#: src/pages/HomePage.tsx:269
 msgid "[DATOS ENCRIPTADOS] CONTENIDO DEL CARTUCHO RESTRINGIDO. SE REQUIERE AUTORIZACIÓN DE NIVEL 4."
-msgstr ""
+msgstr "[एन्क्रिप्टेड डेटा] कार्ट्रिज सामग्री प्रतिबंधित है। स्तर 4 की अनुमति आवश्यक है।"
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "10x10"
-msgstr ""
+msgstr "10x10"
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "12x12"
-msgstr ""
+msgstr "12x12"
 
-#: src/games/kakuro/Kakuro.tsx:120
+#: src/games/kakuro/Kakuro.tsx:123
 msgid "6x6"
-msgstr ""
+msgstr "6x6"
 
-#: src/games/kakuro/Kakuro.tsx:121
+#: src/games/kakuro/Kakuro.tsx:124
 msgid "8x8"
-msgstr ""
+msgstr "8x8"
+
+#: src/games/sudoku/Sudoku.tsx:69
+msgid "Al consolidar un número sólido en una celda, el sistema limpiará automáticamente las anotaciones obsoletas de su vecindario para ahorrarte microgestión."
+msgstr "जब आप किसी सेल में पक्का नंबर दर्ज करते हैं, तो सिस्टम समय बचाने के लिए उसके आसपास के पुराने नोट्स अपने आप हटा देता है।"
+
+#: src/games/minesweeper/Minesweeper.tsx:45
+msgid "Al revelar una celda segura, verás un número del 1 al 8. Dicho número indica cuántas minas colindan a su alrededor en sus 8 vecinos adyacentes y diagonales."
+msgstr "सुरक्षित सेल खोलने पर 1 से 8 तक की संख्या दिखती है। यह बताती है कि उसके 8 आसन्न और तिरछे पड़ोसियों में कितनी माइन हैं।"
+
+#: src/components/ui/ErrorBoundary.tsx:86
+msgid "Algo salió mal"
+msgstr "कुछ गलत हो गया"
+
+#: src/games/sudoku/components/VirtualNumpad.tsx:47
+msgid "Alternar Modo Lápiz"
+msgstr "पेंसिल मोड टॉगल करें"
 
 #: src/games/registry.ts:55
 msgid "Battleships"
 msgstr "Battleships"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:268
+#: src/pages/HomePage.tsx:313
 msgid "BEST"
 msgstr "BEST"
 
-#: src/pages/HomePage.tsx:268
-#~ msgid "BEST"
-#~ msgstr "BEST"
+#: src/games/sudoku/components/VirtualNumpad.tsx:97
+msgid "BORRAR"
+msgstr "मिटाएं"
 
-#: src/components/ui/GameCard.tsx:162
-#~ msgid "BLOQUEADO"
-#~ msgstr "बंद है"
+#: src/games/sudoku/components/VirtualNumpad.tsx:73
+msgid "Borrar Celda"
+msgstr "सेल साफ़ करें"
 
 #: src/games/registry.ts:64
 msgid "Bridges"
 msgstr "Bridges"
 
+#: src/games/minesweeper/Minesweeper.tsx:156
+#: src/games/minesweeper/Minesweeper.tsx:231
 #: src/games/registry.ts:100
 msgid "Buscaminas"
-msgstr ""
+msgstr "माइनस्वीपर"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:293
 msgid "CARGAR JUEGO"
-msgstr "CARGAR JUEGO"
+msgstr "गेम लोड करें"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "CARGAR JUEGO"
-#~ msgstr "खेल लोड करें"
+#: src/components/game-shared/GameInfoModal.tsx:100
+msgid "Cerrar información"
+msgstr "जानकारी बंद करें"
+
+#: src/games/minesweeper/Minesweeper.tsx:63
+msgid "Chord Clicking (Cuerda)"
+msgstr "कॉर्ड क्लिकिंग"
 
 #: src/games/registry.ts:92
 msgid "Completa la cuadrícula con números sin repetirlos en filas, columnas o cajas."
-msgstr ""
+msgstr "ग्रिड को संख्याओं से भरें बिना किसी पंक्ति, स्तंभ या बॉक्स में उन्हें दोहराए।"
 
-#: src/games/bridges/Bridges.tsx:22
+#: src/games/sudoku/Sudoku.tsx:48
+msgid "Completa la cuadrícula de 9x9 celdas de modo que cada fila, cada columna y cada una de las nueve subcuadrículas de 3x3 (regiones) contengan los números del 1 al 9 sin repetir ninguno."
+msgstr "9x9 ग्रिड को इस तरह भरें कि प्रत्येक पंक्ति, स्तंभ और नौ 3x3 उप-ग्रिड में 1 से 9 तक के अंक बिना दोहराए हों।"
+
+#: src/games/slitherlink/Slitherlink.tsx:37
+msgid "Conecta los puntos mediante líneas horizontales y verticales para formar un único circuito cerrado continuo (un lazo o cercado gigante) sin cruces ni ramificaciones."
+msgstr "क्षैतिज और ऊर्ध्वाधर रेखाओं से बिंदुओं को जोड़कर बिना किसी क्रॉसिंग या शाखा के एक अकेला निरंतर बंद लूप बनाएं।"
+
+#: src/games/bridges/Bridges.tsx:23
 msgid "Conecta todas las islas con puentes para formar una única red continua."
-msgstr ""
+msgstr "एक निरंतर नेटवर्क बनाने के लिए सभी द्वीपों को पुलों से जोड़ें।"
 
 #: src/games/registry.ts:65
 msgid "Conecta todas las islas con puentes sin que se crucen para formar una red."
 msgstr "सभी द्वीपों को बिना पार किए पुलों से कनेक्ट करें।"
 
-#: src/games/battleships/Battleships.tsx:88
-#: src/games/bridges/Bridges.tsx:35
-#: src/games/kakuro/Kakuro.tsx:37
-#: src/games/train-tracks/TrainTracks.tsx:36
+#: src/games/battleships/Battleships.tsx:95
+#: src/games/bridges/Bridges.tsx:36
+#: src/games/kakuro/Kakuro.tsx:38
+#: src/games/slitherlink/Slitherlink.tsx:50
+#: src/games/train-tracks/TrainTracks.tsx:37
 msgid "Controles"
-msgstr ""
+msgstr "नियंत्रण"
+
+#: src/games/minesweeper/Minesweeper.tsx:56
+msgid "Controles Ergonómicos"
+msgstr "सहज नियंत्रण"
 
 #: src/games/registry.ts:74
 msgid "Crucigrama matemático: rellena con números sin repetir para sumar las pistas."
 msgstr "गणित पहेली: सुराग से मेल खाने के लिए संख्याओं को भरें।"
 
-#: src/games/battleships/Battleships.tsx:84
+#: src/games/sudoku/Sudoku.tsx:62
+msgid "Cualquier conflicto posicional momentáneo se encenderá en rojo neón. Sin embargo, solo los números consolidados incorrectos descuentan vidas."
+msgstr "कोई भी अस्थायी स्थिति संघर्ष नियॉन लाल रंग में चमकेगा। हालांकि, केवल गलत पक्के नंबर ही जीवन घटाते हैं।"
+
+#: src/games/slitherlink/Slitherlink.tsx:46
+msgid "Debe haber un único bucle continuo; no se permiten bucles aislados secundarios ni líneas muertas (extremos sueltos)."
+msgstr "केवल एक निरंतर लूप होना चाहिए; अलग छोटे लूप या खुले सिरे की अनुमति नहीं है।"
+
+#: src/games/battleships/Battleships.tsx:91
 msgid "Debes encontrar todos los barcos requeridos por la dificultad."
-msgstr ""
+msgstr "आपको चुनी गई कठिनाई के अनुसार सभी जहाज़ खोजने होंगे।"
+
+#: src/games/slitherlink/Slitherlink.tsx:195
+#: src/games/sudoku/Sudoku.tsx:316
+msgid "DESHACER"
+msgstr "पूर्ववत"
 
 #: src/games/registry.ts:101
 msgid "Despeja el campo de minas utilizando las pistas numéricas de peligro."
-msgstr ""
+msgstr "संख्यात्मक खतरों के संकेतों का उपयोग करके बारूदी क्षेत्र साफ़ करें।"
+
+#: src/games/minesweeper/Minesweeper.tsx:39
+msgid "Despeja por completo el terreno de juego revelando todas las casillas seguras sin detonar ninguna de las minas ocultas."
+msgstr "किसी भी छिपी हुई माइन को फोड़े बिना सभी सुरक्षित सेल खोलकर पूरा बोर्ड साफ़ करें।"
 
 #: src/games/registry.ts:83
 msgid "Dibuja un único lazo cerrado conectando los puntos según los números dados."
 msgstr "दिए गए नंबरों के अनुसार डॉट्स को जोड़ने वाला एक लूप बनाएं।"
 
-#: src/games/train-tracks/TrainTracks.tsx:24
+#: src/games/train-tracks/TrainTracks.tsx:25
 msgid "Dibuja una única vía de tren continua que conecte la estación de entrada (A) con la de salida (B)."
-msgstr ""
+msgstr "प्रवेश स्टेशन (A) को निकास स्टेशन (B) से जोड़ने वाली एक निरंतर रेल पटरी बनाएं।"
 
 #: src/games/registry.ts:47
 msgid "Dibuja una vía de tren continua de A a B respetando los límites de cada fila y columna."
 msgstr "A से B तक एक निरंतर ट्रेन ट्रैक बनाएं।"
 
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Difícil"
-msgstr ""
+msgstr "कठिन"
 
-#: src/games/train-tracks/TrainTracks.tsx:30
+#: src/games/sudoku/Sudoku.tsx:55
+msgid "Dispones de un máximo de 3 vidas. Si cometes 3 errores, el tablero se bloqueará y habrás perdido la partida."
+msgstr "आपके पास अधिकतम 3 जीवन हैं। 3 गलतियाँ करने पर बोर्ड लॉक हो जाएगा और आप गेम हार जाएंगे।"
+
+#: src/games/train-tracks/TrainTracks.tsx:174
+msgid "El circuito eléctrico de las vías está cerrado."
+msgstr "पटरियों का विद्युत परिपथ पूरा हो गया है।"
+
+#: src/components/ui/ErrorBoundary.tsx:96
+msgid "El juego encontró un error inesperado. Tu progreso guardado no se ha perdido."
+msgstr "गेम में एक अप्रत्याशित त्रुटि आई है। आपकी सहेजी गई प्रगति सुरक्षित है।"
+
+#: src/games/slitherlink/Slitherlink.tsx:43
+msgid "El número en cada celda indica exactamente cuántos de sus cuatro bordes deben ser líneas del circuito."
+msgstr "प्रत्येक सेल में संख्या बताती है कि उसकी चार भुजाओं में से ठीक कितनी लूप का हिस्सा होनी चाहिए।"
+
+#: src/games/train-tracks/TrainTracks.tsx:31
 msgid "El número en cada fila y columna indica la cantidad EXACTA de piezas de vía que debe haber en esa línea."
-msgstr ""
+msgstr "प्रत्येक पंक्ति और स्तंभ की संख्या उस रेखा में आवश्यक पटरी के टुकड़ों की सटीक संख्या बताती है।"
 
-#: src/games/bridges/Bridges.tsx:27
+#: src/games/bridges/Bridges.tsx:28
 msgid "El número en la isla indica la cantidad EXACTA de puentes conectados a ella."
-msgstr ""
+msgstr "द्वीप पर लिखा नंबर उससे जुड़े पुलों की सटीक संख्या बताता है।"
 
-#: src/games/kakuro/Kakuro.tsx:32
+#: src/games/minesweeper/Minesweeper.tsx:59
+msgid "En dispositivos móviles: Toque rápido para excavar y Toque mantenido (Long Press de 260ms) para colocar/quitar una bandera directamente."
+msgstr "मोबाइल पर: खोदने के लिए हल्का टैप करें और झंडा लगाने/हटाने के लिए लंबा दबाएं (260ms)।"
+
+#: src/games/minesweeper/Minesweeper.tsx:58
+msgid "En ordenadores: Clic izquierdo para excavar y Clic derecho para colocar una bandera de peligro."
+msgstr "कंप्यूटर पर: खोदने के लिए बायां क्लिक करें और खतरे का झंडा लगाने के लिए दायां क्लिक करें।"
+
+#: src/games/kakuro/Kakuro.tsx:33
 msgid "En un mismo bloque continuo de suma, NO se puede repetir el mismo número."
-msgstr ""
+msgstr "एक ही निरंतर योग ब्लॉक में कोई भी संख्या दोहराई नहीं जा सकती।"
+
+#: src/components/layout/PageLayout.tsx:102
+msgid "Encender consola"
+msgstr "कंसोल चालू करें"
 
 #: src/games/registry.ts:56
 msgid "Encuentra la flota de barcos escondida en el océano usando pistas numéricas."
 msgstr "संख्यात्मक सुराग का उपयोग करके समुद्र में छिपे हुए बेड़े का पता लगाएं।"
 
-#: src/games/battleships/Battleships.tsx:76
+#: src/games/battleships/Battleships.tsx:83
 msgid "Encuentra la flota enemiga escondida en el océano."
-msgstr ""
+msgstr "समुद्र में छिपे दुश्मन के बेड़े को खोजें।"
 
-#: src/games/battleships/Battleships.tsx:28
+#: src/games/sudoku/Sudoku.tsx:234
+msgid "ERRORES:"
+msgstr "गलतियाँ:"
+
+#: src/games/battleships/Battleships.tsx:35
 msgid "ESTADO DE LA FLOTA"
-msgstr ""
+msgstr "बेड़े की स्थिति"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:294
 msgid "ESTADO: EN DESARROLLO"
-msgstr "ESTADO: EN DESARROLLO"
+msgstr "स्थिति: विकास में"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "ESTADO: EN DESARROLLO"
-#~ msgstr ""
-
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Experto"
-msgstr ""
+msgstr "विशेषज्ञ"
 
-#: src/games/battleships/Battleships.tsx:154
-#: src/games/bridges/Bridges.tsx:77
-#: src/games/train-tracks/TrainTracks.tsx:104
+#: src/games/battleships/Battleships.tsx:162
+#: src/games/bridges/Bridges.tsx:94
+#: src/games/minesweeper/Minesweeper.tsx:158
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:121
+#: src/games/sudoku/Sudoku.tsx:196
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:114
 msgid "Fácil"
-msgstr ""
+msgstr "आसान"
 
-#: src/pages/HomePage.tsx:72
+#: src/components/game-shared/GameHeader.tsx:162
+msgid "Generar nuevo nivel"
+msgstr "नया स्तर बनाएं"
+
+#: src/games/sudoku/Sudoku.tsx:462
+msgid "Has cometido 3 errores de precisión. El sistema se ha bloqueado por seguridad."
+msgstr "आपने 3 सटीकता की गलतियाँ की हैं। सुरक्षा के लिए सिस्टम लॉक हो गया है।"
+
+#: src/games/minesweeper/Minesweeper.tsx:319
+msgid "Has pisado una mina activa. El terreno ha colapsado y la cabina se ha cerrado."
+msgstr "आपने एक सक्रिय माइन पर पैर रख दिया। ज़मीन धँस गई है और केबिन बंद हो गया है।"
+
+#: src/components/game-shared/GameHeader.tsx:126
+msgid "Información del juego"
+msgstr "गेम की जानकारी"
+
+#: src/components/ui/ErrorBoundary.tsx:117
+msgid "INTENTAR DE NUEVO"
+msgstr "पुनः प्रयास करें"
+
+#: src/pages/HomePage.tsx:101
 msgid "Introduce un cartucho digital para cargar el puzzle. Todo el progreso se autoguarda en el chasis de la consola."
 msgstr "पहेली लोड करने के लिए डिजिटल कार्ट्रिज डालें। सभी प्रगति सहेजी जाती है।"
 
@@ -173,93 +352,198 @@ msgstr "पहेली लोड करने के लिए डिजिट�
 msgid "Kakuro"
 msgstr "Kakuro"
 
-#: src/games/kakuro/Kakuro.tsx:26
+#: src/pages/NotFoundPage.tsx:33
+msgid "La página o juego que buscas no existe."
+msgstr "आप जो पृष्ठ या गेम खोज रहे हैं वह मौजूद नहीं है।"
+
+#: src/games/kakuro/Kakuro.tsx:27
 msgid "La suma de cada bloque debe coincidir con la pista dada."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:31
-msgid "La vía no puede cruzarse a sí misma ni ramificarse."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:33
-msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:83
-msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:82
-msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:29
-msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:28
-msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:155
-#: src/games/bridges/Bridges.tsx:78
-#: src/games/train-tracks/TrainTracks.tsx:105
-msgid "Medio"
-msgstr ""
+msgstr "प्रत्येक ब्लॉक का योग दिए गए संकेत से मेल खाना चाहिए।"
 
 #: src/games/train-tracks/TrainTracks.tsx:32
+msgid "La vía no puede cruzarse a sí misma ni ramificarse."
+msgstr "पटरी खुद को काट नहीं सकती और न ही शाखाओं में बंट सकती है।"
+
+#: src/games/slitherlink/Slitherlink.tsx:45
+msgid "Las celdas vacías (sin número) pueden tener cualquier cantidad de líneas a su alrededor."
+msgstr "खाली सेल (बिना संख्या वाले) के चारों ओर कितनी भी रेखाएं हो सकती हैं।"
+
+#: src/games/kakuro/Kakuro.tsx:34
+msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
+msgstr "तिरछे संकेत क्षैतिज योग (ऊपर-दाएं) या ऊर्ध्वाधर योग (नीचे-बाएं) दर्शाते हैं।"
+
+#: src/games/sudoku/Sudoku.tsx:61
+msgid "Las pistas iniciales fijadas por el sistema (números grises) están bloqueadas y no se pueden modificar o borrar."
+msgstr "सिस्टम द्वारा तय शुरुआती संकेत (ग्रे अंक) लॉक हैं और उन्हें बदला या मिटाया नहीं जा सकता।"
+
+#: src/games/battleships/Battleships.tsx:90
+msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
+msgstr "जहाज़ कभी भी एक-दूसरे को नहीं छू सकते, तिरछे भी नहीं।"
+
+#: src/games/battleships/Battleships.tsx:89
+msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
+msgstr "संख्याएं बताती हैं कि उस पंक्ति या स्तंभ में जहाज़ के ठीक कितने हिस्से हैं।"
+
+#: src/games/bridges/Bridges.tsx:30
+msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
+msgstr "पुल एक-दूसरे को काट नहीं सकते और न ही किसी दूसरे द्वीप के ऊपर से गुजर सकते हैं।"
+
+#: src/games/bridges/Bridges.tsx:29
+msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
+msgstr "पुल केवल सीधे (क्षैतिज या ऊर्ध्वाधर) हो सकते हैं।"
+
+#: src/games/minesweeper/Minesweeper.tsx:43
+msgid "Mecánicas y Pistas"
+msgstr "नियम और संकेत"
+
+#: src/games/battleships/Battleships.tsx:163
+#: src/games/bridges/Bridges.tsx:95
+#: src/games/minesweeper/Minesweeper.tsx:159
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:122
+#: src/games/sudoku/Sudoku.tsx:197
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:115
+msgid "Medio"
+msgstr "मध्यम"
+
+#: src/games/minesweeper/components/ControlPanel.tsx:40
+msgid "MINAS / BANDERAS"
+msgstr "माइन / झंडे"
+
+#: src/components/layout/Footer.tsx:32
+msgid "NEON POWERED"
+msgstr "नियॉन संचालित"
+
+#: src/games/train-tracks/TrainTracks.tsx:33
 msgid "No pueden quedar tramos sueltos o vías muertas."
-msgstr ""
+msgstr "कोई भी खुले हिस्से या बंद सिरे वाली पटरी नहीं रह सकती।"
 
 #: src/games/registry.ts:109
 msgid "Nonogramas"
-msgstr ""
+msgstr "नोनोग्राम"
 
-#: src/games/battleships/Battleships.tsx:74
-#: src/games/bridges/Bridges.tsx:21
-#: src/games/kakuro/Kakuro.tsx:23
-#: src/games/train-tracks/TrainTracks.tsx:22
+#: src/games/sudoku/components/VirtualNumpad.tsx:67
+msgid "NOTAS"
+msgstr "नोट्स"
+
+#: src/games/sudoku/Sudoku.tsx:66
+msgid "Notas (Lápiz)"
+msgstr "नोट्स (पेंसिल)"
+
+#: src/games/minesweeper/Minesweeper.tsx:412
+#: src/games/sudoku/Sudoku.tsx:555
+msgid "NUEVO TABLERO"
+msgstr "नया बोर्ड"
+
+#: src/games/battleships/Battleships.tsx:81
+#: src/games/bridges/Bridges.tsx:22
+#: src/games/kakuro/Kakuro.tsx:24
+#: src/games/minesweeper/Minesweeper.tsx:37
+#: src/games/slitherlink/Slitherlink.tsx:35
+#: src/games/sudoku/Sudoku.tsx:46
+#: src/games/train-tracks/TrainTracks.tsx:23
 msgid "Objetivo"
-msgstr ""
+msgstr "लक्ष्य"
 
-#: src/games/bridges/Bridges.tsx:30
+#: src/components/layout/PageLayout.tsx:57
+msgid "OFFLINE"
+msgstr "ऑफ़लाइन"
+
+#: src/components/game-shared/GameHeader.tsx:144
+msgid "Pista"
+msgstr "संकेत"
+
+#: src/games/minesweeper/Minesweeper.tsx:50
+msgid "Primer Toque Seguro"
+msgstr "सुरक्षित पहला टैप"
+
+#: src/games/bridges/Bridges.tsx:31
 msgid "Puedes poner un máximo de 2 puentes entre las mismas dos islas."
-msgstr ""
+msgstr "दो एक ही द्वीपों के बीच अधिकतम 2 पुल बनाए जा सकते हैं।"
 
-#: src/games/kakuro/Kakuro.tsx:25
+#: src/games/minesweeper/Minesweeper.tsx:213
+msgid "Puedes usar el mouse (izq: excavar, der: bandera) o teclado: Barra Espaciadora para pistas y \"R\" para reiniciar."
+msgstr "माउस (बायां: खोदें, दायां: झंडा) या कीबोर्ड का उपयोग करें: संकेत के लिए स्पेसबार और रीस्टार्ट के लिए \"R\"।"
+
+#: src/games/sudoku/Sudoku.tsx:356
+msgid "Puedes usar el teclado físico: del 1 al 9, 0 o Retroceso para borrar, y la tecla \"N\" para Notas."
+msgstr "आप भौतिक कीबोर्ड का उपयोग कर सकते हैं: 1 से 9, मिटाने के लिए 0 या बैकस्पेस, और नोट्स के लिए \"N\" कुंजी।"
+
+#: src/components/layout/PageLayout.tsx:73
+msgid "PWR OK"
+msgstr "PWR OK"
+
+#: src/games/slitherlink/Slitherlink.tsx:218
+#: src/games/sudoku/Sudoku.tsx:340
+msgid "REHACER"
+msgstr "फिर करें"
+
+#: src/components/game-shared/VictoryScreen.tsx:258
+msgid "REINICIAR"
+msgstr "पुनः प्रारंभ"
+
+#: src/components/game-shared/GameHeader.tsx:179
+msgid "Reiniciar tablero"
+msgstr "बोर्ड रीसेट करें"
+
+#: src/games/minesweeper/Minesweeper.tsx:387
+#: src/games/sudoku/Sudoku.tsx:530
+msgid "REINTENTAR TABLERO"
+msgstr "बोर्ड फिर से आज़माएं"
+
+#: src/games/kakuro/Kakuro.tsx:26
 msgid "Rellena las casillas blancas con números del 1 al 9."
-msgstr ""
+msgstr "सफेद कोशिकाओं को 1 से 9 तक की संख्याओं से भरें।"
 
-#: src/games/bridges/Bridges.tsx:39
+#: src/games/bridges/Bridges.tsx:40
 msgid "Repite la misma conexión para convertir el puente en DOBLE (rombo central)."
-msgstr ""
+msgstr "पुल को डबल (केंद्रीय हीरा) बनाने के लिए उसी कनेक्शन को दोहराएं।"
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Repite la misma conexión para puente doble."
-msgstr ""
+msgstr "डबल पुल के लिए वही कनेक्शन दोहराएं।"
 
-#: src/games/battleships/Battleships.tsx:80
-#: src/games/bridges/Bridges.tsx:25
-#: src/games/kakuro/Kakuro.tsx:30
-#: src/games/train-tracks/TrainTracks.tsx:28
+#: src/games/battleships/Battleships.tsx:87
+#: src/games/bridges/Bridges.tsx:26
+#: src/games/kakuro/Kakuro.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:41
+#: src/games/sudoku/Sudoku.tsx:59
+#: src/games/train-tracks/TrainTracks.tsx:29
 msgid "Restricciones"
-msgstr ""
+msgstr "नियम और सीमाएं"
 
 #: src/games/registry.ts:110
 msgid "Revela la imagen oculta coloreando las celdas según los números del borde."
-msgstr ""
+msgstr "किनारे की संख्याओं के अनुसार सेल रंगकर छिपी हुई तस्वीर प्रकट करें।"
 
-#: src/games/kakuro/Kakuro.tsx:187
+#: src/games/kakuro/Kakuro.tsx:190
 msgid "Selecciona una casilla y usa el teclado o los botones para introducir un número del 1 al 9."
-msgstr ""
+msgstr "एक सेल चुनें और 1 से 9 तक की संख्या दर्ज करने के लिए कीबोर्ड या बटन का उपयोग करें।"
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Selecciona una isla y luego otra en línea recta para crear un puente."
-msgstr ""
+msgstr "पुल बनाने के लिए एक द्वीप चुनें और फिर सीधी रेखा में दूसरा द्वीप चुनें।"
 
 #: src/components/ui/ConsoleHeader.tsx:14
 msgid "SELECCIONAR CARTUCHO"
 msgstr "कार्ट्रिज चुनें"
+
+#: src/components/ui/LanguageSelector.tsx:39
+msgid "Seleccionar idioma"
+msgstr "भाषा चुनें"
+
+#: src/games/minesweeper/Minesweeper.tsx:46
+msgid "Si la celda no tiene minas vecinas, se quedará en blanco y provocará una propagación automática revelando las celdas seguras contiguas."
+msgstr "यदि सेल के आसपास कोई माइन नहीं है, तो यह खाली रहेगा और आसपास की सुरक्षित कोशिकाओं को अपने आप खोल देगा।"
+
+#: src/games/slitherlink/Slitherlink.tsx:44
+msgid "Si una casilla tiene un \"0\", significa que ninguno de sus cuatro lados puede tener una línea."
+msgstr "यदि किसी सेल में \"0\" है, तो इसका मतलब है कि उसकी किसी भी भुजा पर रेखा नहीं हो सकती।"
+
+#: src/components/game-shared/VictoryScreen.tsx:230
+msgid "SIGUIENTE PUZZLE"
+msgstr "अगली पहेली"
 
 #: src/games/registry.ts:82
 msgid "Slitherlink"
@@ -267,74 +551,119 @@ msgstr "Slitherlink"
 
 #: src/games/registry.ts:91
 msgid "Sudoku"
-msgstr ""
+msgstr "सुडोकू"
 
-#: src/games/battleships/Battleships.tsx:91
+#: src/components/game-shared/VictoryScreen.tsx:184
+msgid "TIEMPO REGISTRADO"
+msgstr "दर्ज समय"
+
+#: src/games/minesweeper/Minesweeper.tsx:345
+#: src/games/sudoku/Sudoku.tsx:488
+msgid "TIEMPO TRANSCURRIDO"
+msgstr "बीता हुआ समय"
+
+#: src/games/battleships/Battleships.tsx:216
+msgid "Toca celdas vacías para ciclar entre: Agua (ola) → Barco → Vacío. Los barcos no pueden tocarse entre sí."
+msgstr "खाली सेल पर टैप करके बदलें: पानी (लहर) → जहाज़ → खाली। जहाज़ एक-दूसरे को छू नहीं सकते।"
+
+#: src/games/train-tracks/TrainTracks.tsx:154
+msgid "Toca celdas vacías para ciclar entre: Vía → Bloqueado (X) → Vacío. Dibuja una línea continua de A a B."
+msgstr "खाली सेल पर टैप करके बदलें: पटरी → अवरुद्ध (X) → खाली। A से B तक एक निरंतर रेखा बनाएं।"
+
+#: src/games/slitherlink/Slitherlink.tsx:53
+msgid "Toca de nuevo para colocar una \"X\", marcando con certeza que por ahí no pasa el circuito."
+msgstr "\"X\" लगाने के लिए फिर से टैप करें, यह चिह्नित करने के लिए कि लूप वहाँ से नहीं गुजरता।"
+
+#: src/games/battleships/Battleships.tsx:98
 msgid "Toca de nuevo para marcarla como BARCO (pieza encontrada)."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:39
-msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:38
-msgid "Toca otra isla en línea recta para crear un puente entre ambas."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:39
-msgid "Toca una celda blanca para seleccionarla."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:38
-msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:90
-msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:37
-msgid "Toca una isla para seleccionarla (se iluminará el borde)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:92
-msgid "Toca una tercera vez para dejarla vacía de nuevo."
-msgstr ""
+msgstr "इसे जहाज़ (मिला हुआ हिस्सा) के रूप में चिह्नित करने के लिए फिर से टैप करें।"
 
 #: src/games/train-tracks/TrainTracks.tsx:40
-msgid "Toca una tercera vez para volver a dejarla vacía."
-msgstr ""
+msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
+msgstr "इसे \"X\" (अवरुद्ध/निषिद्ध सेल) से चिह्नित करने के लिए फिर से टैप करें।"
 
-#: src/games/bridges/Bridges.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:235
+msgid "Toca los bordes para trazar el bucle. Cíclico: Línea → Bloqueo (X) → Vacío."
+msgstr "लूप बनाने के लिए किनारों पर टैप करें। क्रम: रेखा → अवरुद्ध (X) → खाली।"
+
+#: src/games/bridges/Bridges.tsx:39
+msgid "Toca otra isla en línea recta para crear un puente entre ambas."
+msgstr "दोनों के बीच पुल बनाने के लिए सीधी रेखा में दूसरे द्वीप पर टैप करें।"
+
+#: src/games/slitherlink/Slitherlink.tsx:52
+msgid "Toca un borde vacío para trazar una línea (la valla)."
+msgstr "रेखा (घेरा) खींचने के लिए खाली किनारे पर टैप करें।"
+
+#: src/games/kakuro/Kakuro.tsx:40
+msgid "Toca una celda blanca para seleccionarla."
+msgstr "सफेद सेल को चुनने के लिए उस पर टैप करें।"
+
+#: src/games/train-tracks/TrainTracks.tsx:39
+msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
+msgstr "पटरी का टुकड़ा रखने के लिए खाली सेल पर टैप करें। (यह अपने आप दिशा तय कर लेगा)।"
+
+#: src/games/battleships/Battleships.tsx:97
+msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
+msgstr "खाली सेल को पानी (सुरक्षित सेल) के रूप में चिह्नित करने के लिए टैप करें।"
+
+#: src/games/bridges/Bridges.tsx:38
+msgid "Toca una isla para seleccionarla (se iluminará el borde)."
+msgstr "द्वीप चुनने के लिए उस पर टैप करें (किनारा चमक उठेगा)।"
+
+#: src/games/slitherlink/Slitherlink.tsx:54
+msgid "Toca una tercera vez para dejar el borde vacío de nuevo."
+msgstr "किनारे को फिर से खाली करने के लिए तीसरी बार टैप करें।"
+
+#: src/games/battleships/Battleships.tsx:99
+msgid "Toca una tercera vez para dejarla vacía de nuevo."
+msgstr "इसे फिर से खाली करने के लिए तीसरी बार टैप करें।"
+
+#: src/games/train-tracks/TrainTracks.tsx:41
+msgid "Toca una tercera vez para volver a dejarla vacía."
+msgstr "इसे वापस खाली करने के लिए तीसरी बार टैप करें।"
+
+#: src/games/bridges/Bridges.tsx:32
 msgid "Todas las islas deben quedar conectadas en un solo grupo."
-msgstr ""
+msgstr "सभी द्वीप एक ही समूह में जुड़े होने चाहिए।"
 
 #. js-lingui-explicit-id
 #: src/games/registry.ts:46
 msgid "Train Tracks"
 msgstr "Train Tracks"
 
-#: src/games/registry.ts:46
-#~ msgid "Train Tracks"
-#~ msgstr "Train Tracks"
-
-#: src/games/bridges/Bridges.tsx:40
+#: src/games/bridges/Bridges.tsx:41
 msgid "Una tercera vez borrará los puentes entre esas dos islas."
-msgstr ""
+msgstr "तीसरी बार करने पर उन दोनों द्वीपों के बीच के पुल हट जाएंगे।"
+
+#: src/games/sudoku/Sudoku.tsx:68
+msgid "Usa el botón de \"Notas\" para alternar el modo borrador. Cuando esté activo, podrás colocar posibles candidatos en miniatura en las esquinas de cada casilla vacía."
+msgstr "रफ मोड चालू करने के लिए \"नोट्स\" बटन का उपयोग करें। सक्रिय होने पर, आप हर खाली सेल के कोनों में संभावित अंक लिख सकते हैं।"
+
+#: src/games/kakuro/Kakuro.tsx:42
+msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
+msgstr "सेल खाली करने के लिए मिटाएं बटन (या बैकस्पेस) का उपयोग करें।"
 
 #: src/games/kakuro/Kakuro.tsx:41
-msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:40
 msgid "Usa el teclado numérico en pantalla o el físico para introducir números."
-msgstr ""
+msgstr "संख्याएं दर्ज करने के लिए ऑन-स्क्रीन नंबरपैड या भौतिक कीबोर्ड का उपयोग करें।"
+
+#: src/games/sudoku/Sudoku.tsx:52
+msgid "Vidas y Errores"
+msgstr "जीवन और गलतियाँ"
+
+#: src/components/game-shared/GameHeader.tsx:63
+#: src/pages/NotFoundPage.tsx:48
+msgid "Volver al inicio"
+msgstr "होम पर लौटें"
+
+#: src/components/game-shared/VictoryScreen.tsx:283
+#: src/components/ui/ErrorBoundary.tsx:145
+#: src/games/minesweeper/Minesweeper.tsx:437
+#: src/games/sudoku/Sudoku.tsx:580
+msgid "VOLVER AL INICIO"
+msgstr "होम पर लौटें"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:264
+#: src/pages/HomePage.tsx:307
 msgid "WINS"
 msgstr "WINS"
-
-#: src/pages/HomePage.tsx:264
-#~ msgid "WINS"
-#~ msgstr "WINS"

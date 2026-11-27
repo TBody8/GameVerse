@@ -1,5 +1,5 @@
-import { useReducer, useEffect } from 'react'
-import { Difficulty, KakuroPuzzle, KakuroCell, ValidationResult, Position } from '../logic/types'
+import { useReducer, useEffect, useCallback } from 'react'
+import { type Difficulty, type KakuroPuzzle, type KakuroCell, type ValidationResult, type Position } from '../logic/types'
 import { generatePuzzle } from '../logic/generator'
 import { validatePuzzle } from '../logic/validator'
 
@@ -28,9 +28,7 @@ type GameAction =
 
 function createNewPuzzleState(difficulty: Difficulty): GameState {
   const puzzle = generatePuzzle(difficulty)
-  // Deep copy grid
   const grid = puzzle.grid.map(row => row.map(cell => ({ ...cell })))
-  
   const validation = validatePuzzle(grid, puzzle)
 
   return {
@@ -47,6 +45,25 @@ function createNewPuzzleState(difficulty: Difficulty): GameState {
   }
 }
 
+function loadSavedState(difficulty: Difficulty): GameState | null {
+  try {
+    const saved = localStorage.getItem(`gameverse_kakuro_save_${difficulty}`)
+    if (saved) {
+      const parsed = JSON.parse(saved) as Partial<GameState>
+      if (parsed && parsed.puzzle && parsed.grid && parsed.validation) {
+        return parsed as GameState
+      }
+    }
+  } catch {
+    // Ignore corrupt save
+  }
+  return null
+}
+
+function initGameState(initialDifficulty: Difficulty): GameState {
+  return loadSavedState(initialDifficulty) ?? createNewPuzzleState(initialDifficulty)
+}
+
 function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'LOAD_STATE':
@@ -57,9 +74,12 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
       const { row, col, value } = action
       const cell = state.grid[row][col]
-      
+
       if (cell.type !== 'playable') return state
-      
+
+      // If deleting an already-empty cell, do nothing and do not increment moves
+      if (value === undefined && cell.value === undefined) return state
+
       // Toggle off if same value
       const newValue = cell.value === value ? undefined : value
 
@@ -88,8 +108,8 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'APPLY_HINT': {
       if (state.isVictory) return state
-      
-      const newGrid = state.grid.map(row => row.map(c => ({...c})))
+
+      const newGrid = state.grid.map(row => row.map(c => ({ ...c })))
       const solution = state.puzzle.solution
       let changed = false
       let targetCell: Position | null = null
@@ -150,16 +170,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'SET_DIFFICULTY': {
-      try {
-        const saved = localStorage.getItem(`gameverse_kakuro_save_${action.difficulty}`)
-        if (saved) {
-          const parsed = JSON.parse(saved)
-          if (parsed && parsed.puzzle && parsed.grid && parsed.validation) {
-            return parsed as GameState
-          }
-        }
-      } catch (e) {}
-      return createNewPuzzleState(action.difficulty)
+      return loadSavedState(action.difficulty) ?? createNewPuzzleState(action.difficulty)
     }
 
     case 'NEXT_PUZZLE': {
@@ -176,6 +187,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         validation,
         isVictory: false,
         time: 0,
+        moves: 0,
         isRunning: true,
         hintedCell: null,
       }
@@ -195,23 +207,10 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 }
 
 export function useKakuro(initialDifficulty: Difficulty = 'easy') {
-  const [state, dispatch] = useReducer(gameReducer, null as any, () => {
-    try {
-      const saved = localStorage.getItem(`gameverse_kakuro_save_${initialDifficulty}`)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed && parsed.puzzle && parsed.grid && parsed.validation) {
-          return parsed as GameState
-        }
-      }
-    } catch (e) {
-      console.error("Failed to load save", e)
-    }
-    return createNewPuzzleState(initialDifficulty)
-  })
+  const [state, dispatch] = useReducer(gameReducer, initialDifficulty, initGameState)
 
   useEffect(() => {
-    let interval: NodeJS.Timeout | null = null
+    let interval: ReturnType<typeof setInterval> | null = null
     if (state.isRunning) {
       interval = setInterval(() => {
         dispatch({ type: 'TICK' })
@@ -222,17 +221,28 @@ export function useKakuro(initialDifficulty: Difficulty = 'easy') {
     }
   }, [state.isRunning])
 
-  const saveProgress = () => {
-    localStorage.setItem(`gameverse_kakuro_save_${state.difficulty}`, JSON.stringify(state))
-  }
+  const saveProgress = useCallback(() => {
+    try {
+      localStorage.setItem(`gameverse_kakuro_save_${state.difficulty}`, JSON.stringify(state))
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state])
 
-  const clearProgress = () => {
-    localStorage.removeItem(`gameverse_kakuro_save_${state.difficulty}`)
-  }
+  const clearProgress = useCallback(() => {
+    try {
+      localStorage.removeItem(`gameverse_kakuro_save_${state.difficulty}`)
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state.difficulty])
 
   return {
     state,
-    setCell: (row: number, col: number, value: number | undefined) => dispatch({ type: 'SET_CELL', row, col, value }),
+    setCell: useCallback(
+      (row: number, col: number, value: number | undefined) => dispatch({ type: 'SET_CELL', row, col, value }),
+      []
+    ),
     setDifficulty: (difficulty: Difficulty) => {
       if (state.moves > 0 && !state.isVictory) {
         saveProgress()
@@ -245,9 +255,12 @@ export function useKakuro(initialDifficulty: Difficulty = 'easy') {
       clearProgress()
       dispatch({ type: 'NEXT_PUZZLE' })
     },
-    resetPuzzle: () => dispatch({ type: 'RESET_PUZZLE' }),
+    resetPuzzle: () => {
+      clearProgress()
+      dispatch({ type: 'RESET_PUZZLE' })
+    },
     applyHint: () => dispatch({ type: 'APPLY_HINT' }),
     saveProgress,
-    clearProgress
+    clearProgress,
   }
 }

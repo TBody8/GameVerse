@@ -9,11 +9,56 @@ function shuffle<T>(array: T[]): T[] {
   return newArr
 }
 
-export function getFleetForDifficulty(difficulty: string): { size: number, fleet: Fleet, shipList: number[] } {
+export function getFleetForDifficulty(difficulty: string): { size: number; fleet: Fleet; shipList: number[] } {
   if (difficulty === 'easy') return { size: 4, fleet: { 2: 1, 1: 2 }, shipList: [2, 1, 1] }
   if (difficulty === 'medium') return { size: 6, fleet: { 3: 1, 2: 1, 1: 2 }, shipList: [3, 2, 1, 1] }
   if (difficulty === 'hard') return { size: 8, fleet: { 4: 1, 3: 1, 2: 2, 1: 3 }, shipList: [4, 3, 2, 2, 1, 1, 1] }
   return { size: 10, fleet: { 4: 1, 3: 2, 2: 3, 1: 4 }, shipList: [4, 3, 3, 2, 2, 2, 1, 1, 1, 1] }
+}
+
+function createDeterministicFallbackGrid(size: number): CellState[][] {
+  const grid: CellState[][] = Array.from({ length: size }, () => Array<CellState>(size).fill('water'))
+  const place = (r: number, c: number, len: number, vertical = false) => {
+    for (let i = 0; i < len; i++) {
+      grid[vertical ? r + i : r][vertical ? c : c + i] = 'ship'
+    }
+  }
+
+  if (size === 4) {
+    // Fleet: [2, 1, 1]
+    place(0, 0, 2)
+    place(2, 0, 1)
+    place(2, 3, 1)
+  } else if (size === 6) {
+    // Fleet: [3, 2, 1, 1]
+    place(0, 0, 3)
+    place(2, 0, 2)
+    place(0, 5, 1)
+    place(4, 4, 1)
+  } else if (size === 8) {
+    // Fleet: [4, 3, 2, 2, 1, 1, 1]
+    place(0, 0, 4)
+    place(2, 0, 3)
+    place(4, 0, 2)
+    place(6, 0, 2)
+    place(0, 6, 1)
+    place(2, 6, 1)
+    place(4, 6, 1)
+  } else {
+    // size === 10, Fleet: [4, 3, 3, 2, 2, 2, 1, 1, 1, 1]
+    place(0, 0, 4)
+    place(2, 0, 3)
+    place(4, 0, 3)
+    place(6, 0, 2)
+    place(8, 0, 2)
+    place(0, 6, 2)
+    place(2, 6, 1)
+    place(4, 6, 1)
+    place(6, 6, 1)
+    place(8, 6, 1)
+  }
+
+  return grid
 }
 
 function canPlaceShip(grid: CellState[][], r: number, c: number, length: number, isVertical: boolean, size: number): boolean {
@@ -26,7 +71,6 @@ function canPlaceShip(grid: CellState[][], r: number, c: number, length: number,
     const currR = isVertical ? r + i : r
     const currC = isVertical ? c : c + i
 
-    // Check all 9 surrounding cells
     for (let dr = -1; dr <= 1; dr++) {
       for (let dc = -1; dc <= 1; dc++) {
         const checkR = currR + dr
@@ -44,19 +88,15 @@ export function generatePuzzle(difficulty: string): Puzzle {
   const { size, fleet, shipList } = getFleetForDifficulty(difficulty)
   let bestGrid: CellState[][] | null = null
 
-  // Outer loop to prevent deep recursion/stack overflows
   for (let globalAttempt = 0; globalAttempt < 50; globalAttempt++) {
-    // Try multiple times to fit all ships
     for (let attempt = 0; attempt < 500; attempt++) {
-      const grid: CellState[][] = Array.from({ length: size }, () => Array(size).fill('water'))
+      const grid: CellState[][] = Array.from({ length: size }, () => Array<CellState>(size).fill('water'))
       let success = true
 
-      // Place largest ships first
       const shipsToPlace = [...shipList].sort((a, b) => b - a)
 
       for (const shipLen of shipsToPlace) {
         let placed = false
-        // Try random positions up to 100 times for this ship
         for (let tries = 0; tries < 100; tries++) {
           const isVertical = Math.random() > 0.5
           const r = Math.floor(Math.random() * size)
@@ -81,18 +121,17 @@ export function generatePuzzle(difficulty: string): Puzzle {
         break
       }
     }
-    
+
     if (bestGrid) break
   }
 
   if (!bestGrid) {
-    // If it completely fails, return a safe minimal default to prevent crash
-    bestGrid = Array.from({ length: size }, () => Array(size).fill('water'))
+    bestGrid = createDeterministicFallbackGrid(size)
   }
 
   // Calculate row and col counts
-  const rowCounts = Array(size).fill(0)
-  const colCounts = Array(size).fill(0)
+  const rowCounts = Array<number>(size).fill(0)
+  const colCounts = Array<number>(size).fill(0)
   const waterCells: Position[] = []
   const shipCells: Position[] = []
 
@@ -108,15 +147,13 @@ export function generatePuzzle(difficulty: string): Puzzle {
     }
   }
 
-  // Reveal a few initial cells to give the player an anchor
-  // E.g. reveal 1 ship part and 2 water parts
-  const initialRevealed: { row: number, col: number, state: CellState }[] = []
-  
+  const initialRevealed: { row: number; col: number; state: CellState }[] = []
+
   if (shipCells.length > 0) {
     const randomShip = shipCells[Math.floor(Math.random() * shipCells.length)]
     initialRevealed.push({ row: randomShip.row, col: randomShip.col, state: 'ship' })
   }
-  
+
   const numWaterRevealed = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : 2
   const shuffledWater = shuffle(waterCells)
   for (let i = 0; i < Math.min(numWaterRevealed, shuffledWater.length); i++) {
@@ -130,6 +167,6 @@ export function generatePuzzle(difficulty: string): Puzzle {
     rowCounts,
     colCounts,
     solution: bestGrid,
-    initialRevealed
+    initialRevealed,
   }
 }

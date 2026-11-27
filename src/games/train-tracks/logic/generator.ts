@@ -20,30 +20,71 @@ type Dir = 'N' | 'S' | 'E' | 'W'
 
 function getEdgeCells(size: number): { r: number; c: number; edge: Dir }[] {
   const edges: { r: number; c: number; edge: Dir }[] = []
+  const seen = new Set<string>()
+
+  const add = (r: number, c: number, edge: Dir) => {
+    const key = `${r},${c}`
+    if (!seen.has(key)) {
+      seen.add(key)
+      edges.push({ r, c, edge })
+    }
+  }
+
   for (let i = 0; i < size; i++) {
-    edges.push({ r: 0, c: i, edge: 'N' }) // Top edge
-    edges.push({ r: size - 1, c: i, edge: 'S' }) // Bottom edge
-    edges.push({ r: i, c: 0, edge: 'W' }) // Left edge
-    edges.push({ r: i, c: size - 1, edge: 'E' }) // Right edge
+    add(0, i, 'N') // Top edge
+    add(size - 1, i, 'S') // Bottom edge
+    add(i, 0, 'W') // Left edge
+    add(i, size - 1, 'E') // Right edge
   }
   return edges
 }
 
-export function generatePuzzle(size: number, minLength: number): Puzzle {
+function createFallbackPuzzle(size: number): Puzzle {
+  const path: Position[] = []
+  // Guaranteed valid L-shaped path along top row then right column
+  for (let c = 0; c < size; c++) {
+    path.push({ row: 0, col: c })
+  }
+  for (let r = 1; r < size; r++) {
+    path.push({ row: r, col: size - 1 })
+  }
+
+  const rowCounts = Array<number>(size).fill(0)
+  const colCounts = Array<number>(size).fill(0)
+  for (const p of path) {
+    rowCounts[p.row]++
+    colCounts[p.col]++
+  }
+
+  return {
+    id: `proc-fallback-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    gridSize: size,
+    start: { row: 0, col: 0, dir: 'E' },
+    end: { row: size - 1, col: size - 1, dir: 'S' },
+    rowCounts,
+    colCounts,
+    solution: path,
+  }
+}
+
+const MAX_FALLBACK_DEPTH = 5
+
+export function generatePuzzle(size: number, minLength: number, depth: number = 0): Puzzle {
   let bestPuzzle: Puzzle | null = null
-  
+
   // Try up to 100 times to get a good puzzle
   for (let attempt = 0; attempt < 100; attempt++) {
     const edges = shuffle(getEdgeCells(size))
     const startCell = edges[0]
-    
+
     // We enter the grid FROM the outside edge.
     // So if startCell is on the North edge (r=0), we are coming from the North (dir='S' pointing inwards).
-    const startDir = startCell.edge === 'N' ? 'S' : startCell.edge === 'S' ? 'N' : startCell.edge === 'E' ? 'W' : 'E'
-    
+    const startDir: Dir =
+      startCell.edge === 'N' ? 'S' : startCell.edge === 'S' ? 'N' : startCell.edge === 'E' ? 'W' : 'E'
+
     const visited = Array.from({ length: size }, () => Array(size).fill(false))
     visited[startCell.r][startCell.c] = true
-    
+
     const path: Position[] = [{ row: startCell.r, col: startCell.c }]
     let foundPath: Position[] | null = null
     let foundEndDir: Dir | null = null
@@ -61,9 +102,7 @@ export function generatePuzzle(size: number, minLength: number): Puzzle {
         (r !== startCell.r || c !== startCell.c) &&
         physicalDist >= minPhysicalDist
       ) {
-        // We can exit here.
-        // What direction do we exit towards?
-        const exitDir = r === 0 ? 'N' : r === size - 1 ? 'S' : c === 0 ? 'W' : 'E'
+        const exitDir: Dir = r === 0 ? 'N' : r === size - 1 ? 'S' : c === 0 ? 'W' : 'E'
         foundPath = [...path]
         foundEndDir = exitDir
         return
@@ -73,23 +112,19 @@ export function generatePuzzle(size: number, minLength: number): Puzzle {
       for (const d of nextDirs) {
         const nr = r + d.r
         const nc = c + d.c
-        
-        // Bounds check
+
         if (nr < 0 || nr >= size || nc < 0 || nc >= size) continue
-        
-        // Unvisited check
         if (visited[nr][nc]) continue
 
-        // Basic 2x2 check to make the track more "snake-like" and avoid clumping.
-        // We ensure that moving to nr,nc doesn't create a 2x2 block of tracks.
+        // Avoid 2x2 clumps of tracks
         let is2x2 = false
         const neighbors = [
-          [{r: -1, c: 0}, {r: 0, c: -1}, {r: -1, c: -1}],
-          [{r: -1, c: 0}, {r: 0, c: 1}, {r: -1, c: 1}],
-          [{r: 1, c: 0}, {r: 0, c: -1}, {r: 1, c: -1}],
-          [{r: 1, c: 0}, {r: 0, c: 1}, {r: 1, c: 1}],
+          [{ r: -1, c: 0 }, { r: 0, c: -1 }, { r: -1, c: -1 }],
+          [{ r: -1, c: 0 }, { r: 0, c: 1 }, { r: -1, c: 1 }],
+          [{ r: 1, c: 0 }, { r: 0, c: -1 }, { r: 1, c: -1 }],
+          [{ r: 1, c: 0 }, { r: 0, c: 1 }, { r: 1, c: 1 }],
         ]
-        
+
         for (const block of neighbors) {
           let count = 0
           for (const nb of block) {
@@ -104,15 +139,15 @@ export function generatePuzzle(size: number, minLength: number): Puzzle {
             break
           }
         }
-        
+
         if (is2x2) continue
 
         visited[nr][nc] = true
         path.push({ row: nr, col: nc })
-        
+
         dfs(nr, nc)
         if (foundPath) return
-        
+
         path.pop()
         visited[nr][nc] = false
       }
@@ -122,13 +157,13 @@ export function generatePuzzle(size: number, minLength: number): Puzzle {
 
     if (foundPath && foundEndDir) {
       const finalPath = foundPath as Position[]
-      const rowCounts = Array(size).fill(0)
-      const colCounts = Array(size).fill(0)
+      const rowCounts = Array<number>(size).fill(0)
+      const colCounts = Array<number>(size).fill(0)
       for (const p of finalPath) {
         rowCounts[p.row]++
         colCounts[p.col]++
       }
-      
+
       bestPuzzle = {
         id: `proc-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         gridSize: size,
@@ -136,15 +171,17 @@ export function generatePuzzle(size: number, minLength: number): Puzzle {
         end: { row: finalPath[finalPath.length - 1].row, col: finalPath[finalPath.length - 1].col, dir: foundEndDir },
         rowCounts,
         colCounts,
-        solution: finalPath
+        solution: finalPath,
       }
       break
     }
   }
 
   if (!bestPuzzle) {
-    // Fallback if somehow generation fails (very rare)
-    return generatePuzzle(size, Math.max(size, minLength - 2))
+    if (depth < MAX_FALLBACK_DEPTH && minLength > size) {
+      return generatePuzzle(size, Math.max(size, minLength - 2), depth + 1)
+    }
+    return createFallbackPuzzle(size)
   }
 
   return bestPuzzle

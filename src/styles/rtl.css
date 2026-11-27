@@ -6,34 +6,21 @@
 [dir='rtl'] {
   /* Textos y alineación */
   text-align: right;
+}
 
-  /* Header layout */
-  [dir='rtl'] .handheld-header-inner {
-    flex-direction: row-reverse;
-  }
+/* Iconos direccionales (flechas) */
+[dir='rtl'] .icon-arrow-left,
+[dir='rtl'] .icon-arrow-right {
+  transform: scaleX(-1);
+}
 
-  /* Iconos direccionales (flechas) */
-  .icon-arrow-left {
-    transform: scaleX(-1);
-  }
-  .icon-arrow-right {
-    transform: scaleX(-1);
-  }
+/* Indicadores de fila/columna */
+[dir='rtl'] .row-indicator {
+  margin-inline-start: var(--space-2);
+  margin-inline-end: 0;
+}
 
-  /* Language selector popover: abre hacia la izquierda */
-  .lang-popover {
-    left: 0;
-    right: auto;
-  }
-
-  /* Game controls: flip order */
-  .game-controls {
-    flex-direction: row-reverse;
-  }
-
-  /* Indicadores de fila/columna */
-  .row-indicator {
-    margin-inline-start: var(--space-2);
-    margin-inline-end: 0;
-  }
+/* Pantalla digital cabecera */
+[dir='rtl'] .neon-header-display {
+  text-align: right;
 }

@@ -2,6 +2,7 @@ import LanguageSelector from '@/components/ui/LanguageSelector'
 import { playTick } from '@/utils/audio'
 import { useLocation } from 'wouter'
 import { usePageTransition } from './PageTransitionWrapper'
+import { gameRegistry } from '@/games/registry'
 
 export default function Header() {
   const [location] = useLocation()
@@ -10,14 +11,17 @@ export default function Header() {
   const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault()
     playTick()
-    
-    // Si estamos dentro de un juego, despachamos un evento para que el juego decida si muestra el modal
+
+    // Si estamos dentro de un juego válido y disponible, despachamos el evento para que decida si muestra el modal
     if (location.startsWith('/game/')) {
-      window.dispatchEvent(new CustomEvent('request-game-exit'))
-    } else {
-      // Si estamos en la home, no hacemos nada (o navegamos a home que no hará nada)
-      navigateWithTransition('/')
+      const gameId = location.slice('/game/'.length).split('/')[0]
+      if (gameId && gameRegistry[gameId]?.available === true) {
+        window.dispatchEvent(new CustomEvent('request-game-exit'))
+        return
+      }
     }
+
+    navigateWithTransition('/')
   }
 
   return (
@@ -42,10 +46,15 @@ export default function Header() {
             gap: 'var(--space-2)',
             textShadow: 'var(--shadow-neon-text)',
             textDecoration: 'none',
-            cursor: 'pointer'
+            cursor: 'pointer',
           }}
         >
-          <span className="breathing-dot" style={{ color: 'var(--color-accent-hover)', filter: 'drop-shadow(0 0 4px var(--color-accent))' }}>●</span>
+          <span
+            className="breathing-dot"
+            style={{ color: 'var(--color-accent-hover)', filter: 'drop-shadow(0 0 4px var(--color-accent))' }}
+          >
+            ●
+          </span>
           <span className="logo-text">GameVerse</span>
         </a>
 

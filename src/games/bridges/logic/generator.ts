@@ -208,10 +208,11 @@ function tryGeneratePuzzle(size: number, maxIslands: number): Puzzle | null {
       if (b1.isVertical !== b2.isVertical) {
         const v = b1.isVertical ? b1 : b2
         const h = b1.isVertical ? b2 : b1
-        const vFrom = islands.find(x => x.id === v.from)!
-        const vTo = islands.find(x => x.id === v.to)!
-        const hFrom = islands.find(x => x.id === h.from)!
-        const hTo = islands.find(x => x.id === h.to)!
+        const vFrom = islands.find(x => x.id === v.from)
+        const vTo = islands.find(x => x.id === v.to)
+        const hFrom = islands.find(x => x.id === h.from)
+        const hTo = islands.find(x => x.id === h.to)
+        if (!vFrom || !vTo || !hFrom || !hTo) return null
         
         const minRowV = Math.min(vFrom.pos.row, vTo.pos.row)
         const maxRowV = Math.max(vFrom.pos.row, vTo.pos.row)
@@ -276,10 +277,29 @@ export function generateBridgesPuzzle(difficulty: Difficulty): Puzzle {
   const fallback = tryGeneratePuzzle(size, Math.max(4, Math.floor(maxIslands * 0.6)))
   if (fallback) return fallback
 
+  // Guaranteed valid minimal fallback puzzle (4 connected islands in a centered square)
+  const r0 = Math.max(0, Math.floor((size - 3) / 2))
+  const c0 = Math.max(0, Math.floor((size - 3) / 2))
+  const r1 = Math.min(size - 1, r0 + 2)
+  const c1 = Math.min(size - 1, c0 + 2)
+
+  const fallbackIslands: Island[] = [
+    { id: 'i1', pos: { row: r0, col: c0 }, requiredBridges: 3 },
+    { id: 'i2', pos: { row: r0, col: c1 }, requiredBridges: 3 },
+    { id: 'i3', pos: { row: r1, col: c1 }, requiredBridges: 2 },
+    { id: 'i4', pos: { row: r1, col: c0 }, requiredBridges: 2 },
+  ]
+  const fallbackSolution: Bridge[] = [
+    { id: 'i1_i2', from: 'i1', to: 'i2', count: 2, isVertical: false },
+    { id: 'i2_i3', from: 'i2', to: 'i3', count: 1, isVertical: true },
+    { id: 'i3_i4', from: 'i3', to: 'i4', count: 1, isVertical: false },
+    { id: 'i1_i4', from: 'i1', to: 'i4', count: 1, isVertical: true },
+  ]
+
   return {
-    id: `bridges-${Date.now()}`,
+    id: `bridges-fallback-${Date.now()}`,
     gridSize: size,
-    islands: [],
-    solution: []
+    islands: fallbackIslands,
+    solution: fallbackSolution,
   }
 }

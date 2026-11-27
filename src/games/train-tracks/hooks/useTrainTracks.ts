@@ -1,4 +1,4 @@
-import { useReducer, useEffect } from 'react'
+import { useReducer, useEffect, useCallback } from 'react'
 import { type CellState, type Puzzle, type Difficulty, type Position } from '../logic/types'
 import { generatePuzzle } from '../logic/generator'
 import { validatePuzzle, type ValidationResult } from '../logic/validator'
@@ -28,8 +28,15 @@ type GameAction =
   | { type: 'LOAD_STATE'; state: GameState }
   | { type: 'TICK' }
 
+const ORTHO_DIRS: readonly [number, number][] = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [0, 1],
+]
+
 function createInitialGrid(size: number, start: Position, end: Position): CellState[][] {
-  const grid = Array.from({ length: size }, () => Array(size).fill('empty' as CellState))
+  const grid = Array.from({ length: size }, () => Array<CellState>(size).fill('empty'))
   // Pistas iniciales fijas: estaciones A y B
   grid[start.row][start.col] = 'track'
   grid[end.row][end.col] = 'track'
@@ -47,20 +54,135 @@ function getGridSize(difficulty: Difficulty): number {
 }
 
 function getMinLength(size: number): number {
-  return Math.floor((size * size) * 0.4)
+  return Math.floor(size * size * 0.4)
+}
+
+function cloneConnections(connections: Record<string, string[]>): Record<string, string[]> {
+  const copy: Record<string, string[]> = {}
+  for (const [k, v] of Object.entries(connections)) {
+    copy[k] = [...v]
+  }
+  return copy
+}
+
+function getMaxConns(row: number, col: number, puzzle: Puzzle): number {
+  const isStart = row === puzzle.start.row && col === puzzle.start.col
+  const isEnd = row === puzzle.end.row && col === puzzle.end.col
+  return isStart || isEnd ? 1 : 2
+}
+
+function connectTrackCell(
+  row: number,
+  col: number,
+  grid: CellState[][],
+  connections: Record<string, string[]>,
+  history: string[],
+  puzzle: Puzzle,
+  preferredNeighbors: string[] = []
+): void {
+  const key = `${row},${col}`
+  const size = puzzle.gridSize
+  if (!connections[key]) connections[key] = []
+
+  const maxConns = getMaxConns(row, col, puzzle)
+  const validNeighbors: string[] = []
+
+  for (const [dr, dc] of ORTHO_DIRS) {
+    const nr = row + dr
+    const nc = col + dc
+    if (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+      if (grid[nr][nc] === 'track') {
+        const nKey = `${nr},${nc}`
+        if (connections[key].includes(nKey)) continue
+        const nMax = getMaxConns(nr, nc, puzzle)
+        if ((connections[nKey]?.length || 0) < nMax) {
+          validNeighbors.push(nKey)
+        }
+      }
+    }
+  }
+
+  validNeighbors.sort((a, b) => {
+    const aPref = preferredNeighbors.includes(a) ? 1 : 0
+    const bPref = preferredNeighbors.includes(b) ? 1 : 0
+    if (aPref !== bPref) return bPref - aPref
+    return history.indexOf(b) - history.indexOf(a)
+  })
+
+  const needed = Math.max(0, maxConns - connections[key].length)
+  const toConnect = validNeighbors.slice(0, needed)
+  for (const nKey of toConnect) {
+    connections[key].push(nKey)
+    connections[nKey] = [...(connections[nKey] || []), key]
+  }
+}
+
+function disconnectCellAndHeal(
+  row: number,
+  col: number,
+  grid: CellState[][],
+  connections: Record<string, string[]>,
+  history: string[],
+  puzzle: Puzzle
+): void {
+  const key = `${row},${col}`
+  const size = puzzle.gridSize
+  const conns = connections[key] || []
+
+  for (const nKey of conns) {
+    if (connections[nKey]) {
+      connections[nKey] = connections[nKey].filter(k => k !== key)
+    }
+  }
+  delete connections[key]
+
+  const hIdx = history.indexOf(key)
+  if (hIdx >= 0) history.splice(hIdx, 1)
+
+  // Auto-Heal neighbors
+  for (const nKey of conns) {
+    const [nrStr, ncStr] = nKey.split(',')
+    const nr = parseInt(nrStr, 10)
+    const nc = parseInt(ncStr, 10)
+    const nMax = getMaxConns(nr, nc, puzzle)
+    const needed = nMax - (connections[nKey]?.length || 0)
+
+    if (needed > 0) {
+      const healCands: string[] = []
+      for (const [dr, dc] of ORTHO_DIRS) {
+        const nnr = nr + dr
+        const nnc = nc + dc
+        if (nnr >= 0 && nnr < size && nnc >= 0 && nnc < size) {
+          const nnKey = `${nnr},${nnc}`
+          if (nnKey !== key && !(connections[nKey] || []).includes(nnKey) && grid[nnr][nnc] === 'track') {
+            const nnMax = getMaxConns(nnr, nnc, puzzle)
+            if ((connections[nnKey]?.length || 0) < nnMax) {
+              healCands.push(nnKey)
+            }
+          }
+        }
+      }
+      healCands.sort((a, b) => history.indexOf(b) - history.indexOf(a))
+      const toHeal = healCands.slice(0, needed)
+      for (const hKey of toHeal) {
+        connections[nKey] = [...(connections[nKey] || []), hKey]
+        connections[hKey] = [...(connections[hKey] || []), nKey]
+      }
+    }
+  }
 }
 
 function createNewPuzzleState(difficulty: Difficulty): GameState {
   const size = getGridSize(difficulty)
   const puzzle = generatePuzzle(size, getMinLength(size))
   const grid = createInitialGrid(puzzle.gridSize, puzzle.start, puzzle.end)
-  
+
   const startKey = `${puzzle.start.row},${puzzle.start.col}`
   const endKey = `${puzzle.end.row},${puzzle.end.col}`
-  
+
   const connections: Record<string, string[]> = {
     [startKey]: [],
-    [endKey]: []
+    [endKey]: [],
   }
   const history = [startKey, endKey]
 
@@ -82,6 +204,25 @@ function createNewPuzzleState(difficulty: Difficulty): GameState {
   }
 }
 
+function loadSavedState(difficulty: Difficulty): GameState | null {
+  try {
+    const saved = localStorage.getItem(`gameverse_traintracks_save_${difficulty}`)
+    if (saved) {
+      const parsed = JSON.parse(saved) as Partial<GameState>
+      if (parsed && parsed.puzzle && parsed.grid && parsed.connections && parsed.history) {
+        return parsed as GameState
+      }
+    }
+  } catch {
+    // Corrupt or missing save — start fresh
+  }
+  return null
+}
+
+function initGameState(initialDifficulty: Difficulty): GameState {
+  return loadSavedState(initialDifficulty) ?? createNewPuzzleState(initialDifficulty)
+}
+
 function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'LOAD_STATE':
@@ -97,179 +238,23 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       if (isStart || isEnd) return state
 
       const newGrid = state.grid.map(r => [...r])
-      const newConnections = { ...state.connections }
+      const newConnections = cloneConnections(state.connections)
       const newHistory = [...state.history]
       const key = `${row},${col}`
 
-      if (state.grid[row][col] === 'empty') {
+      const currentState = state.grid[row][col]
+
+      if (currentState === 'empty') {
+        // empty -> track
         newGrid[row][col] = 'track'
         newHistory.push(key)
-        newConnections[key] = []
-
-        const dirs = [[-1,0], [1,0], [0,-1], [0,1]]
-        const validNeighbors: string[] = []
-        for (const [dr, dc] of dirs) {
-          const nr = row + dr, nc = col + dc
-          if (nr >= 0 && nr < state.puzzle.gridSize && nc >= 0 && nc < state.puzzle.gridSize) {
-            const nKey = `${nr},${nc}`
-            if (newGrid[nr][nc] === 'track' || newGrid[nr][nc] === 'overpass') {
-              const isNStart = nr === state.puzzle.start.row && nc === state.puzzle.start.col
-              const isNEnd = nr === state.puzzle.end.row && nc === state.puzzle.end.col
-              const maxConns = (isNStart || isNEnd) ? 1 : (newGrid[nr][nc] === 'overpass' ? 4 : 2)
-              if ((newConnections[nKey]?.length || 0) < maxConns) {
-                validNeighbors.push(nKey)
-              }
-            }
-          }
-        }
-        validNeighbors.sort((a, b) => newHistory.indexOf(b) - newHistory.indexOf(a))
-        const toConnect = validNeighbors.slice(0, 2)
-        for (const nKey of toConnect) {
-          newConnections[key].push(nKey)
-          newConnections[nKey] = [...(newConnections[nKey] || []), key]
-        }
-
-      } else if (state.grid[row][col] === 'track') {
-        const lastKey = newHistory.length > 0 ? newHistory[newHistory.length - 1] : null
-        let isDrawingInto = false
-        if (lastKey && lastKey !== key) {
-           const [lrStr, lcStr] = lastKey.split(',')
-           const lr = parseInt(lrStr, 10), lc = parseInt(lcStr, 10)
-           const dist = Math.abs(lr - row) + Math.abs(lc - col)
-           if (dist === 1) {
-              isDrawingInto = true
-           }
-        }
-
-        if (isDrawingInto) {
-          newGrid[row][col] = 'overpass'
-          const dirs = [[-1,0], [1,0], [0,-1], [0,1]]
-          const validNeighbors: string[] = []
-          for (const [dr, dc] of dirs) {
-            const nr = row + dr, nc = col + dc
-            if (nr >= 0 && nr < state.puzzle.gridSize && nc >= 0 && nc < state.puzzle.gridSize) {
-              const nKey = `${nr},${nc}`
-              if ((newGrid[nr][nc] === 'track' || newGrid[nr][nc] === 'overpass' || (nr === state.puzzle.start.row && nc === state.puzzle.start.col) || (nr === state.puzzle.end.row && nc === state.puzzle.end.col)) && !newConnections[key]?.includes(nKey)) {
-                const isNStart = nr === state.puzzle.start.row && nc === state.puzzle.start.col
-                const isNEnd = nr === state.puzzle.end.row && nc === state.puzzle.end.col
-                const maxConns = (isNStart || isNEnd) ? 1 : (newGrid[nr][nc] === 'overpass' ? 4 : 2)
-                if ((newConnections[nKey]?.length || 0) < maxConns) {
-                  validNeighbors.push(nKey)
-                }
-              }
-            }
-          }
-          validNeighbors.sort((a, b) => newHistory.indexOf(b) - newHistory.indexOf(a))
-          const toConnect = validNeighbors.slice(0, 4 - (newConnections[key]?.length || 0))
-          for (const nKey of toConnect) {
-            newConnections[key].push(nKey)
-            newConnections[nKey] = [...(newConnections[nKey] || []), key]
-          }
-          // Actualizamos el historial
-          const hIdx = newHistory.indexOf(key)
-          if (hIdx >= 0) newHistory.splice(hIdx, 1)
-          newHistory.push(key)
-
-        } else {
-          // Fallthrough to blocked
-          newGrid[row][col] = 'blocked'
-          const conns = newConnections[key] || []
-          for (const nKey of conns) {
-            if (newConnections[nKey]) {
-              newConnections[nKey] = newConnections[nKey].filter(k => k !== key)
-            }
-          }
-          delete newConnections[key]
-          const hIdx = newHistory.indexOf(key)
-          if (hIdx >= 0) newHistory.splice(hIdx, 1)
-
-          // Auto-Heal neighbors
-          for (const nKey of conns) {
-            const [nrStr, ncStr] = nKey.split(',')
-            const nr = parseInt(nrStr, 10), nc = parseInt(ncStr, 10)
-            const isNStart = nr === state.puzzle.start.row && nc === state.puzzle.start.col
-            const isNEnd = nr === state.puzzle.end.row && nc === state.puzzle.end.col
-            const nMax = (isNStart || isNEnd) ? 1 : (newGrid[nr][nc] === 'overpass' ? 4 : 2)
-            
-            const needed = nMax - (newConnections[nKey]?.length || 0)
-            if (needed > 0) {
-              const dirs = [[-1,0], [1,0], [0,-1], [0,1]]
-              const healCands: string[] = []
-              for (const [dr, dc] of dirs) {
-                const nnr = nr + dr, nnc = nc + dc
-                if (nnr >= 0 && nnr < state.puzzle.gridSize && nnc >= 0 && nnc < state.puzzle.gridSize) {
-                  const nnKey = `${nnr},${nnc}`
-                  if (nnKey !== key && !newConnections[nKey].includes(nnKey)) {
-                    if (newGrid[nnr][nnc] === 'track' || newGrid[nnr][nnc] === 'overpass' || (nnr === state.puzzle.start.row && nnc === state.puzzle.start.col) || (nnr === state.puzzle.end.row && nnc === state.puzzle.end.col)) {
-                      const isNNStart = nnr === state.puzzle.start.row && nnc === state.puzzle.start.col
-                      const isNNEnd = nnr === state.puzzle.end.row && nnc === state.puzzle.end.col
-                      const nnMax = (isNNStart || isNNEnd) ? 1 : (newGrid[nnr][nnc] === 'overpass' ? 4 : 2)
-                      if ((newConnections[nnKey]?.length || 0) < nnMax) {
-                        healCands.push(nnKey)
-                      }
-                    }
-                  }
-                }
-              }
-              healCands.sort((a, b) => newHistory.indexOf(b) - newHistory.indexOf(a))
-              const toHeal = healCands.slice(0, needed)
-              for (const hKey of toHeal) {
-                newConnections[nKey].push(hKey)
-                newConnections[hKey] = [...(newConnections[hKey] || []), nKey]
-              }
-            }
-          }
-        }
-
-      } else if (state.grid[row][col] === 'overpass') {
+        connectTrackCell(row, col, newGrid, newConnections, newHistory, state.puzzle)
+      } else if (currentState === 'track' || currentState === 'overpass') {
+        // track -> blocked
         newGrid[row][col] = 'blocked'
-        const conns = newConnections[key] || []
-        for (const nKey of conns) {
-          if (newConnections[nKey]) {
-            newConnections[nKey] = newConnections[nKey].filter(k => k !== key)
-          }
-        }
-        delete newConnections[key]
-        const hIdx = newHistory.indexOf(key)
-        if (hIdx >= 0) newHistory.splice(hIdx, 1)
-
-        // Auto-Heal neighbors
-        for (const nKey of conns) {
-          const [nrStr, ncStr] = nKey.split(',')
-          const nr = parseInt(nrStr, 10), nc = parseInt(ncStr, 10)
-          const isNStart = nr === state.puzzle.start.row && nc === state.puzzle.start.col
-          const isNEnd = nr === state.puzzle.end.row && nc === state.puzzle.end.col
-          const nMax = (isNStart || isNEnd) ? 1 : (newGrid[nr][nc] === 'overpass' ? 4 : 2)
-          
-          const needed = nMax - (newConnections[nKey]?.length || 0)
-          if (needed > 0) {
-            const dirs = [[-1,0], [1,0], [0,-1], [0,1]]
-            const healCands: string[] = []
-            for (const [dr, dc] of dirs) {
-              const nnr = nr + dr, nnc = nc + dc
-              if (nnr >= 0 && nnr < state.puzzle.gridSize && nnc >= 0 && nnc < state.puzzle.gridSize) {
-                const nnKey = `${nnr},${nnc}`
-                if (nnKey !== key && !newConnections[nKey].includes(nnKey)) {
-                  if (newGrid[nnr][nnc] === 'track' || newGrid[nnr][nnc] === 'overpass' || (nnr === state.puzzle.start.row && nnc === state.puzzle.start.col) || (nnr === state.puzzle.end.row && nnc === state.puzzle.end.col)) {
-                    const isNNStart = nnr === state.puzzle.start.row && nnc === state.puzzle.start.col
-                    const isNNEnd = nnr === state.puzzle.end.row && nnc === state.puzzle.end.col
-                    const nnMax = (isNNStart || isNNEnd) ? 1 : (newGrid[nnr][nnc] === 'overpass' ? 4 : 2)
-                    if ((newConnections[nnKey]?.length || 0) < nnMax) {
-                      healCands.push(nnKey)
-                    }
-                  }
-                }
-              }
-            }
-            healCands.sort((a, b) => newHistory.indexOf(b) - newHistory.indexOf(a))
-            const toHeal = healCands.slice(0, needed)
-            for (const hKey of toHeal) {
-              newConnections[nKey].push(hKey)
-              newConnections[hKey] = [...(newConnections[hKey] || []), nKey]
-            }
-          }
-        }
+        disconnectCellAndHeal(row, col, newGrid, newConnections, newHistory, state.puzzle)
       } else {
+        // blocked -> empty
         newGrid[row][col] = 'empty'
       }
 
@@ -298,19 +283,22 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'APPLY_HINT': {
       if (state.isVictory) return state
-      
+
       const newGrid = state.grid.map(row => [...row])
+      const newConnections = cloneConnections(state.connections)
+      const newHistory = [...state.history]
       const solution = state.puzzle.solution
       let changed = false
       let targetCell: Position | null = null
 
-      // 1. Quitar una vía sobrante que el jugador haya puesto por error
       const isSolutionCell = (r: number, c: number) => solution.some(p => p.row === r && p.col === c)
-      
+
+      // 1. Quitar una vía sobrante que el jugador haya puesto por error
       for (let r = 0; r < state.puzzle.gridSize; r++) {
         for (let c = 0; c < state.puzzle.gridSize; c++) {
-          if (newGrid[r][c] === 'track' && !isSolutionCell(r, c)) {
+          if ((newGrid[r][c] === 'track' || newGrid[r][c] === 'overpass') && !isSolutionCell(r, c)) {
             newGrid[r][c] = 'blocked'
+            disconnectCellAndHeal(r, c, newGrid, newConnections, newHistory, state.puzzle)
             changed = true
             targetCell = { row: r, col: c }
             break
@@ -319,11 +307,20 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         if (changed) break
       }
 
-      // 2. Si no había errores, poner la siguiente vía correcta
+      // 2. Si no había errores, poner la siguiente vía correcta preservando las conexiones existentes
       if (!changed) {
-        for (const pos of solution) {
+        for (let i = 0; i < solution.length; i++) {
+          const pos = solution[i]
           if (newGrid[pos.row][pos.col] !== 'track') {
             newGrid[pos.row][pos.col] = 'track'
+            const key = `${pos.row},${pos.col}`
+            if (!newHistory.includes(key)) newHistory.push(key)
+
+            const preferredNeighbors: string[] = []
+            if (i > 0) preferredNeighbors.push(`${solution[i - 1].row},${solution[i - 1].col}`)
+            if (i < solution.length - 1) preferredNeighbors.push(`${solution[i + 1].row},${solution[i + 1].col}`)
+
+            connectTrackCell(pos.row, pos.col, newGrid, newConnections, newHistory, state.puzzle, preferredNeighbors)
             changed = true
             targetCell = pos
             break
@@ -332,28 +329,6 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       }
 
       if (changed) {
-        // Recalcular conexiones simplificadas para el hint (sin overpass por ahora, para no liar)
-        // Solo para que el validador y UI lo procesen si aplica.
-        // Lo ideal es reconstruir el camino del hint... pero para no complicar el código
-        // podemos simplemente reconstruir connections desde la solution.
-        const newConnections: Record<string, string[]> = {}
-        const newHistory: string[] = []
-        for (const pos of solution) {
-           const k = `${pos.row},${pos.col}`
-           if (newGrid[pos.row][pos.col] === 'track') {
-             newConnections[k] = []
-             newHistory.push(k)
-           }
-        }
-        for (let i = 0; i < solution.length - 1; i++) {
-           const k1 = `${solution[i].row},${solution[i].col}`
-           const k2 = `${solution[i+1].row},${solution[i+1].col}`
-           if (newGrid[solution[i].row][solution[i].col] === 'track' && newGrid[solution[i+1].row][solution[i+1].col] === 'track') {
-             if (!newConnections[k1].includes(k2)) newConnections[k1].push(k2)
-             if (!newConnections[k2].includes(k1)) newConnections[k2].push(k1)
-           }
-        }
-        // añadir start y end vacios si no están
         const sKey = `${state.puzzle.start.row},${state.puzzle.start.col}`
         const eKey = `${state.puzzle.end.row},${state.puzzle.end.col}`
         if (!newConnections[sKey]) newConnections[sKey] = []
@@ -377,16 +352,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'SET_DIFFICULTY': {
-      try {
-        const saved = localStorage.getItem(`gameverse_traintracks_save_${action.difficulty}`)
-        if (saved) {
-          const parsed = JSON.parse(saved)
-          if (parsed && parsed.puzzle && parsed.grid && parsed.connections && parsed.history) {
-            return parsed as GameState
-          }
-        }
-      } catch (e) {}
-      return createNewPuzzleState(action.difficulty)
+      return loadSavedState(action.difficulty) ?? createNewPuzzleState(action.difficulty)
     }
 
     case 'NEXT_PUZZLE': {
@@ -399,7 +365,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       const endKey = `${state.puzzle.end.row},${state.puzzle.end.col}`
       const connections: Record<string, string[]> = { [startKey]: [], [endKey]: [] }
       const history = [startKey, endKey]
-      
+
       const validation = validatePuzzle(grid, state.puzzle, connections)
 
       return {
@@ -410,6 +376,7 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         validation,
         isVictory: false,
         time: 0,
+        moves: 0,
         isRunning: true,
         hintedCell: null,
       }
@@ -429,24 +396,11 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 }
 
 export function useTrainTracks(initialDifficulty: Difficulty = 'easy') {
-  const [state, dispatch] = useReducer(gameReducer, null as any, () => {
-    try {
-      const saved = localStorage.getItem(`gameverse_traintracks_save_${initialDifficulty}`)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed && parsed.puzzle && parsed.grid && parsed.connections && parsed.history) {
-          return parsed as GameState
-        }
-      }
-    } catch {
-      // Corrupt or missing save — start fresh
-    }
-    return createNewPuzzleState(initialDifficulty)
-  })
+  const [state, dispatch] = useReducer(gameReducer, initialDifficulty, initGameState)
 
   // Timer Tick effect
   useEffect(() => {
-    let interval: NodeJS.Timeout | null = null
+    let interval: ReturnType<typeof setInterval> | null = null
     if (state.isRunning) {
       interval = setInterval(() => {
         dispatch({ type: 'TICK' })
@@ -457,13 +411,21 @@ export function useTrainTracks(initialDifficulty: Difficulty = 'easy') {
     }
   }, [state.isRunning])
 
-  const saveProgress = () => {
-    localStorage.setItem(`gameverse_traintracks_save_${state.difficulty}`, JSON.stringify(state))
-  }
+  const saveProgress = useCallback(() => {
+    try {
+      localStorage.setItem(`gameverse_traintracks_save_${state.difficulty}`, JSON.stringify(state))
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [state])
 
-  const clearProgress = () => {
-    localStorage.removeItem(`gameverse_traintracks_save_${state.difficulty}`)
-  }
+  const clearProgress = useCallback(() => {
+    try {
+      localStorage.removeItem(`gameverse_traintracks_save_${state.difficulty}`)
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state.difficulty])
 
   return {
     state,
@@ -480,9 +442,12 @@ export function useTrainTracks(initialDifficulty: Difficulty = 'easy') {
       clearProgress()
       dispatch({ type: 'NEXT_PUZZLE' })
     },
-    resetPuzzle: () => dispatch({ type: 'RESET_PUZZLE' }),
+    resetPuzzle: () => {
+      clearProgress()
+      dispatch({ type: 'RESET_PUZZLE' })
+    },
     applyHint: () => dispatch({ type: 'APPLY_HINT' }),
     saveProgress,
-    clearProgress
+    clearProgress,
   }
 }

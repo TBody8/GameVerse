@@ -1,11 +1,12 @@
 import { useKakuro } from './hooks/useKakuro'
+import { type Difficulty } from './logic/types'
 import { Board } from './components/Board'
 import { NumberPad } from './components/NumberPad'
 import DifficultySelector from '@/components/game-shared/DifficultySelector'
 import GameHeaderWidget from '@/components/game-shared/GameHeader'
 import VictoryScreen from '@/components/game-shared/VictoryScreen'
 import GameInfoModal from '@/components/game-shared/GameInfoModal'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePageTransition } from '@/components/layout/PageTransitionWrapper'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
@@ -13,7 +14,7 @@ import { useLingui } from '@lingui/react'
 export default function Kakuro() {
   useLingui()
   const { state, setCell, setDifficulty, nextPuzzle, resetPuzzle, applyHint, saveProgress, clearProgress } = useKakuro('easy')
-  const [selectedCell, setSelectedCell] = useState<{row: number, col: number} | null>(null)
+  const [selectedCell, setSelectedCell] = useState<{ row: number; col: number } | null>(null)
   const [showVictory, setShowVictory] = useState(false)
   const [showInfo, setShowInfo] = useState(false)
   const { navigateWithTransition } = usePageTransition()
@@ -44,31 +45,28 @@ export default function Kakuro() {
   ]
 
   useEffect(() => {
-    if (state.isVictory) {
-      const timer = setTimeout(() => setShowVictory(true), 500)
-      return () => clearTimeout(timer)
-    } else {
-      setShowVictory(false)
-    }
+    if (!state.isVictory) return
+    const timer = setTimeout(() => setShowVictory(true), 500)
+    return () => clearTimeout(timer)
   }, [state.isVictory])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (showVictory || showInfo || !selectedCell) return
-      
-      const num = parseInt(e.key)
+
+      const num = parseInt(e.key, 10)
       if (!isNaN(num) && num >= 1 && num <= 9) {
         setCell(selectedCell.row, selectedCell.col, num)
       } else if (e.key === 'Backspace' || e.key === 'Delete') {
         setCell(selectedCell.row, selectedCell.col, undefined)
       }
     }
-    
+
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [selectedCell, showVictory, showInfo, setCell])
 
-  const handleDifficultyChange = (diff: any) => {
+  const handleDifficultyChange = (diff: Difficulty) => {
     setShowVictory(false)
     setSelectedCell(null)
     setDifficulty(diff)
@@ -86,22 +84,27 @@ export default function Kakuro() {
     nextPuzzle()
   }
 
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     if (state.moves > 0 && !state.isVictory) {
       saveProgress()
     } else if (state.isVictory || state.moves === 0) {
       clearProgress()
     }
     navigateWithTransition('/')
-  }
+  }, [state.moves, state.isVictory, saveProgress, clearProgress, navigateWithTransition])
+
+  const handleBackRef = useRef(handleBack)
+  useEffect(() => {
+    handleBackRef.current = handleBack
+  }, [handleBack])
 
   useEffect(() => {
     const onGlobalExitRequest = () => {
-      handleBack()
+      handleBackRef.current()
     }
     window.addEventListener('request-game-exit', onGlobalExitRequest)
     return () => window.removeEventListener('request-game-exit', onGlobalExitRequest)
-  }, [state.isVictory, state.moves, state.difficulty])
+  }, [])
 
   return (
     <div
@@ -122,8 +125,8 @@ export default function Kakuro() {
           state.difficulty === 'hard' ? t`10x10` : t`12x12`
         }
         time={state.time}
-        onReset={resetPuzzle}
-        onNext={nextPuzzle}
+        onReset={handleReset}
+        onNext={handleNext}
         onBack={handleBack}
         onHint={applyHint}
         onInfo={() => setShowInfo(true)}
@@ -165,12 +168,12 @@ export default function Kakuro() {
       </div>
 
       <div style={{ width: '100%', maxWidth: '400px' }}>
-        <NumberPad 
+        <NumberPad
           onSelect={(num) => {
             if (selectedCell) {
               setCell(selectedCell.row, selectedCell.col, num)
             }
-          }} 
+          }}
         />
       </div>
 
@@ -195,14 +198,14 @@ export default function Kakuro() {
         />
       )}
 
-      {showVictory && (
-        <VictoryScreen 
-          time={state.time} 
-          onNext={handleNext} 
-          onReset={handleReset} 
-          gameId="kakuro" 
-          difficulty={state.difficulty} 
-          message={t`¡Has completado el Kakuro correctamente!`} 
+      {state.isVictory && showVictory && (
+        <VictoryScreen
+          time={state.time}
+          onNext={handleNext}
+          onReset={handleReset}
+          gameId="kakuro"
+          difficulty={state.difficulty}
+          message={t`¡Has completado el Kakuro correctamente!`}
         />
       )}
     </div>

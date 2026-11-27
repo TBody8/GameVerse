@@ -1,14 +1,22 @@
 // Web Audio API sintetizador nativo para efectos de sonido retro de consola
 // Sin peso de archivos, latencia cero, funciona 100% offline
 
+interface WindowWithWebkitAudio extends Window {
+  webkitAudioContext?: typeof AudioContext
+}
+
 let audioCtx: AudioContext | null = null
 
 function getAudioContext(): AudioContext {
   if (!audioCtx) {
-    audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const AudioCtx = window.AudioContext || (window as WindowWithWebkitAudio).webkitAudioContext
+    if (!AudioCtx) {
+      throw new Error('Web Audio API not supported')
+    }
+    audioCtx = new AudioCtx()
   }
   if (audioCtx.state === 'suspended') {
-    audioCtx.resume()
+    audioCtx.resume()?.catch(() => {})
   }
   return audioCtx
 }
@@ -62,7 +70,9 @@ export function playBlock(): void {
 
     osc.start(now)
     osc.stop(now + 0.04)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Melodía triunfal retro al ganar
@@ -90,7 +100,9 @@ export function playVictorySound(): void {
       osc.start(now + index * 0.08)
       osc.stop(now + index * 0.08 + 0.18)
     })
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Acorde de inicialización de la consola al arrancar
@@ -120,7 +132,9 @@ export function playBootSound(): void {
       osc.start(now + index * 0.06)
       osc.stop(now + index * 0.06 + 0.4)
     })
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido de barrido de frecuencia (swoosh/ warp espacial de neón) al cargar juego
@@ -148,7 +162,9 @@ export function playSwooshSound(): void {
 
     osc.start(now)
     osc.stop(now + 0.55)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido elegante al pedir una pista
@@ -177,7 +193,9 @@ export function playHintSound(): void {
       osc.start(now + index * 0.04)
       osc.stop(now + index * 0.04 + 0.4)
     })
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Micro-clics analógicos rápidos (bips de datos de neón) para el efecto Scramble de escritura
@@ -201,7 +219,9 @@ export function playTypeSound(): void {
 
     osc.start(now)
     osc.stop(now + 0.012)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido sutil al seleccionar una isla
@@ -225,7 +245,9 @@ export function playSelect(): void {
 
     osc.start(now)
     osc.stop(now + 0.06)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido suave al deseleccionar una isla
@@ -249,7 +271,9 @@ export function playDeselect(): void {
 
     osc.start(now)
     osc.stop(now + 0.05)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido al colocar un puente nuevo
@@ -273,7 +297,9 @@ export function playBridgePlace(): void {
 
     osc.start(now)
     osc.stop(now + 0.1)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido al upgrade a puente doble
@@ -297,7 +323,9 @@ export function playBridgeUpgrade(): void {
 
     osc.start(now)
     osc.stop(now + 0.1)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }
 
 // Sonido al borrar un puente
@@ -321,5 +349,7 @@ export function playBridgeRemove(): void {
 
     osc.start(now)
     osc.stop(now + 0.06)
-  } catch {}
+  } catch {
+    // Silencioso si Web Audio API no está disponible
+  }
 }

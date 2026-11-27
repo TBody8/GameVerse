@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { X } from '@phosphor-icons/react'
+import { t } from '@lingui/macro'
 import { playTick } from '@/utils/audio'
 
 export interface GameRuleSection {
@@ -13,8 +15,24 @@ interface GameInfoModalProps {
 }
 
 export default function GameInfoModal({ gameName, sections, onClose }: GameInfoModalProps) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTick()
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
+
+  const formattedGameName = gameName.toUpperCase()
+
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="game-info-modal-title"
       style={{
         position: 'fixed',
         inset: 0,
@@ -61,6 +79,7 @@ export default function GameInfoModal({ gameName, sections, onClose }: GameInfoM
           }}
         >
           <h3
+            id="game-info-modal-title"
             style={{
               fontSize: 'var(--text-lg)',
               fontWeight: 700,
@@ -70,7 +89,7 @@ export default function GameInfoModal({ gameName, sections, onClose }: GameInfoM
               margin: 0,
             }}
           >
-            [ INFO: {gameName.toUpperCase()} ]
+            {t`[ INFO: ${formattedGameName} ]`}
           </h3>
           <button
             onClick={() => {
@@ -78,13 +97,15 @@ export default function GameInfoModal({ gameName, sections, onClose }: GameInfoM
               onClose()
             }}
             className="neon-glow-hover"
-            aria-label="Cerrar información"
+            aria-label={t`Cerrar información`}
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '32px',
-              height: '32px',
+              minWidth: '44px',
+              minHeight: '44px',
+              width: '44px',
+              height: '44px',
               borderRadius: 'var(--radius-md)',
               color: 'var(--color-text-secondary)',
               backgroundColor: 'transparent',
@@ -126,10 +147,12 @@ export default function GameInfoModal({ gameName, sections, onClose }: GameInfoM
                   marginBottom: 'var(--space-3)',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 'var(--space-2)'
+                  gap: 'var(--space-2)',
                 }}
               >
-                <span style={{ color: 'var(--color-text-secondary)', fontSize: '10px' }}>{String(idx + 1).padStart(2, '0')} //</span>
+                <span style={{ color: 'var(--color-text-secondary)', fontSize: '10px' }}>
+                  {String(idx + 1).padStart(2, '0')} //
+                </span>
                 {section.title}
               </h4>
               <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>

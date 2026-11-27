@@ -1,3 +1,5 @@
+import { t } from '@lingui/macro'
+
 export default function Footer() {
   return (
     <footer
@@ -15,7 +17,7 @@ export default function Footer() {
             fontFamily: 'var(--font-mono)',
           }}
         >
-          [ DEVICE STATUS: 100% OFFLINE ]
+          {t`[ DEVICE STATUS: 100% OFFLINE ]`}
         </span>
 
         <span
@@ -27,7 +29,7 @@ export default function Footer() {
             fontWeight: 600,
           }}
         >
-          NEON POWERED
+          {t`NEON POWERED`}
         </span>
       </div>
     </footer>

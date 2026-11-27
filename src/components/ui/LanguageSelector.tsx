@@ -2,6 +2,7 @@ import { useLocale } from '@/i18n/provider'
 import { LOCALES, type Locale } from '@/i18n/config'
 import { useState, useRef, useEffect } from 'react'
 import { GlobeSimple, Check } from '@phosphor-icons/react'
+import { t } from '@lingui/macro'
 import { playTick } from '@/utils/audio'
 
 export default function LanguageSelector() {
@@ -15,8 +16,17 @@ export default function LanguageSelector() {
         setIsOpen(false)
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   return (
@@ -24,9 +34,11 @@ export default function LanguageSelector() {
       <button
         onClick={() => {
           playTick()
-          setIsOpen(!isOpen)
+          setIsOpen((prev) => !prev)
         }}
-        aria-label="Seleccionar idioma"
+        aria-label={t`Seleccionar idioma`}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
         className="lang-btn neon-glow-hover"
         style={{
           display: 'flex',
@@ -47,11 +59,12 @@ export default function LanguageSelector() {
 
       {isOpen && (
         <ul
+          role="listbox"
           className="lang-popover"
           style={{
             position: 'absolute',
             top: 'calc(100% + var(--space-2))',
-            right: 0,
+            insetInlineEnd: 0,
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
             borderRadius: 'var(--radius-md)',
@@ -64,7 +77,7 @@ export default function LanguageSelector() {
           }}
         >
           {(Object.keys(LOCALES) as Locale[]).map((loc) => (
-            <li key={loc} style={{ width: '100%' }}>
+            <li key={loc} role="option" aria-selected={loc === currentLocale} style={{ width: '100%' }}>
               <button
                 onClick={() => {
                   playTick()
@@ -78,7 +91,7 @@ export default function LanguageSelector() {
                   width: '100%',
                   padding: 'var(--space-2) var(--space-4)',
                   fontSize: 'var(--text-sm)',
-                  textAlign: 'left',
+                  textAlign: 'start',
                   color: loc === currentLocale ? 'var(--color-accent-text)' : 'var(--color-text-primary)',
                   backgroundColor: loc === currentLocale ? 'var(--color-accent-subtle)' : 'transparent',
                   transition: 'background-color var(--transition-fast)',

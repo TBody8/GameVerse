@@ -1,2 +1,1 @@
-import React from 'react';
-export default React.lazy(() => import('./Kakuro'));
+export { default } from './Kakuro'

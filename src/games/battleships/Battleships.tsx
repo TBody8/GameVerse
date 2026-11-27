@@ -1,16 +1,23 @@
 import { useBattleships } from './hooks/useBattleships'
+import { type Difficulty, type Puzzle } from './logic/types'
+import { type ValidationResult } from './logic/validator'
 import Board from './components/Board'
 import GameHeaderWidget from '@/components/game-shared/GameHeader'
 import DifficultySelector from '@/components/game-shared/DifficultySelector'
 import VictoryScreen from '@/components/game-shared/VictoryScreen'
 import GameInfoModal from '@/components/game-shared/GameInfoModal'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePageTransition } from '@/components/layout/PageTransitionWrapper'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
 
+interface FleetStatusProps {
+  puzzle: Puzzle
+  fleetStatus: ValidationResult['fleetStatus']
+}
+
 // Subcomponente para renderizar la flota
-function FleetStatus({ puzzle, fleetStatus }: any) {
+function FleetStatus({ puzzle, fleetStatus }: FleetStatusProps) {
   const fleetSizes = Object.keys(puzzle.fleet).map(Number).sort((a, b) => b - a)
 
   return (
@@ -96,16 +103,12 @@ export default function Battleships() {
 
   // Revisar victoria directamente
   useEffect(() => {
-    if (state.isVictory) {
-      // Pequeño delay para saborear la victoria antes de que salte la pantalla
-      const timer = setTimeout(() => setShowVictory(true), 500)
-      return () => clearTimeout(timer)
-    } else {
-      setShowVictory(false)
-    }
+    if (!state.isVictory) return
+    const timer = setTimeout(() => setShowVictory(true), 500)
+    return () => clearTimeout(timer)
   }, [state.isVictory])
 
-  const handleDifficultyChange = (diff: any) => {
+  const handleDifficultyChange = (diff: Difficulty) => {
     setShowVictory(false)
     setDifficulty(diff)
   }
@@ -120,22 +123,27 @@ export default function Battleships() {
     nextPuzzle()
   }
 
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     if (state.moves > 0 && !state.isVictory) {
       saveProgress()
     } else if (state.isVictory || state.moves === 0) {
       clearProgress()
     }
     navigateWithTransition('/')
-  }
+  }, [state.moves, state.isVictory, saveProgress, clearProgress, navigateWithTransition])
+
+  const handleBackRef = useRef(handleBack)
+  useEffect(() => {
+    handleBackRef.current = handleBack
+  }, [handleBack])
 
   useEffect(() => {
     const onGlobalExitRequest = () => {
-      handleBack()
+      handleBackRef.current()
     }
     window.addEventListener('request-game-exit', onGlobalExitRequest)
     return () => window.removeEventListener('request-game-exit', onGlobalExitRequest)
-  }, [state.isVictory, state.moves, state.difficulty])
+  }, [])
 
   return (
     <div
@@ -156,8 +164,8 @@ export default function Battleships() {
           state.difficulty === 'hard' ? t`Difícil` : t`Experto`
         }
         time={state.time}
-        onReset={resetPuzzle}
-        onNext={nextPuzzle}
+        onReset={handleReset}
+        onNext={handleNext}
         onBack={handleBack}
         onHint={applyHint}
         onInfo={() => setShowInfo(true)}
@@ -171,6 +179,7 @@ export default function Battleships() {
 
       {/* Contenedor aislado para el color Cian Táctico solo en la cuadrícula */}
       <div style={{
+        width: '100%',
         '--color-accent': '#06B6D4', // cyan-500
         '--color-accent-hover': '#0891B2', // cyan-600
         '--color-accent-subtle': 'rgba(6, 182, 212, 0.15)',
@@ -189,8 +198,8 @@ export default function Battleships() {
       </div>
 
       {/* Panel de Estado de la Flota */}
-      <FleetStatus 
-        puzzle={state.puzzle} 
+      <FleetStatus
+        puzzle={state.puzzle}
         fleetStatus={state.validation.fleetStatus}
       />
 
@@ -204,7 +213,7 @@ export default function Battleships() {
           marginTop: 'var(--space-4)',
         }}
       >
-        Toca celdas vacías para ciclar entre: Agua (ola) → Barco → Vacío. Los barcos no pueden tocarse entre sí.
+        {t`Toca celdas vacías para ciclar entre: Agua (ola) → Barco → Vacío. Los barcos no pueden tocarse entre sí.`}
       </p>
 
       {showInfo && (
@@ -215,7 +224,16 @@ export default function Battleships() {
         />
       )}
 
-      {showVictory && <VictoryScreen time={state.time} onNext={handleNext} onReset={handleReset} gameId="battleships" difficulty={state.difficulty} message="¡La flota enemiga ha sido completamente hundida!" />}
+      {state.isVictory && showVictory && (
+        <VictoryScreen
+          time={state.time}
+          onNext={handleNext}
+          onReset={handleReset}
+          gameId="battleships"
+          difficulty={state.difficulty}
+          message={t`¡La flota enemiga ha sido completamente hundida!`}
+        />
+      )}
     </div>
   )
 }

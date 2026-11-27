@@ -1,7 +1,7 @@
 import { type CellState, type Position } from '../logic/types'
 import { getTrackPiece } from '../logic/orientation'
 import Track from './Track'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, type KeyboardEvent } from 'react'
 import { gsap } from 'gsap'
 import { playTick, playBlock } from '@/utils/audio'
 
@@ -24,22 +24,24 @@ export default function Cell({ row, col, state, grid, start, end, isHinted, conn
 
   const cellRef = useRef<SVGGElement>(null)
 
-  // Animación de Hint
+  // Animación de Hint con limpieza en unmount
   useEffect(() => {
-    if (isHinted && cellRef.current) {
-      // Fade in elegante + Palpitamiento suave de escala
+    if (!isHinted || !cellRef.current) return
+
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline()
       tl.fromTo(
         cellRef.current,
         { opacity: 0, scale: 0.8 },
         { opacity: 1, scale: 1.1, duration: 0.3, ease: 'power2.out' }
-      )
-      .to(cellRef.current, {
+      ).to(cellRef.current, {
         scale: 1,
         duration: 0.5,
-        ease: 'elastic.out(1.2, 0.5)'
+        ease: 'elastic.out(1.2, 0.5)',
       })
-    }
+    }, cellRef)
+
+    return () => ctx.revert()
   }, [isHinted])
 
   const handleClick = () => {
@@ -64,12 +66,29 @@ export default function Cell({ row, col, state, grid, start, end, isHinted, conn
     onClick()
   }
 
+  const handleKeyDown = (e: KeyboardEvent<SVGGElement>) => {
+    if (isFixed) return
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   const trackPieceType = getTrackPiece(row, col, grid, start, end, connections)
+  const cellLabel = isStart
+    ? `Station A (${row + 1}, ${col + 1})`
+    : isEnd
+      ? `Station B (${row + 1}, ${col + 1})`
+      : `Row ${row + 1}, Column ${col + 1}: ${state}`
 
   return (
     <g
       ref={cellRef}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role={isFixed ? undefined : 'button'}
+      tabIndex={isFixed ? undefined : 0}
+      aria-label={cellLabel}
       style={{ cursor: isFixed ? 'default' : 'pointer', transformOrigin: `${col * 100 + 50}px ${row * 100 + 50}px` }}
     >
       {/* Fondo de la celda de la rejilla arcade */}

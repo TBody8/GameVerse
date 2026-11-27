@@ -1,6 +1,6 @@
-import { useReducer, useEffect } from 'react'
-import { Difficulty } from '@/types/game'
-import { Puzzle, Bridge, ValidationResult } from '../logic/types'
+import { useReducer, useEffect, useCallback } from 'react'
+import { type Difficulty } from '@/types/game'
+import { type Puzzle, type Bridge, type ValidationResult } from '../logic/types'
 import { generateBridgesPuzzle } from '../logic/generator'
 import { validateBridges } from '../logic/validator'
 
@@ -17,8 +17,8 @@ interface GameState {
 }
 
 type Action =
-  | { type: 'SET_DIFFICULTY'; payload: Difficulty }
-  | { type: 'SELECT_ISLAND'; payload: string }
+  | { type: 'SET_DIFFICULTY'; payload: Difficulty; savedState?: GameState | null }
+  | { type: 'SELECT_ISLAND'; payload: string | null }
   | { type: 'TOGGLE_BRIDGE'; from: string; to: string }
   | { type: 'RESET' }
   | { type: 'NEXT' }
@@ -53,6 +53,40 @@ function getBridgeId(id1: string, id2: string): string {
   return [id1, id2].sort().join('_')
 }
 
+function createNewPuzzleState(difficulty: Difficulty): GameState {
+  const p = generateBridgesPuzzle(difficulty)
+  return {
+    difficulty,
+    puzzle: p,
+    bridges: [],
+    validation: validateBridges(p, []),
+    time: 0,
+    moves: 0,
+    isVictory: false,
+    hintedIslandId: null,
+    selectedIslandId: null,
+  }
+}
+
+function loadSavedState(difficulty: Difficulty): GameState | null {
+  try {
+    const saved = localStorage.getItem(`gameverse_bridges_save_${difficulty}`)
+    if (saved) {
+      const parsed = JSON.parse(saved) as Partial<GameState>
+      if (parsed && parsed.puzzle) {
+        return { ...(parsed as GameState), selectedIslandId: null }
+      }
+    }
+  } catch {
+    // Ignore corrupt save
+  }
+  return null
+}
+
+function initGameState(initialDifficulty: Difficulty): GameState {
+  return loadSavedState(initialDifficulty) ?? createNewPuzzleState(initialDifficulty)
+}
+
 function toggleBridgeLogic(state: GameState, from: string, to: string, keepSelection: boolean = false): GameState {
   const fIsl = state.puzzle.islands.find(i => i.id === from)
   const tIsl = state.puzzle.islands.find(i => i.id === to)
@@ -80,7 +114,7 @@ function toggleBridgeLogic(state: GameState, from: string, to: string, keepSelec
       from,
       to,
       count: 1,
-      isVertical: isVert
+      isVertical: isVert,
     })
   }
 
@@ -93,7 +127,8 @@ function toggleBridgeLogic(state: GameState, from: string, to: string, keepSelec
     moves: state.moves + 1,
     isVictory: val.isVictory,
     hintedIslandId: null,
-    selectedIslandId: keepSelection ? to : null
+    // Keep `from` selected so tapping `to` repeatedly cycles 0 -> 1 -> 2 -> 0 smoothly
+    selectedIslandId: keepSelection ? from : null,
   }
 }
 
@@ -101,49 +136,17 @@ function reducer(state: GameState, action: Action): GameState {
   switch (action.type) {
     case 'LOAD_STATE':
       return action.payload || state
+
     case 'SET_DIFFICULTY': {
       if (action.payload === state.difficulty) {
         return { ...state, selectedIslandId: null }
       }
-      
-      // Guardar progreso actual antes de cambiar
-      if (state.moves > 0 && !state.isVictory) {
-        try {
-          localStorage.setItem(`gameverse_bridges_save_${state.difficulty}`, JSON.stringify(state))
-        } catch {}
-      } else if (state.isVictory) {
-        try {
-          localStorage.removeItem(`gameverse_bridges_save_${state.difficulty}`)
-        } catch {}
+      if (action.savedState) {
+        return { ...action.savedState, selectedIslandId: null }
       }
-      
-      // Intentar recuperar el progreso de la nueva dificultad elegida
-      try {
-        const saved = localStorage.getItem(`gameverse_bridges_save_${action.payload}`)
-        if (saved) {
-          const parsed = JSON.parse(saved)
-          if (parsed && parsed.puzzle) {
-            // Deseleccionar al volver a cargar
-            return { ...parsed, selectedIslandId: null } as GameState
-          }
-        }
-      } catch (e) {}
-
-      // Si no había partida guardada, generar un puzzle nuevo
-      const p = generateBridgesPuzzle(action.payload)
-      return {
-        ...state,
-        difficulty: action.payload,
-        puzzle: p,
-        bridges: [],
-        validation: validateBridges(p, []),
-        time: 0,
-        moves: 0,
-        isVictory: false,
-        hintedIslandId: null,
-        selectedIslandId: null
-      }
+      return createNewPuzzleState(action.payload)
     }
+
     case 'NEXT':
     case 'RESET': {
       const p = action.type === 'NEXT' ? generateBridgesPuzzle(state.difficulty) : state.puzzle
@@ -156,12 +159,17 @@ function reducer(state: GameState, action: Action): GameState {
         moves: 0,
         isVictory: false,
         hintedIslandId: null,
-        selectedIslandId: null
+        selectedIslandId: null,
       }
     }
+
     case 'SELECT_ISLAND': {
       if (state.isVictory) return state
       const clickedId = action.payload
+
+      if (!clickedId) {
+        return { ...state, selectedIslandId: null }
+      }
 
       if (state.selectedIslandId) {
         if (state.selectedIslandId === clickedId) {
@@ -189,101 +197,95 @@ function reducer(state: GameState, action: Action): GameState {
 
       return { ...state, selectedIslandId: clickedId }
     }
+
     case 'TOGGLE_BRIDGE': {
       if (state.isVictory) return state
       return toggleBridgeLogic(state, action.from, action.to)
     }
+
     case 'APPLY_HINT': {
       if (state.isVictory) return state
 
-      // 1. Fase de Detección de Errores:
-      // Comparamos los puentes actuales con la solución original.
-      // Si el jugador ha puesto un puente que no existe en la solución o con un count mayor al real,
-      // marcamos ESE puente como un error para que lo corrija.
+      // 1. Fase de Detección de Errores
       for (const currentBridge of state.bridges) {
         const solutionBridge = state.puzzle.solution.find(s => s.id === currentBridge.id)
         if (!solutionBridge || currentBridge.count > solutionBridge.count) {
-          // Generamos un ID de hint con el formato 'error_{bridgeId}_{timestamp}'
           return { ...state, hintedIslandId: `error_${currentBridge.id}_${Date.now()}` }
         }
       }
 
-      // 2. Fase de Sugerencia de Conexión:
-      // Si no hay errores, buscamos un puente en la solución que el jugador AÚN NO haya puesto.
+      // 2. Fase de Sugerencia de Conexión
       for (const solutionBridge of state.puzzle.solution) {
         const currentBridge = state.bridges.find(b => b.id === solutionBridge.id)
         if (!currentBridge || currentBridge.count < solutionBridge.count) {
-          // Sugerimos que preste atención a estas dos islas, con el formato 'pair_{island1}_{island2}_{timestamp}'
           return { ...state, hintedIslandId: `pair_${solutionBridge.from}_${solutionBridge.to}_${Date.now()}` }
         }
       }
 
       return state
     }
+
     case 'CLEAR_HINT':
       return { ...state, hintedIslandId: null }
+
     case 'TICK':
       return state.isVictory ? state : { ...state, time: state.time + 1 }
+
     default:
       return state
   }
 }
 
 export function useBridges(initialDifficulty: Difficulty = 'easy') {
-  const [state, dispatch] = useReducer(reducer, null as any, () => {
-    try {
-      const saved = localStorage.getItem(`gameverse_bridges_save_${initialDifficulty}`)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed && parsed.puzzle) return parsed as GameState
-      }
-    } catch (e) {}
-    const p = generateBridgesPuzzle(initialDifficulty)
-    return {
-      difficulty: initialDifficulty,
-      puzzle: p,
-      bridges: [],
-      validation: validateBridges(p, []),
-      time: 0,
-      moves: 0,
-      isVictory: false,
-      hintedIslandId: null,
-      selectedIslandId: null
-    }
-  })
+  const [state, dispatch] = useReducer(reducer, initialDifficulty, initGameState)
 
   useEffect(() => {
     if (state.isVictory) return
-    const t = setInterval(() => dispatch({ type: 'TICK' }), 1000)
-    return () => clearInterval(t)
+    const timer = setInterval(() => dispatch({ type: 'TICK' }), 1000)
+    return () => clearInterval(timer)
   }, [state.isVictory])
 
-  const saveProgress = () => {
+  const saveProgress = useCallback(() => {
     try {
       localStorage.setItem(`gameverse_bridges_save_${state.difficulty}`, JSON.stringify(state))
-    } catch {}
-  }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state])
 
-  const clearProgress = () => {
+  const clearProgress = useCallback(() => {
     try {
       localStorage.removeItem(`gameverse_bridges_save_${state.difficulty}`)
-    } catch {}
-  }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state.difficulty])
 
   return {
     state,
     setDifficulty: (d: Difficulty) => {
-      dispatch({ type: 'SET_DIFFICULTY', payload: d })
+      if (d !== state.difficulty) {
+        if (state.moves > 0 && !state.isVictory) {
+          saveProgress()
+        } else if (state.isVictory || state.moves === 0) {
+          clearProgress()
+        }
+      }
+      const savedState = d !== state.difficulty ? loadSavedState(d) : null
+      dispatch({ type: 'SET_DIFFICULTY', payload: d, savedState })
     },
-    selectIsland: (id: string) => dispatch({ type: 'SELECT_ISLAND', payload: id }),
+    selectIsland: (id: string | null) => dispatch({ type: 'SELECT_ISLAND', payload: id }),
     toggleBridge: (from: string, to: string) => dispatch({ type: 'TOGGLE_BRIDGE', from, to }),
-    resetPuzzle: () => dispatch({ type: 'RESET' }),
+    resetPuzzle: () => {
+      clearProgress()
+      dispatch({ type: 'RESET' })
+    },
     nextPuzzle: () => {
       clearProgress()
       dispatch({ type: 'NEXT' })
     },
     applyHint: () => dispatch({ type: 'APPLY_HINT' }),
     saveProgress,
-    clearProgress
+    clearProgress,
   }
 }

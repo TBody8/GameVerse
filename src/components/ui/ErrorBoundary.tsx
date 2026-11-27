@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { t } from '@lingui/macro'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -59,6 +60,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             }}
           >
             <div
+              aria-hidden="true"
               style={{
                 width: '56px',
                 height: '56px',
@@ -81,7 +83,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 color: 'var(--color-text-primary)',
               }}
             >
-              Algo salió mal
+              {t`Algo salió mal`}
             </h2>
 
             <p
@@ -91,7 +93,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 lineHeight: 1.6,
               }}
             >
-              El juego encontró un error inesperado. Tu progreso guardado no se ha perdido.
+              {t`El juego encontró un error inesperado. Tu progreso guardado no se ha perdido.`}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', width: '100%' }}>
@@ -112,11 +114,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-accent-hover)')}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-accent)')}
               >
-                INTENTAR DE NUEVO
+                {t`INTENTAR DE NUEVO`}
               </button>
 
               <button
-                onClick={() => { window.location.href = '/' }}
+                onClick={() => {
+                  window.location.href = '/'
+                }}
                 style={{
                   width: '100%',
                   padding: 'var(--space-3)',
@@ -138,7 +142,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   e.currentTarget.style.color = 'var(--color-text-secondary)'
                 }}
               >
-                VOLVER AL INICIO
+                {t`VOLVER AL INICIO`}
               </button>
             </div>
           </div>

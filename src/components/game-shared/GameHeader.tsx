@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowCounterClockwise, MagicWand, DiceFive, Info } from '@phosphor-icons/react'
+import { t } from '@lingui/macro'
 import { playTick, playHintSound } from '@/utils/audio'
 import { formatTime } from '@/utils/storage'
 
@@ -13,7 +14,33 @@ interface GameHeaderProps {
   onInfo?: () => void
 }
 
-export default function GameHeader({ title, difficulty, time, onReset, onNext, onBack, onHint, onInfo }: GameHeaderProps) {
+const iconButtonStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  minWidth: '44px',
+  minHeight: '44px',
+  width: '44px',
+  height: '44px',
+  border: '2px solid var(--color-border)',
+  borderRadius: 'var(--radius-md)',
+  backgroundColor: 'var(--color-surface-2)',
+  transition: 'all var(--transition-fast)',
+  cursor: 'pointer',
+}
+
+export default function GameHeader({
+  title,
+  difficulty,
+  time,
+  onReset,
+  onNext,
+  onBack,
+  onHint,
+  onInfo,
+}: GameHeaderProps) {
+  const difficultyLabel = difficulty.toUpperCase()
+
   return (
     <div
       style={{
@@ -33,19 +60,11 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
             playTick()
             onBack()
           }}
+          aria-label={t`Volver al inicio`}
           className="icon-arrow-left neon-glow-hover"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '38px',
-            height: '38px',
-            border: '2px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
+            ...iconButtonStyle,
             color: 'var(--color-text-primary)',
-            backgroundColor: 'var(--color-surface-2)',
-            transition: 'all var(--transition-fast)',
-            cursor: 'pointer'
           }}
         >
           <ArrowLeft size={18} weight="bold" />
@@ -71,12 +90,12 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
               fontWeight: 700,
             }}
           >
-            [ DIFICULTAD: {difficulty.toUpperCase()} ]
+            {t`[ DIFICULTAD: ${difficultyLabel} ]`}
           </span>
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
         {/* HUD Cronómetro Nixie Neón */}
         <div
           className="font-mono"
@@ -104,20 +123,11 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
               playTick()
               onInfo()
             }}
-            aria-label="Información del juego"
+            aria-label={t`Información del juego`}
             className="neon-glow-hover"
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '40px',
-              height: '40px',
-              border: '2px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
+              ...iconButtonStyle,
               color: 'var(--color-text-primary)',
-              backgroundColor: 'var(--color-surface-2)',
-              transition: 'all var(--transition-fast)',
-              cursor: 'pointer'
             }}
           >
             <Info size={20} weight="bold" />
@@ -131,20 +141,11 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
               playHintSound()
               onHint()
             }}
-            aria-label="Pista"
+            aria-label={t`Pista`}
             className="neon-glow-hover"
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '40px',
-              height: '40px',
-              border: '2px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
+              ...iconButtonStyle,
               color: 'var(--color-warning)',
-              backgroundColor: 'var(--color-surface-2)',
-              transition: 'all var(--transition-fast)',
-              cursor: 'pointer'
             }}
           >
             <MagicWand size={18} weight="bold" />
@@ -158,20 +159,11 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
               playTick()
               onNext()
             }}
-            aria-label="Generar nuevo nivel"
+            aria-label={t`Generar nuevo nivel`}
             className="neon-glow-hover"
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '40px',
-              height: '40px',
-              border: '2px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
+              ...iconButtonStyle,
               color: 'var(--color-accent-text)',
-              backgroundColor: 'var(--color-surface-2)',
-              transition: 'all var(--transition-fast)',
-              cursor: 'pointer'
             }}
           >
             <DiceFive size={20} weight="bold" />
@@ -184,20 +176,11 @@ export default function GameHeader({ title, difficulty, time, onReset, onNext, o
             playTick()
             onReset()
           }}
-          aria-label="Reiniciar tablero"
+          aria-label={t`Reiniciar tablero`}
           className="neon-glow-hover"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '40px',
-            height: '40px',
-            border: '2px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
+            ...iconButtonStyle,
             color: 'var(--color-error)',
-            backgroundColor: 'var(--color-surface-2)',
-            transition: 'all var(--transition-fast)',
-            cursor: 'pointer'
           }}
         >
           <ArrowCounterClockwise size={18} weight="bold" />

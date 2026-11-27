@@ -1,44 +1,93 @@
 import { playVictorySound, playTick } from '@/utils/audio'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
+import { t } from '@lingui/macro'
 import { useStats } from '@/hooks/useStats'
 import { formatTime } from '@/utils/storage'
-import { useLocation } from 'wouter'
+import { usePageTransition } from '@/components/layout/PageTransitionWrapper'
 
 interface VictoryScreenProps {
   time: number
   onNext: () => void
   onReset: () => void
+  onHome?: () => void
   gameId?: string
   difficulty?: string
   message?: string
 }
 
-export default function VictoryScreen({ time, onNext, onReset, gameId, difficulty, message }: VictoryScreenProps) {
+function clearSavedProgress(gameId?: string, difficulty?: string) {
+  if (!gameId || !difficulty) return
+  try {
+    localStorage.removeItem(`gameverse_${gameId}_save_${difficulty}`)
+  } catch {
+    // localStorage unavailable
+  }
+}
+
+export default function VictoryScreen({
+  time,
+  onNext,
+  onReset,
+  onHome,
+  gameId,
+  difficulty,
+  message,
+}: VictoryScreenProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const recordedKeyRef = useRef<string | null>(null)
   const { recordWin } = useStats()
-  const [, navigate] = useLocation()
+  const { navigateWithTransition } = usePageTransition()
+
+  const handleHome = useCallback(() => {
+    playTick()
+    clearSavedProgress(gameId, difficulty)
+    if (onHome) {
+      onHome()
+    } else {
+      navigateWithTransition('/')
+    }
+  }, [gameId, difficulty, onHome, navigateWithTransition])
 
   useEffect(() => {
-    // Solo guardar victoria una vez cuando se muestra la pantalla
-    if (gameId && difficulty) {
-      recordWin(gameId, difficulty, time)
+    const winKey = `${gameId ?? ''}-${difficulty ?? ''}-${time}`
+    if (recordedKeyRef.current !== winKey) {
+      recordedKeyRef.current = winKey
+      if (gameId && difficulty) {
+        recordWin(gameId, difficulty, time)
+        clearSavedProgress(gameId, difficulty)
+      }
+      playVictorySound()
     }
 
-    // Reproducir melodía triunfal de la consola
-    playVictorySound()
+    const ctx = gsap.context(() => {
+      if (containerRef.current) {
+        gsap.fromTo(
+          containerRef.current.children,
+          { opacity: 0, scale: 0.9, y: 16 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'back.out(1.4)' }
+        )
+      }
+    }, containerRef)
 
-    if (containerRef.current) {
-      gsap.fromTo(
-        containerRef.current.children,
-        { opacity: 0, scale: 0.9, y: 16 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'back.out(1.4)' }
-      )
-    }
+    return () => ctx.revert()
   }, [gameId, difficulty, time, recordWin])
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleHome()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [handleHome])
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="victory-dialog-title"
       style={{
         position: 'fixed',
         inset: 0,
@@ -68,6 +117,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
         }}
       >
         <div
+          aria-hidden="true"
           style={{
             width: '64px',
             height: '64px',
@@ -86,6 +136,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
         </div>
 
         <h2
+          id="victory-dialog-title"
           style={{
             fontSize: 'var(--text-xl)',
             fontWeight: 700,
@@ -94,7 +145,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
             textShadow: 'var(--shadow-neon-text)',
           }}
         >
-          [ PUZZLE COMPLETADO ]
+          {t`[ PUZZLE COMPLETADO ]`}
         </h2>
 
         <p
@@ -104,7 +155,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
             marginBottom: 'var(--space-6)',
           }}
         >
-          {message || '¡Has completado el puzzle con éxito!'}
+          {message || t`¡Has completado el puzzle con éxito!`}
         </p>
 
         {/* Cronómetro Nixie final */}
@@ -130,7 +181,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
               marginBottom: 'var(--space-1)',
             }}
           >
-            TIEMPO REGISTRADO
+            {t`TIEMPO REGISTRADO`}
           </span>
           <span
             className="font-mono"
@@ -157,6 +208,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
           <button
             onClick={() => {
               playTick()
+              clearSavedProgress(gameId, difficulty)
               onNext()
             }}
             className="neon-glow"
@@ -175,7 +227,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-accent-hover)')}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-accent)')}
           >
-            SIGUIENTE PUZZLE
+            {t`SIGUIENTE PUZZLE`}
           </button>
 
           <button
@@ -203,14 +255,11 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
               e.currentTarget.style.color = 'var(--color-text-secondary)'
             }}
           >
-            REINICIAR
+            {t`REINICIAR`}
           </button>
 
           <button
-            onClick={() => {
-              playTick()
-              navigate('/')
-            }}
+            onClick={handleHome}
             style={{
               width: '100%',
               padding: 'var(--space-3)',
@@ -231,7 +280,7 @@ export default function VictoryScreen({ time, onNext, onReset, gameId, difficult
               e.currentTarget.style.color = 'var(--color-text-secondary)'
             }}
           >
-            VOLVER AL INICIO
+            {t`VOLVER AL INICIO`}
           </button>
         </div>
       </div>

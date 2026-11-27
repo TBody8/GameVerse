@@ -5,6 +5,7 @@ import { PageTransitionProvider } from '@/components/layout/PageTransitionWrappe
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import App from './App'
 import '@/styles/globals.css'
+import '@/styles/rtl.css'
 
 const root = document.getElementById('root')!
 createRoot(root).render(

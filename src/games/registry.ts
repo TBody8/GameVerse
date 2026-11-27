@@ -1,6 +1,6 @@
 import React from 'react'
 import { type Difficulty } from '@/types/game'
-import { msg } from '@lingui/macro'
+import { msg, t } from '@lingui/macro'
 import type { MessageDescriptor } from '@lingui/core'
 
 export interface GameMetadata {
@@ -8,7 +8,7 @@ export interface GameMetadata {
   nameKey: MessageDescriptor
   descriptionKey: MessageDescriptor
   difficulties: Difficulty[]
-  component: React.LazyExoticComponent<React.ComponentType<any>>
+  component: React.LazyExoticComponent<React.ComponentType>
   iconName: string
   available: boolean
 }
@@ -31,12 +31,12 @@ function ComingSoonComponent() {
         fontFamily: 'var(--font-mono)',
       },
     },
-    '[ PRÓXIMAMENTE ]'
+    t`[ PRÓXIMAMENTE ]`
   )
 }
 
 const ComingSoon = React.lazy(
-  (): Promise<{ default: React.ComponentType<any> }> =>
+  (): Promise<{ default: React.ComponentType }> =>
     Promise.resolve({ default: ComingSoonComponent })
 )
 
@@ -84,25 +84,25 @@ export const gameRegistry: Record<string, GameMetadata> = {
     difficulties: ['easy', 'medium', 'hard', 'expert'],
     component: React.lazy(() => import('./slitherlink/Slitherlink')),
     iconName: 'BoundingBox',
-    available: false,
+    available: true,
   },
   'sudoku': {
     id: 'sudoku',
     nameKey: msg`Sudoku`,
     descriptionKey: msg`Completa la cuadrícula con números sin repetirlos en filas, columnas o cajas.`,
     difficulties: ['easy', 'medium', 'hard', 'expert'],
-    component: ComingSoon,
+    component: React.lazy(() => import('./sudoku/Sudoku')),
     iconName: 'GridFour',
-    available: false,
+    available: true,
   },
   'minesweeper': {
     id: 'minesweeper',
     nameKey: msg`Buscaminas`,
     descriptionKey: msg`Despeja el campo de minas utilizando las pistas numéricas de peligro.`,
     difficulties: ['easy', 'medium', 'hard', 'expert'],
-    component: ComingSoon,
+    component: React.lazy(() => import('./minesweeper/Minesweeper')),
     iconName: 'Bomb',
-    available: false,
+    available: true,
   },
   'nonogram': {
     id: 'nonogram',

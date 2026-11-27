@@ -10,6 +10,7 @@ export function validatePuzzle(grid: KakuroCell[][], puzzle: KakuroPuzzle): Vali
   const invalidVertical: Position[] = []
   
   let allFilled = true
+  let playableCount = 0
 
   // Verificamos bloques a partir de las pistas
   for (let r = 0; r < size; r++) {
@@ -89,8 +90,11 @@ export function validatePuzzle(grid: KakuroCell[][], puzzle: KakuroPuzzle): Vali
             }
           }
         }
-      } else if (cell.type === 'playable' && !cell.value) {
-        allFilled = false
+      } else if (cell.type === 'playable') {
+        playableCount++
+        if (!cell.value) {
+          allFilled = false
+        }
       }
     }
   }
@@ -100,7 +104,7 @@ export function validatePuzzle(grid: KakuroCell[][], puzzle: KakuroPuzzle): Vali
     a.findIndex(t => t.row === v.row && t.col === v.col) === i
   )
 
-  const isValid = allFilled && uniqueInvalidCells.length === 0
+  const isValid = playableCount > 0 && allFilled && uniqueInvalidCells.length === 0
 
   return {
     isValid,

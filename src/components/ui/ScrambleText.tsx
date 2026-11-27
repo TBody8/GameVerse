@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { playTypeSound } from '@/utils/audio'
 
 interface ScrambleTextProps {
@@ -12,28 +12,39 @@ interface ScrambleTextProps {
 
 const CHARS = 'Ø▲█▓▒░×⚡#$@%&?='
 
-export default function ScrambleText({ text, duration = 900, delay = 100, onComplete, className, style }: ScrambleTextProps) {
+export default function ScrambleText({
+  text,
+  duration = 900,
+  delay = 100,
+  onComplete,
+  className,
+  style,
+}: ScrambleTextProps) {
   const [displayText, setDisplayText] = useState('')
+  const onCompleteRef = useRef(onComplete)
 
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout
-    let frameId: number
-    
+    onCompleteRef.current = onComplete
+  }, [onComplete])
+
+  useEffect(() => {
+    let frameId: number | null = null
+
     const startScramble = () => {
       const startTime = performance.now()
-      
+
       const update = (now: number) => {
         const elapsed = now - startTime
         const progress = Math.min(elapsed / duration, 1)
-        
+
         // Si la decodificación está activa, emitir micro-clics rítmicos de terminal
         if (progress < 1 && Math.random() > 0.45) {
           playTypeSound()
         }
-        
+
         // Progreso escalonado de izquierda a derecha
         const revealIndex = Math.floor(progress * text.length)
-        
+
         let current = ''
         for (let i = 0; i < text.length; i++) {
           if (i < revealIndex) {
@@ -46,27 +57,27 @@ export default function ScrambleText({ text, duration = 900, delay = 100, onComp
             current += CHARS[Math.floor(Math.random() * CHARS.length)]
           }
         }
-        
+
         setDisplayText(current)
-        
+
         if (progress < 1) {
           frameId = requestAnimationFrame(update)
         } else {
           setDisplayText(text)
-          if (onComplete) onComplete()
+          onCompleteRef.current?.()
         }
       }
-      
+
       frameId = requestAnimationFrame(update)
     }
 
-    timeoutId = setTimeout(() => {
+    const timeoutId: ReturnType<typeof setTimeout> = setTimeout(() => {
       startScramble()
     }, delay)
 
     return () => {
       clearTimeout(timeoutId)
-      cancelAnimationFrame(frameId)
+      if (frameId !== null) cancelAnimationFrame(frameId)
     }
   }, [text, duration, delay])
 

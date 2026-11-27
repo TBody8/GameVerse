@@ -51,7 +51,7 @@ export function getTrackPiece(
 
   // Contar conexiones
   const activeDirs = Object.entries(neighbors)
-    .filter(([_, active]) => active)
+    .filter(([, active]) => active)
     .map(([dir]) => dir)
 
   // Si no tiene conexiones o solo una, decidimos basado en la entrada

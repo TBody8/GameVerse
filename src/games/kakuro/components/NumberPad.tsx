@@ -43,6 +43,8 @@ export function NumberPad({ onSelect }: NumberPadProps) {
         </button>
       ))}
       <button
+        type="button"
+        aria-label="Delete"
         onClick={() => {
           playTick()
           onSelect(undefined)

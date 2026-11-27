@@ -13,159 +13,338 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/games/kakuro/Kakuro.tsx:205
+#: src/games/sudoku/Sudoku.tsx:54
+msgid "¡Cuidado! Si introduces un número incorrecto (que no coincide con la solución lógica única), perderás 1 vida."
+msgstr "小心！如果你填入错误的数字（与唯一逻辑解不符），将失去 1 点生命值。"
+
+#: src/games/slitherlink/Slitherlink.tsx:255
+msgid "¡Felicidades! Has cerrado el cercado con un bucle láser perfecto."
+msgstr "恭喜！你用完美的激光回路闭合了围栏。"
+
+#: src/games/sudoku/Sudoku.tsx:389
+msgid "¡Felicidades! Has completado el Sudoku con una precisión matemática perfecta."
+msgstr "恭喜！你以完美的数学精度完成了数独。"
+
+#: src/games/minesweeper/Minesweeper.tsx:246
+msgid "¡Felicidades! Has desactivado y despejado la cuadrícula de minas de forma segura."
+msgstr "恭喜！你已安全排雷并清空了雷区网格。"
+
+#: src/games/minesweeper/Minesweeper.tsx:52
+msgid "¡Garantía GameVerse! Tu primer movimiento en el tablero nunca tocará una mina y abrirá siempre una zona despejada segura para iniciar tu partida fluidamente."
+msgstr "GameVerse 保障！你在棋盘上的第一步绝不会踩到地雷，且必定打开一片安全区域，助你顺畅开局。"
+
+#: src/games/kakuro/Kakuro.tsx:208
 msgid "¡Has completado el Kakuro correctamente!"
-msgstr ""
+msgstr "你已正确完成数和（Kakuro）！"
 
-#: src/pages/HomePage.tsx:241
+#: src/components/game-shared/VictoryScreen.tsx:158
+msgid "¡Has completado el puzzle con éxito!"
+msgstr "你已成功完成谜题！"
+
+#: src/games/battleships/Battleships.tsx:234
+msgid "¡La flota enemiga ha sido completamente hundida!"
+msgstr "敌方舰队已全部击沉！"
+
+#: src/games/minesweeper/Minesweeper.tsx:65
+msgid "¡Para profesionales! Si ya has revelado un número y colocas a su alrededor la cantidad exacta de banderas correspondientes, toca el número para revelar automáticamente todas las celdas tapadas restantes de ese vecindario."
+msgstr "高手技巧！当你揭开一个数字并在周围插满对应数量的旗帜后，点击该数字即可自动揭开周围所有剩余的未翻开格子。"
+
+#: src/games/sudoku/Sudoku.tsx:451
+msgid "[ CONSOLA BLOQUEADA ]"
+msgstr "[ 主机已锁定 ]"
+
+#: src/games/minesweeper/Minesweeper.tsx:308
+msgid "[ DETONACIÓN DETECTADA ]"
+msgstr "[ 检测到引爆 ]"
+
+#: src/components/layout/Footer.tsx:20
+msgid "[ DEVICE STATUS: 100% OFFLINE ]"
+msgstr "[ 设备状态：100% 离线 ]"
+
+#: src/components/game-shared/GameHeader.tsx:93
+msgid "[ DIFICULTAD: {difficultyLabel} ]"
+msgstr "[ 难度：{difficultyLabel} ]"
+
+#: src/components/game-shared/GameInfoModal.tsx:92
+msgid "[ INFO: {formattedGameName} ]"
+msgstr "[ 信息：{formattedGameName} ]"
+
+#: src/games/registry.ts:34
+msgid "[ PRÓXIMAMENTE ]"
+msgstr "[ 敬请期待 ]"
+
+#: src/components/game-shared/VictoryScreen.tsx:148
+msgid "[ PUZZLE COMPLETADO ]"
+msgstr "[ 谜题完成 ]"
+
+#: src/components/layout/PageLayout.tsx:138
+msgid "[ TOCA PARA ENCENDER ]"
+msgstr "[ 点击开机 ]"
+
+#: src/pages/HomePage.tsx:269
 msgid "[DATOS ENCRIPTADOS] CONTENIDO DEL CARTUCHO RESTRINGIDO. SE REQUIERE AUTORIZACIÓN DE NIVEL 4."
-msgstr ""
+msgstr "[加密数据] 卡带内容受限。需要 4 级权限。"
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "10x10"
-msgstr ""
+msgstr "10x10"
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "12x12"
-msgstr ""
+msgstr "12x12"
 
-#: src/games/kakuro/Kakuro.tsx:120
+#: src/games/kakuro/Kakuro.tsx:123
 msgid "6x6"
-msgstr ""
+msgstr "6x6"
 
-#: src/games/kakuro/Kakuro.tsx:121
+#: src/games/kakuro/Kakuro.tsx:124
 msgid "8x8"
-msgstr ""
+msgstr "8x8"
+
+#: src/games/sudoku/Sudoku.tsx:69
+msgid "Al consolidar un número sólido en una celda, el sistema limpiará automáticamente las anotaciones obsoletas de su vecindario para ahorrarte microgestión."
+msgstr "在格子中填入确定数字后，系统会自动清除同区域内过时的草稿笔记，省去繁琐操作。"
+
+#: src/games/minesweeper/Minesweeper.tsx:45
+msgid "Al revelar una celda segura, verás un número del 1 al 8. Dicho número indica cuántas minas colindan a su alrededor en sus 8 vecinos adyacentes y diagonales."
+msgstr "翻开安全格子后会显示 1 到 8 的数字，表示它周围 8 个相邻及对角格子中隐藏的地雷数量。"
+
+#: src/components/ui/ErrorBoundary.tsx:86
+msgid "Algo salió mal"
+msgstr "出错了"
+
+#: src/games/sudoku/components/VirtualNumpad.tsx:47
+msgid "Alternar Modo Lápiz"
+msgstr "切换铅笔模式"
 
 #: src/games/registry.ts:55
 msgid "Battleships"
 msgstr "Battleships"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:268
+#: src/pages/HomePage.tsx:313
 msgid "BEST"
 msgstr "BEST"
 
-#: src/pages/HomePage.tsx:268
-#~ msgid "BEST"
-#~ msgstr "BEST"
+#: src/games/sudoku/components/VirtualNumpad.tsx:97
+msgid "BORRAR"
+msgstr "清除"
 
-#: src/components/ui/GameCard.tsx:162
-#~ msgid "BLOQUEADO"
-#~ msgstr "已锁定"
+#: src/games/sudoku/components/VirtualNumpad.tsx:73
+msgid "Borrar Celda"
+msgstr "清除格子"
 
 #: src/games/registry.ts:64
 msgid "Bridges"
 msgstr "Bridges"
 
+#: src/games/minesweeper/Minesweeper.tsx:156
+#: src/games/minesweeper/Minesweeper.tsx:231
 #: src/games/registry.ts:100
 msgid "Buscaminas"
-msgstr ""
+msgstr "扫雷"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:293
 msgid "CARGAR JUEGO"
-msgstr "CARGAR JUEGO"
+msgstr "加载游戏"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "CARGAR JUEGO"
-#~ msgstr "加载游戏"
+#: src/components/game-shared/GameInfoModal.tsx:100
+msgid "Cerrar información"
+msgstr "关闭信息"
+
+#: src/games/minesweeper/Minesweeper.tsx:63
+msgid "Chord Clicking (Cuerda)"
+msgstr "快速扫雷（和弦点击）"
 
 #: src/games/registry.ts:92
 msgid "Completa la cuadrícula con números sin repetirlos en filas, columnas o cajas."
-msgstr ""
+msgstr "在网格中填入数字，使每行、每列和每个宫格内数字不重复。"
 
-#: src/games/bridges/Bridges.tsx:22
+#: src/games/sudoku/Sudoku.tsx:48
+msgid "Completa la cuadrícula de 9x9 celdas de modo que cada fila, cada columna y cada una de las nueve subcuadrículas de 3x3 (regiones) contengan los números del 1 al 9 sin repetir ninguno."
+msgstr "填满 9x9 网格，使每行、每列以及九个 3x3 宫格内都包含 1 到 9 且不重复。"
+
+#: src/games/slitherlink/Slitherlink.tsx:37
+msgid "Conecta los puntos mediante líneas horizontales y verticales para formar un único circuito cerrado continuo (un lazo o cercado gigante) sin cruces ni ramificaciones."
+msgstr "用横线和竖线连接点，形成唯一一个连续闭合的回路，不能交叉或分叉。"
+
+#: src/games/bridges/Bridges.tsx:23
 msgid "Conecta todas las islas con puentes para formar una única red continua."
-msgstr ""
+msgstr "用桥梁连接所有岛屿，形成一个完整的连通网络。"
 
 #: src/games/registry.ts:65
 msgid "Conecta todas las islas con puentes sin que se crucen para formar una red."
 msgstr "用桥梁连接所有岛屿，使其不交叉，形成一个网络。"
 
-#: src/games/battleships/Battleships.tsx:88
-#: src/games/bridges/Bridges.tsx:35
-#: src/games/kakuro/Kakuro.tsx:37
-#: src/games/train-tracks/TrainTracks.tsx:36
+#: src/games/battleships/Battleships.tsx:95
+#: src/games/bridges/Bridges.tsx:36
+#: src/games/kakuro/Kakuro.tsx:38
+#: src/games/slitherlink/Slitherlink.tsx:50
+#: src/games/train-tracks/TrainTracks.tsx:37
 msgid "Controles"
-msgstr ""
+msgstr "操作方式"
+
+#: src/games/minesweeper/Minesweeper.tsx:56
+msgid "Controles Ergonómicos"
+msgstr "便捷操作"
 
 #: src/games/registry.ts:74
 msgid "Crucigrama matemático: rellena con números sin repetir para sumar las pistas."
 msgstr "数学填字游戏：填入不重复的数字以匹配线索。"
 
-#: src/games/battleships/Battleships.tsx:84
+#: src/games/sudoku/Sudoku.tsx:62
+msgid "Cualquier conflicto posicional momentáneo se encenderá en rojo neón. Sin embargo, solo los números consolidados incorrectos descuentan vidas."
+msgstr "任何暂时的位置冲突都会以霓虹红高亮显示，但只有填入错误的确定数字才会扣除生命值。"
+
+#: src/games/slitherlink/Slitherlink.tsx:46
+msgid "Debe haber un único bucle continuo; no se permiten bucles aislados secundarios ni líneas muertas (extremos sueltos)."
+msgstr "必须形成唯一连续的闭合回路；不允许出现孤立的小回路或悬空线段。"
+
+#: src/games/battleships/Battleships.tsx:91
 msgid "Debes encontrar todos los barcos requeridos por la dificultad."
-msgstr ""
+msgstr "你必须找出当前难度要求的所有舰船。"
+
+#: src/games/slitherlink/Slitherlink.tsx:195
+#: src/games/sudoku/Sudoku.tsx:316
+msgid "DESHACER"
+msgstr "撤销"
 
 #: src/games/registry.ts:101
 msgid "Despeja el campo de minas utilizando las pistas numéricas de peligro."
-msgstr ""
+msgstr "利用数字危险提示清空雷区。"
+
+#: src/games/minesweeper/Minesweeper.tsx:39
+msgid "Despeja por completo el terreno de juego revelando todas las casillas seguras sin detonar ninguna de las minas ocultas."
+msgstr "揭开所有安全格子以清空整个棋盘，不要引爆任何隐藏的地雷。"
 
 #: src/games/registry.ts:83
 msgid "Dibuja un único lazo cerrado conectando los puntos según los números dados."
 msgstr "根据给定的数字画一个连接点的单一闭合回路。"
 
-#: src/games/train-tracks/TrainTracks.tsx:24
+#: src/games/train-tracks/TrainTracks.tsx:25
 msgid "Dibuja una única vía de tren continua que conecte la estación de entrada (A) con la de salida (B)."
-msgstr ""
+msgstr "绘制一条连续的铁轨，将入口车站（A）与出口车站（B）连接起来。"
 
 #: src/games/registry.ts:47
 msgid "Dibuja una vía de tren continua de A a B respetando los límites de cada fila y columna."
 msgstr "在不违反行和列限制的情况下画一条从A到B的连续铁轨。"
 
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Difícil"
-msgstr ""
+msgstr "困难"
 
-#: src/games/train-tracks/TrainTracks.tsx:30
+#: src/games/sudoku/Sudoku.tsx:55
+msgid "Dispones de un máximo de 3 vidas. Si cometes 3 errores, el tablero se bloqueará y habrás perdido la partida."
+msgstr "你最多拥有 3 点生命值。犯错 3 次后棋盘将锁定，游戏失败。"
+
+#: src/games/train-tracks/TrainTracks.tsx:174
+msgid "El circuito eléctrico de las vías está cerrado."
+msgstr "铁轨电路已成功闭合。"
+
+#: src/components/ui/ErrorBoundary.tsx:96
+msgid "El juego encontró un error inesperado. Tu progreso guardado no se ha perdido."
+msgstr "游戏遇到意外错误，但你保存的进度并未丢失。"
+
+#: src/games/slitherlink/Slitherlink.tsx:43
+msgid "El número en cada celda indica exactamente cuántos de sus cuatro bordes deben ser líneas del circuito."
+msgstr "每个格子中的数字表示其四条边中必须有几条属于回路。"
+
+#: src/games/train-tracks/TrainTracks.tsx:31
 msgid "El número en cada fila y columna indica la cantidad EXACTA de piezas de vía que debe haber en esa línea."
-msgstr ""
+msgstr "每行和每列的数字表示该行或该列中必须包含的铁轨精确数量。"
 
-#: src/games/bridges/Bridges.tsx:27
+#: src/games/bridges/Bridges.tsx:28
 msgid "El número en la isla indica la cantidad EXACTA de puentes conectados a ella."
-msgstr ""
+msgstr "岛屿上的数字表示连接到该岛屿的桥梁精确数量。"
 
-#: src/games/kakuro/Kakuro.tsx:32
+#: src/games/minesweeper/Minesweeper.tsx:59
+msgid "En dispositivos móviles: Toque rápido para excavar y Toque mantenido (Long Press de 260ms) para colocar/quitar una bandera directamente."
+msgstr "移动端：轻点挖掘，长按（260ms）直接插旗或取消旗帜。"
+
+#: src/games/minesweeper/Minesweeper.tsx:58
+msgid "En ordenadores: Clic izquierdo para excavar y Clic derecho para colocar una bandera de peligro."
+msgstr "电脑端：左键点击挖掘，右键点击插上危险旗帜。"
+
+#: src/games/kakuro/Kakuro.tsx:33
 msgid "En un mismo bloque continuo de suma, NO se puede repetir el mismo número."
-msgstr ""
+msgstr "在同一个连续求和区块内，数字不可重复。"
+
+#: src/components/layout/PageLayout.tsx:102
+msgid "Encender consola"
+msgstr "开启主机"
 
 #: src/games/registry.ts:56
 msgid "Encuentra la flota de barcos escondida en el océano usando pistas numéricas."
 msgstr "使用数字线索找到隐藏在海洋中的舰队。"
 
-#: src/games/battleships/Battleships.tsx:76
+#: src/games/battleships/Battleships.tsx:83
 msgid "Encuentra la flota enemiga escondida en el océano."
-msgstr ""
+msgstr "找出隐藏在海洋中的敌方舰队。"
 
-#: src/games/battleships/Battleships.tsx:28
+#: src/games/sudoku/Sudoku.tsx:234
+msgid "ERRORES:"
+msgstr "错误："
+
+#: src/games/battleships/Battleships.tsx:35
 msgid "ESTADO DE LA FLOTA"
-msgstr ""
+msgstr "舰队状态"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:294
 msgid "ESTADO: EN DESARROLLO"
-msgstr "ESTADO: EN DESARROLLO"
+msgstr "状态：开发中"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "ESTADO: EN DESARROLLO"
-#~ msgstr ""
-
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Experto"
-msgstr ""
+msgstr "专家"
 
-#: src/games/battleships/Battleships.tsx:154
-#: src/games/bridges/Bridges.tsx:77
-#: src/games/train-tracks/TrainTracks.tsx:104
+#: src/games/battleships/Battleships.tsx:162
+#: src/games/bridges/Bridges.tsx:94
+#: src/games/minesweeper/Minesweeper.tsx:158
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:121
+#: src/games/sudoku/Sudoku.tsx:196
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:114
 msgid "Fácil"
-msgstr ""
+msgstr "简单"
 
-#: src/pages/HomePage.tsx:72
+#: src/components/game-shared/GameHeader.tsx:162
+msgid "Generar nuevo nivel"
+msgstr "生成新关卡"
+
+#: src/games/sudoku/Sudoku.tsx:462
+msgid "Has cometido 3 errores de precisión. El sistema se ha bloqueado por seguridad."
+msgstr "你已犯下 3 次精度错误，系统已出于安全锁定。"
+
+#: src/games/minesweeper/Minesweeper.tsx:319
+msgid "Has pisado una mina activa. El terreno ha colapsado y la cabina se ha cerrado."
+msgstr "你踩到了激活的地雷。地面塌陷，舱门已封闭。"
+
+#: src/components/game-shared/GameHeader.tsx:126
+msgid "Información del juego"
+msgstr "游戏说明"
+
+#: src/components/ui/ErrorBoundary.tsx:117
+msgid "INTENTAR DE NUEVO"
+msgstr "重试"
+
+#: src/pages/HomePage.tsx:101
 msgid "Introduce un cartucho digital para cargar el puzzle. Todo el progreso se autoguarda en el chasis de la consola."
 msgstr "插入数字卡带加载谜题。所有进度自动保存在控制台机箱中。"
 
@@ -173,93 +352,198 @@ msgstr "插入数字卡带加载谜题。所有进度自动保存在控制台机
 msgid "Kakuro"
 msgstr "Kakuro"
 
-#: src/games/kakuro/Kakuro.tsx:26
+#: src/pages/NotFoundPage.tsx:33
+msgid "La página o juego que buscas no existe."
+msgstr "你查找的页面或游戏不存在。"
+
+#: src/games/kakuro/Kakuro.tsx:27
 msgid "La suma de cada bloque debe coincidir con la pista dada."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:31
-msgid "La vía no puede cruzarse a sí misma ni ramificarse."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:33
-msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:83
-msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:82
-msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:29
-msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:28
-msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:155
-#: src/games/bridges/Bridges.tsx:78
-#: src/games/train-tracks/TrainTracks.tsx:105
-msgid "Medio"
-msgstr ""
+msgstr "每个区块的数字总和必须等于给定的提示数。"
 
 #: src/games/train-tracks/TrainTracks.tsx:32
+msgid "La vía no puede cruzarse a sí misma ni ramificarse."
+msgstr "铁轨不能自身交叉，也不能分叉。"
+
+#: src/games/slitherlink/Slitherlink.tsx:45
+msgid "Las celdas vacías (sin número) pueden tener cualquier cantidad de líneas a su alrededor."
+msgstr "空白格子（无数字）周围可以有任意数量的线段。"
+
+#: src/games/kakuro/Kakuro.tsx:34
+msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
+msgstr "对角提示格中，右上角表示横向之和，左下角表示纵向之和。"
+
+#: src/games/sudoku/Sudoku.tsx:61
+msgid "Las pistas iniciales fijadas por el sistema (números grises) están bloqueadas y no se pueden modificar o borrar."
+msgstr "系统预设的初始提示（灰色数字）已锁定，无法修改或删除。"
+
+#: src/games/battleships/Battleships.tsx:90
+msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
+msgstr "舰船之间绝不能相互接触，对角也不行。"
+
+#: src/games/battleships/Battleships.tsx:89
+msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
+msgstr "数字表示该行或该列中舰船格子的精确数量。"
+
+#: src/games/bridges/Bridges.tsx:30
+msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
+msgstr "桥梁不能相互交叉，也不能跨越其他岛屿。"
+
+#: src/games/bridges/Bridges.tsx:29
+msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
+msgstr "桥梁只能是直线（水平或垂直）。"
+
+#: src/games/minesweeper/Minesweeper.tsx:43
+msgid "Mecánicas y Pistas"
+msgstr "机制与提示"
+
+#: src/games/battleships/Battleships.tsx:163
+#: src/games/bridges/Bridges.tsx:95
+#: src/games/minesweeper/Minesweeper.tsx:159
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:122
+#: src/games/sudoku/Sudoku.tsx:197
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:115
+msgid "Medio"
+msgstr "中等"
+
+#: src/games/minesweeper/components/ControlPanel.tsx:40
+msgid "MINAS / BANDERAS"
+msgstr "地雷 / 旗帜"
+
+#: src/components/layout/Footer.tsx:32
+msgid "NEON POWERED"
+msgstr "霓虹驱动"
+
+#: src/games/train-tracks/TrainTracks.tsx:33
 msgid "No pueden quedar tramos sueltos o vías muertas."
-msgstr ""
+msgstr "不能留下悬空的铁轨段或断头轨。"
 
 #: src/games/registry.ts:109
 msgid "Nonogramas"
-msgstr ""
+msgstr "数织"
 
-#: src/games/battleships/Battleships.tsx:74
-#: src/games/bridges/Bridges.tsx:21
-#: src/games/kakuro/Kakuro.tsx:23
-#: src/games/train-tracks/TrainTracks.tsx:22
+#: src/games/sudoku/components/VirtualNumpad.tsx:67
+msgid "NOTAS"
+msgstr "笔记"
+
+#: src/games/sudoku/Sudoku.tsx:66
+msgid "Notas (Lápiz)"
+msgstr "笔记（铅笔）"
+
+#: src/games/minesweeper/Minesweeper.tsx:412
+#: src/games/sudoku/Sudoku.tsx:555
+msgid "NUEVO TABLERO"
+msgstr "新棋盘"
+
+#: src/games/battleships/Battleships.tsx:81
+#: src/games/bridges/Bridges.tsx:22
+#: src/games/kakuro/Kakuro.tsx:24
+#: src/games/minesweeper/Minesweeper.tsx:37
+#: src/games/slitherlink/Slitherlink.tsx:35
+#: src/games/sudoku/Sudoku.tsx:46
+#: src/games/train-tracks/TrainTracks.tsx:23
 msgid "Objetivo"
-msgstr ""
+msgstr "目标"
 
-#: src/games/bridges/Bridges.tsx:30
+#: src/components/layout/PageLayout.tsx:57
+msgid "OFFLINE"
+msgstr "离线"
+
+#: src/components/game-shared/GameHeader.tsx:144
+msgid "Pista"
+msgstr "提示"
+
+#: src/games/minesweeper/Minesweeper.tsx:50
+msgid "Primer Toque Seguro"
+msgstr "首击安全保护"
+
+#: src/games/bridges/Bridges.tsx:31
 msgid "Puedes poner un máximo de 2 puentes entre las mismas dos islas."
-msgstr ""
+msgstr "同一对岛屿之间最多只能架设 2 座桥梁。"
 
-#: src/games/kakuro/Kakuro.tsx:25
+#: src/games/minesweeper/Minesweeper.tsx:213
+msgid "Puedes usar el mouse (izq: excavar, der: bandera) o teclado: Barra Espaciadora para pistas y \"R\" para reiniciar."
+msgstr "可使用鼠标（左键挖掘、右键插旗）或键盘：空格键获取提示，按 \"R\" 重新开始。"
+
+#: src/games/sudoku/Sudoku.tsx:356
+msgid "Puedes usar el teclado físico: del 1 al 9, 0 o Retroceso para borrar, y la tecla \"N\" para Notas."
+msgstr "可使用实体键盘：按 1–9 输入数字，按 0 或退格键清除，按 \"N\" 切换笔记模式。"
+
+#: src/components/layout/PageLayout.tsx:73
+msgid "PWR OK"
+msgstr "电源正常"
+
+#: src/games/slitherlink/Slitherlink.tsx:218
+#: src/games/sudoku/Sudoku.tsx:340
+msgid "REHACER"
+msgstr "重做"
+
+#: src/components/game-shared/VictoryScreen.tsx:258
+msgid "REINICIAR"
+msgstr "重新开始"
+
+#: src/components/game-shared/GameHeader.tsx:179
+msgid "Reiniciar tablero"
+msgstr "重置棋盘"
+
+#: src/games/minesweeper/Minesweeper.tsx:387
+#: src/games/sudoku/Sudoku.tsx:530
+msgid "REINTENTAR TABLERO"
+msgstr "重试本局"
+
+#: src/games/kakuro/Kakuro.tsx:26
 msgid "Rellena las casillas blancas con números del 1 al 9."
-msgstr ""
+msgstr "在白色格子中填入 1 到 9 的数字。"
 
-#: src/games/bridges/Bridges.tsx:39
+#: src/games/bridges/Bridges.tsx:40
 msgid "Repite la misma conexión para convertir el puente en DOBLE (rombo central)."
-msgstr ""
+msgstr "重复同一连接可将桥梁升级为双桥（中央菱形标记）。"
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Repite la misma conexión para puente doble."
-msgstr ""
+msgstr "重复同一连接以架设双桥。"
 
-#: src/games/battleships/Battleships.tsx:80
-#: src/games/bridges/Bridges.tsx:25
-#: src/games/kakuro/Kakuro.tsx:30
-#: src/games/train-tracks/TrainTracks.tsx:28
+#: src/games/battleships/Battleships.tsx:87
+#: src/games/bridges/Bridges.tsx:26
+#: src/games/kakuro/Kakuro.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:41
+#: src/games/sudoku/Sudoku.tsx:59
+#: src/games/train-tracks/TrainTracks.tsx:29
 msgid "Restricciones"
-msgstr ""
+msgstr "规则限制"
 
 #: src/games/registry.ts:110
 msgid "Revela la imagen oculta coloreando las celdas según los números del borde."
-msgstr ""
+msgstr "根据边缘数字提示填充格子，揭示隐藏图案。"
 
-#: src/games/kakuro/Kakuro.tsx:187
+#: src/games/kakuro/Kakuro.tsx:190
 msgid "Selecciona una casilla y usa el teclado o los botones para introducir un número del 1 al 9."
-msgstr ""
+msgstr "选择一个格子，使用键盘或屏幕按钮输入 1 到 9 的数字。"
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Selecciona una isla y luego otra en línea recta para crear un puente."
-msgstr ""
+msgstr "先选择一个岛屿，再选择直线上的另一个岛屿即可架桥。"
 
 #: src/components/ui/ConsoleHeader.tsx:14
 msgid "SELECCIONAR CARTUCHO"
 msgstr "选择卡带"
+
+#: src/components/ui/LanguageSelector.tsx:39
+msgid "Seleccionar idioma"
+msgstr "选择语言"
+
+#: src/games/minesweeper/Minesweeper.tsx:46
+msgid "Si la celda no tiene minas vecinas, se quedará en blanco y provocará una propagación automática revelando las celdas seguras contiguas."
+msgstr "如果周围没有地雷，格子将保持空白并自动扩散揭开相邻的安全区域。"
+
+#: src/games/slitherlink/Slitherlink.tsx:44
+msgid "Si una casilla tiene un \"0\", significa que ninguno de sus cuatro lados puede tener una línea."
+msgstr "如果格子中是 \"0\"，表示它的四条边都不能画线。"
+
+#: src/components/game-shared/VictoryScreen.tsx:230
+msgid "SIGUIENTE PUZZLE"
+msgstr "下一关"
 
 #: src/games/registry.ts:82
 msgid "Slitherlink"
@@ -267,74 +551,119 @@ msgstr "Slitherlink"
 
 #: src/games/registry.ts:91
 msgid "Sudoku"
-msgstr ""
+msgstr "数独"
 
-#: src/games/battleships/Battleships.tsx:91
+#: src/components/game-shared/VictoryScreen.tsx:184
+msgid "TIEMPO REGISTRADO"
+msgstr "记录时间"
+
+#: src/games/minesweeper/Minesweeper.tsx:345
+#: src/games/sudoku/Sudoku.tsx:488
+msgid "TIEMPO TRANSCURRIDO"
+msgstr "已用时间"
+
+#: src/games/battleships/Battleships.tsx:216
+msgid "Toca celdas vacías para ciclar entre: Agua (ola) → Barco → Vacío. Los barcos no pueden tocarse entre sí."
+msgstr "点击空白格循环切换：水域（波浪）→ 舰船 → 空白。舰船不能相互接触。"
+
+#: src/games/train-tracks/TrainTracks.tsx:154
+msgid "Toca celdas vacías para ciclar entre: Vía → Bloqueado (X) → Vacío. Dibuja una línea continua de A a B."
+msgstr "点击空白格循环切换：铁轨 → 禁用 (X) → 空白。画出从 A 到 B 的连续线路。"
+
+#: src/games/slitherlink/Slitherlink.tsx:53
+msgid "Toca de nuevo para colocar una \"X\", marcando con certeza que por ahí no pasa el circuito."
+msgstr "再次点击放置 \"X\"，标记此处确定没有回路经过。"
+
+#: src/games/battleships/Battleships.tsx:98
 msgid "Toca de nuevo para marcarla como BARCO (pieza encontrada)."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:39
-msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:38
-msgid "Toca otra isla en línea recta para crear un puente entre ambas."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:39
-msgid "Toca una celda blanca para seleccionarla."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:38
-msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:90
-msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:37
-msgid "Toca una isla para seleccionarla (se iluminará el borde)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:92
-msgid "Toca una tercera vez para dejarla vacía de nuevo."
-msgstr ""
+msgstr "再次点击将其标记为舰船（已发现船段）。"
 
 #: src/games/train-tracks/TrainTracks.tsx:40
-msgid "Toca una tercera vez para volver a dejarla vacía."
-msgstr ""
+msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
+msgstr "再次点击标上 \"X\"（禁用/排除格）。"
 
-#: src/games/bridges/Bridges.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:235
+msgid "Toca los bordes para trazar el bucle. Cíclico: Línea → Bloqueo (X) → Vacío."
+msgstr "点击格边绘制回路。循环顺序：线段 → 禁止 (X) → 空白。"
+
+#: src/games/bridges/Bridges.tsx:39
+msgid "Toca otra isla en línea recta para crear un puente entre ambas."
+msgstr "点击直线上的另一座岛屿，在两岛之间架起桥梁。"
+
+#: src/games/slitherlink/Slitherlink.tsx:52
+msgid "Toca un borde vacío para trazar una línea (la valla)."
+msgstr "点击空白边画一条线（围栏）。"
+
+#: src/games/kakuro/Kakuro.tsx:40
+msgid "Toca una celda blanca para seleccionarla."
+msgstr "点击白色格子将其选中。"
+
+#: src/games/train-tracks/TrainTracks.tsx:39
+msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
+msgstr "点击空白格放置铁轨（将自动调整方向）。"
+
+#: src/games/battleships/Battleships.tsx:97
+msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
+msgstr "点击空白格将其标记为水域（安全格）。"
+
+#: src/games/bridges/Bridges.tsx:38
+msgid "Toca una isla para seleccionarla (se iluminará el borde)."
+msgstr "点击一座岛屿将其选中（边框将高亮）。"
+
+#: src/games/slitherlink/Slitherlink.tsx:54
+msgid "Toca una tercera vez para dejar el borde vacío de nuevo."
+msgstr "第三次点击恢复为空白边。"
+
+#: src/games/battleships/Battleships.tsx:99
+msgid "Toca una tercera vez para dejarla vacía de nuevo."
+msgstr "第三次点击恢复为空白。"
+
+#: src/games/train-tracks/TrainTracks.tsx:41
+msgid "Toca una tercera vez para volver a dejarla vacía."
+msgstr "第三次点击清空恢复为空白。"
+
+#: src/games/bridges/Bridges.tsx:32
 msgid "Todas las islas deben quedar conectadas en un solo grupo."
-msgstr ""
+msgstr "所有岛屿必须连成同一个整体。"
 
 #. js-lingui-explicit-id
 #: src/games/registry.ts:46
 msgid "Train Tracks"
 msgstr "Train Tracks"
 
-#: src/games/registry.ts:46
-#~ msgid "Train Tracks"
-#~ msgstr "Train Tracks"
-
-#: src/games/bridges/Bridges.tsx:40
+#: src/games/bridges/Bridges.tsx:41
 msgid "Una tercera vez borrará los puentes entre esas dos islas."
-msgstr ""
+msgstr "第三次连接将移除这两座岛屿之间的桥梁。"
+
+#: src/games/sudoku/Sudoku.tsx:68
+msgid "Usa el botón de \"Notas\" para alternar el modo borrador. Cuando esté activo, podrás colocar posibles candidatos en miniatura en las esquinas de cada casilla vacía."
+msgstr "使用 \"Notes\"（笔记）按钮切换草稿模式。开启后，可在空白格角落标记候选数字。"
+
+#: src/games/kakuro/Kakuro.tsx:42
+msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
+msgstr "使用清除按钮（或退格键）清空格子。"
 
 #: src/games/kakuro/Kakuro.tsx:41
-msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:40
 msgid "Usa el teclado numérico en pantalla o el físico para introducir números."
-msgstr ""
+msgstr "使用屏幕数字键盘或实体键盘输入数字。"
+
+#: src/games/sudoku/Sudoku.tsx:52
+msgid "Vidas y Errores"
+msgstr "生命与错误"
+
+#: src/components/game-shared/GameHeader.tsx:63
+#: src/pages/NotFoundPage.tsx:48
+msgid "Volver al inicio"
+msgstr "返回首页"
+
+#: src/components/game-shared/VictoryScreen.tsx:283
+#: src/components/ui/ErrorBoundary.tsx:145
+#: src/games/minesweeper/Minesweeper.tsx:437
+#: src/games/sudoku/Sudoku.tsx:580
+msgid "VOLVER AL INICIO"
+msgstr "返回首页"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:264
+#: src/pages/HomePage.tsx:307
 msgid "WINS"
 msgstr "WINS"
-
-#: src/pages/HomePage.tsx:264
-#~ msgid "WINS"
-#~ msgstr "WINS"

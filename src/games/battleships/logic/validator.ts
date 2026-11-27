@@ -99,9 +99,9 @@ export function validatePuzzle(grid: CellState[][], puzzle: Puzzle): ValidationR
         if (!isStraight) {
           hasShapeError = true
           currentShip.forEach(pos => addInvalid(pos.r, pos.c))
+        } else {
+          foundShips.push({ size: shipSize, cells: currentShip })
         }
-
-        foundShips.push({ size: shipSize, cells: currentShip })
       }
     }
   }

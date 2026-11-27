@@ -37,10 +37,11 @@ export function validateBridges(puzzle: Puzzle, currentBridges: Bridge[]): Valid
       if (b1.isVertical !== b2.isVertical) {
         const v = b1.isVertical ? b1 : b2
         const h = b1.isVertical ? b2 : b1
-        const vFrom = puzzle.islands.find(x => x.id === v.from)!
-        const vTo = puzzle.islands.find(x => x.id === v.to)!
-        const hFrom = puzzle.islands.find(x => x.id === h.from)!
-        const hTo = puzzle.islands.find(x => x.id === h.to)!
+        const vFrom = puzzle.islands.find(x => x.id === v.from)
+        const vTo = puzzle.islands.find(x => x.id === v.to)
+        const hFrom = puzzle.islands.find(x => x.id === h.from)
+        const hTo = puzzle.islands.find(x => x.id === h.to)
+        if (!vFrom || !vTo || !hFrom || !hTo) continue
         
         const minRowV = Math.min(vFrom.pos.row, vTo.pos.row)
         const maxRowV = Math.max(vFrom.pos.row, vTo.pos.row)
@@ -67,8 +68,10 @@ export function validateBridges(puzzle: Puzzle, currentBridges: Bridge[]): Valid
     const adj: Record<string, string[]> = {}
     for (const isl of puzzle.islands) adj[isl.id] = []
     for (const b of currentBridges) {
-      adj[b.from].push(b.to)
-      adj[b.to].push(b.from)
+      if (adj[b.from] && adj[b.to]) {
+        adj[b.from].push(b.to)
+        adj[b.to].push(b.from)
+      }
     }
 
     const queue = [puzzle.islands[0].id]

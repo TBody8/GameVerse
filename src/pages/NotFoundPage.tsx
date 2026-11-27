@@ -1,5 +1,6 @@
 import PageLayout from '@/components/layout/PageLayout'
 import { Link } from 'wouter'
+import { t } from '@lingui/macro'
 
 export default function NotFoundPage() {
   return (
@@ -29,7 +30,7 @@ export default function NotFoundPage() {
             marginBottom: 'var(--space-8)',
           }}
         >
-          La página o juego que buscas no existe.
+          {t`La página o juego que buscas no existe.`}
         </p>
         <Link
           href="/"
@@ -44,7 +45,7 @@ export default function NotFoundPage() {
             textDecoration: 'none',
           }}
         >
-          Volver al inicio
+          {t`Volver al inicio`}
         </Link>
       </div>
     </PageLayout>

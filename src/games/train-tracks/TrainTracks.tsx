@@ -1,11 +1,12 @@
 import { useTrainTracks } from './hooks/useTrainTracks'
 import { useTrainAnimation } from './hooks/useTrainAnimation'
+import { type Difficulty } from './logic/types'
 import Board from './components/Board'
 import GameHeaderWidget from '@/components/game-shared/GameHeader'
 import DifficultySelector from '@/components/game-shared/DifficultySelector'
 import VictoryScreen from '@/components/game-shared/VictoryScreen'
 import GameInfoModal from '@/components/game-shared/GameInfoModal'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePageTransition } from '@/components/layout/PageTransitionWrapper'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
@@ -49,11 +50,15 @@ export default function TrainTracks() {
   // Hook para animar el tren al completarse la vía
   useTrainAnimation({
     isVictory: state.isVictory,
+    grid: state.grid,
+    connections: state.connections,
+    start: state.puzzle.start,
+    end: state.puzzle.end,
     solution: state.puzzle.solution,
     onComplete: handleAnimationComplete,
   })
 
-  const handleDifficultyChange = (diff: any) => {
+  const handleDifficultyChange = (diff: Difficulty) => {
     setShowVictory(false)
     setDifficulty(diff)
   }
@@ -68,23 +73,28 @@ export default function TrainTracks() {
     nextPuzzle()
   }
 
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     if (state.moves > 0 && !state.isVictory) {
       saveProgress()
     } else if (state.isVictory || state.moves === 0) {
       clearProgress()
     }
     navigateWithTransition('/')
-  }
+  }, [state.moves, state.isVictory, saveProgress, clearProgress, navigateWithTransition])
+
+  const handleBackRef = useRef(handleBack)
+  useEffect(() => {
+    handleBackRef.current = handleBack
+  }, [handleBack])
 
   // Escuchar el evento del logo global GameVerse
   useEffect(() => {
     const onGlobalExitRequest = () => {
-      handleBack()
+      handleBackRef.current()
     }
     window.addEventListener('request-game-exit', onGlobalExitRequest)
     return () => window.removeEventListener('request-game-exit', onGlobalExitRequest)
-  }, [state.isVictory, state.moves, state.difficulty])
+  }, [])
 
   return (
     <div
@@ -106,8 +116,8 @@ export default function TrainTracks() {
           state.difficulty === 'hard' ? t`Difícil` : t`Experto`
         }
         time={state.time}
-        onReset={resetPuzzle}
-        onNext={nextPuzzle}
+        onReset={handleReset}
+        onNext={handleNext}
         onBack={handleBack}
         onHint={applyHint}
         onInfo={() => setShowInfo(true)}
@@ -141,7 +151,7 @@ export default function TrainTracks() {
           marginTop: 'var(--space-4)',
         }}
       >
-        Toca celdas vacías para ciclar entre: Vía → Bloqueado (X) → Vacío. Dibuja una línea continua de A a B.
+        {t`Toca celdas vacías para ciclar entre: Vía → Bloqueado (X) → Vacío. Dibuja una línea continua de A a B.`}
       </p>
 
       {/* Modales */}
@@ -154,7 +164,16 @@ export default function TrainTracks() {
       )}
 
       {/* Pantalla de Victoria Overlay */}
-      {showVictory && <VictoryScreen time={state.time} onNext={handleNext} onReset={handleReset} gameId="train-tracks" difficulty={state.difficulty} message="El circuito eléctrico de las vías está cerrado." />}
+      {showVictory && (
+        <VictoryScreen
+          time={state.time}
+          onNext={handleNext}
+          onReset={handleReset}
+          gameId="train-tracks"
+          difficulty={state.difficulty}
+          message={t`El circuito eléctrico de las vías está cerrado.`}
+        />
+      )}
     </div>
   )
 }

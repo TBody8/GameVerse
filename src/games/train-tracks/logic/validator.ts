@@ -98,11 +98,9 @@ export function validatePuzzle(grid: CellState[][], puzzle: Puzzle, connections:
 
   let currentKey = startKey
   let prevKey: string | null = null
-  let pathLength = 0
 
   if (connections[startKey]) {
     visited.add(startKey)
-    pathLength = 1
 
     while (currentKey) {
       const [rStr, cStr] = currentKey.split(',')
@@ -128,7 +126,6 @@ export function validatePuzzle(grid: CellState[][], puzzle: Puzzle, connections:
           break
         }
         visited.add(currentKey)
-        pathLength++
       } else {
         // bifurcación o vía muerta
         break

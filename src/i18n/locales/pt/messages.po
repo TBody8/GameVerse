@@ -13,159 +13,338 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/games/kakuro/Kakuro.tsx:205
+#: src/games/sudoku/Sudoku.tsx:54
+msgid "¡Cuidado! Si introduces un número incorrecto (que no coincide con la solución lógica única), perderás 1 vida."
+msgstr "Cuidado! Se você inserir um número incorreto (que não corresponda à solução lógica única), perderá 1 vida."
+
+#: src/games/slitherlink/Slitherlink.tsx:255
+msgid "¡Felicidades! Has cerrado el cercado con un bucle láser perfecto."
+msgstr "Parabéns! Você fechou a cerca com um loop a laser perfeito."
+
+#: src/games/sudoku/Sudoku.tsx:389
+msgid "¡Felicidades! Has completado el Sudoku con una precisión matemática perfecta."
+msgstr "Parabéns! Você completou o Sudoku com precisão matemática perfeita."
+
+#: src/games/minesweeper/Minesweeper.tsx:246
+msgid "¡Felicidades! Has desactivado y despejado la cuadrícula de minas de forma segura."
+msgstr "Parabéns! Você desarmou e limpou o campo minado com segurança."
+
+#: src/games/minesweeper/Minesweeper.tsx:52
+msgid "¡Garantía GameVerse! Tu primer movimiento en el tablero nunca tocará una mina y abrirá siempre una zona despejada segura para iniciar tu partida fluidamente."
+msgstr "Garantia GameVerse! Seu primeiro movimento no tabuleiro nunca atingirá uma mina e sempre abrirá uma área segura para começar com fluidez."
+
+#: src/games/kakuro/Kakuro.tsx:208
 msgid "¡Has completado el Kakuro correctamente!"
-msgstr ""
+msgstr "Você completou o Kakuro corretamente!"
 
-#: src/pages/HomePage.tsx:241
+#: src/components/game-shared/VictoryScreen.tsx:158
+msgid "¡Has completado el puzzle con éxito!"
+msgstr "Você completou o quebra-cabeça com sucesso!"
+
+#: src/games/battleships/Battleships.tsx:234
+msgid "¡La flota enemiga ha sido completamente hundida!"
+msgstr "A frota inimiga foi completamente afundada!"
+
+#: src/games/minesweeper/Minesweeper.tsx:65
+msgid "¡Para profesionales! Si ya has revelado un número y colocas a su alrededor la cantidad exacta de banderas correspondientes, toca el número para revelar automáticamente todas las celdas tapadas restantes de ese vecindario."
+msgstr "Para profissionais! Se já revelou um número e colocou ao redor a quantidade exata de bandeiras correspondente, toque no número para revelar automaticamente todas as células cobertas restantes."
+
+#: src/games/sudoku/Sudoku.tsx:451
+msgid "[ CONSOLA BLOQUEADA ]"
+msgstr "[ CONSOLE BLOQUEADO ]"
+
+#: src/games/minesweeper/Minesweeper.tsx:308
+msgid "[ DETONACIÓN DETECTADA ]"
+msgstr "[ DETONAÇÃO DETECTADA ]"
+
+#: src/components/layout/Footer.tsx:20
+msgid "[ DEVICE STATUS: 100% OFFLINE ]"
+msgstr "[ STATUS DO DISPOSITIVO: 100% OFFLINE ]"
+
+#: src/components/game-shared/GameHeader.tsx:93
+msgid "[ DIFICULTAD: {difficultyLabel} ]"
+msgstr "[ DIFICULDADE: {difficultyLabel} ]"
+
+#: src/components/game-shared/GameInfoModal.tsx:92
+msgid "[ INFO: {formattedGameName} ]"
+msgstr "[ INFO: {formattedGameName} ]"
+
+#: src/games/registry.ts:34
+msgid "[ PRÓXIMAMENTE ]"
+msgstr "[ EM BREVE ]"
+
+#: src/components/game-shared/VictoryScreen.tsx:148
+msgid "[ PUZZLE COMPLETADO ]"
+msgstr "[ QUEBRA-CABEÇA CONCLUÍDO ]"
+
+#: src/components/layout/PageLayout.tsx:138
+msgid "[ TOCA PARA ENCENDER ]"
+msgstr "[ TOQUE PARA LIGAR ]"
+
+#: src/pages/HomePage.tsx:269
 msgid "[DATOS ENCRIPTADOS] CONTENIDO DEL CARTUCHO RESTRINGIDO. SE REQUIERE AUTORIZACIÓN DE NIVEL 4."
-msgstr ""
+msgstr "[DADOS CRIPTOGRAFADOS] CONTEÚDO DO CARTUCHO RESTRITO. AUTORIZAÇÃO DE NÍVEL 4 NECESSÁRIA."
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "10x10"
-msgstr ""
+msgstr "10x10"
 
-#: src/games/kakuro/Kakuro.tsx:122
+#: src/games/kakuro/Kakuro.tsx:125
 msgid "12x12"
-msgstr ""
+msgstr "12x12"
 
-#: src/games/kakuro/Kakuro.tsx:120
+#: src/games/kakuro/Kakuro.tsx:123
 msgid "6x6"
-msgstr ""
+msgstr "6x6"
 
-#: src/games/kakuro/Kakuro.tsx:121
+#: src/games/kakuro/Kakuro.tsx:124
 msgid "8x8"
-msgstr ""
+msgstr "8x8"
+
+#: src/games/sudoku/Sudoku.tsx:69
+msgid "Al consolidar un número sólido en una celda, el sistema limpiará automáticamente las anotaciones obsoletas de su vecindario para ahorrarte microgestión."
+msgstr "Ao confirmar um número definitivo em uma célula, o sistema limpa automaticamente as anotações obsoletas ao redor para poupar microgerenciamento."
+
+#: src/games/minesweeper/Minesweeper.tsx:45
+msgid "Al revelar una celda segura, verás un número del 1 al 8. Dicho número indica cuántas minas colindan a su alrededor en sus 8 vecinos adyacentes y diagonales."
+msgstr "Ao revelar uma célula segura, aparece um número de 1 a 8. Ele indica quantas minas estão ao redor nos 8 vizinhos adjacentes e diagonais."
+
+#: src/components/ui/ErrorBoundary.tsx:86
+msgid "Algo salió mal"
+msgstr "Algo deu errado"
+
+#: src/games/sudoku/components/VirtualNumpad.tsx:47
+msgid "Alternar Modo Lápiz"
+msgstr "Alternar Modo Lápis"
 
 #: src/games/registry.ts:55
 msgid "Battleships"
 msgstr "Batalha Naval"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:268
+#: src/pages/HomePage.tsx:313
 msgid "BEST"
 msgstr "BEST"
 
-#: src/pages/HomePage.tsx:268
-#~ msgid "BEST"
-#~ msgstr "BEST"
+#: src/games/sudoku/components/VirtualNumpad.tsx:97
+msgid "BORRAR"
+msgstr "APAGAR"
 
-#: src/components/ui/GameCard.tsx:162
-#~ msgid "BLOQUEADO"
-#~ msgstr "BLOQUEADO"
+#: src/games/sudoku/components/VirtualNumpad.tsx:73
+msgid "Borrar Celda"
+msgstr "Apagar Célula"
 
 #: src/games/registry.ts:64
 msgid "Bridges"
 msgstr "Pontes"
 
+#: src/games/minesweeper/Minesweeper.tsx:156
+#: src/games/minesweeper/Minesweeper.tsx:231
 #: src/games/registry.ts:100
 msgid "Buscaminas"
-msgstr ""
+msgstr "Campo Minado"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:293
 msgid "CARGAR JUEGO"
-msgstr "CARGAR JUEGO"
+msgstr "CARREGAR JOGO"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "CARGAR JUEGO"
-#~ msgstr "CARREGAR JOGO"
+#: src/components/game-shared/GameInfoModal.tsx:100
+msgid "Cerrar información"
+msgstr "Fechar informações"
+
+#: src/games/minesweeper/Minesweeper.tsx:63
+msgid "Chord Clicking (Cuerda)"
+msgstr "Clique Rápido (Chord)"
 
 #: src/games/registry.ts:92
 msgid "Completa la cuadrícula con números sin repetirlos en filas, columnas o cajas."
-msgstr ""
+msgstr "Complete a grade com números sem repeti-los em linhas, colunas ou blocos."
 
-#: src/games/bridges/Bridges.tsx:22
+#: src/games/sudoku/Sudoku.tsx:48
+msgid "Completa la cuadrícula de 9x9 celdas de modo que cada fila, cada columna y cada una de las nueve subcuadrículas de 3x3 (regiones) contengan los números del 1 al 9 sin repetir ninguno."
+msgstr "Complete a grade 9x9 de modo que cada linha, coluna e subgrade 3x3 contenha os números de 1 a 9 sem repetição."
+
+#: src/games/slitherlink/Slitherlink.tsx:37
+msgid "Conecta los puntos mediante líneas horizontales y verticales para formar un único circuito cerrado continuo (un lazo o cercado gigante) sin cruces ni ramificaciones."
+msgstr "Conecte os pontos com linhas horizontais e verticais para formar um único circuito fechado contínuo sem cruzamentos nem ramificações."
+
+#: src/games/bridges/Bridges.tsx:23
 msgid "Conecta todas las islas con puentes para formar una única red continua."
-msgstr ""
+msgstr "Conecte todas as ilhas com pontes para formar uma única rede contínua."
 
 #: src/games/registry.ts:65
 msgid "Conecta todas las islas con puentes sin que se crucen para formar una red."
 msgstr "Conecte todas as ilhas com pontes sem cruzá-las para formar uma rede."
 
-#: src/games/battleships/Battleships.tsx:88
-#: src/games/bridges/Bridges.tsx:35
-#: src/games/kakuro/Kakuro.tsx:37
-#: src/games/train-tracks/TrainTracks.tsx:36
+#: src/games/battleships/Battleships.tsx:95
+#: src/games/bridges/Bridges.tsx:36
+#: src/games/kakuro/Kakuro.tsx:38
+#: src/games/slitherlink/Slitherlink.tsx:50
+#: src/games/train-tracks/TrainTracks.tsx:37
 msgid "Controles"
-msgstr ""
+msgstr "Controles"
+
+#: src/games/minesweeper/Minesweeper.tsx:56
+msgid "Controles Ergonómicos"
+msgstr "Controles Ergonômicos"
 
 #: src/games/registry.ts:74
 msgid "Crucigrama matemático: rellena con números sin repetir para sumar las pistas."
 msgstr "Palavras cruzadas matemáticas: preencha com números sem repetir."
 
-#: src/games/battleships/Battleships.tsx:84
+#: src/games/sudoku/Sudoku.tsx:62
+msgid "Cualquier conflicto posicional momentáneo se encenderá en rojo neón. Sin embargo, solo los números consolidados incorrectos descuentan vidas."
+msgstr "Qualquer conflito posicional momentâneo acenderá em vermelho neon. Porém, apenas números confirmados incorretos descontam vidas."
+
+#: src/games/slitherlink/Slitherlink.tsx:46
+msgid "Debe haber un único bucle continuo; no se permiten bucles aislados secundarios ni líneas muertas (extremos sueltos)."
+msgstr "Deve haver um único loop contínuo; não são permitidos loops isolados nem pontas soltas."
+
+#: src/games/battleships/Battleships.tsx:91
 msgid "Debes encontrar todos los barcos requeridos por la dificultad."
-msgstr ""
+msgstr "Você deve encontrar todos os navios exigidos pela dificuldade."
+
+#: src/games/slitherlink/Slitherlink.tsx:195
+#: src/games/sudoku/Sudoku.tsx:316
+msgid "DESHACER"
+msgstr "DESFAZER"
 
 #: src/games/registry.ts:101
 msgid "Despeja el campo de minas utilizando las pistas numéricas de peligro."
-msgstr ""
+msgstr "Limpe o campo minado usando as pistas numéricas de perigo."
+
+#: src/games/minesweeper/Minesweeper.tsx:39
+msgid "Despeja por completo el terreno de juego revelando todas las casillas seguras sin detonar ninguna de las minas ocultas."
+msgstr "Limpe todo o tabuleiro revelando todas as casas seguras sem detonar nenhuma mina oculta."
 
 #: src/games/registry.ts:83
 msgid "Dibuja un único lazo cerrado conectando los puntos según los números dados."
 msgstr "Desenhe um único laço fechado conectando os pontos."
 
-#: src/games/train-tracks/TrainTracks.tsx:24
+#: src/games/train-tracks/TrainTracks.tsx:25
 msgid "Dibuja una única vía de tren continua que conecte la estación de entrada (A) con la de salida (B)."
-msgstr ""
+msgstr "Desenhe uma única linha férrea contínua ligando a estação de entrada (A) à de saída (B)."
 
 #: src/games/registry.ts:47
 msgid "Dibuja una vía de tren continua de A a B respetando los límites de cada fila y columna."
 msgstr "Desenhe uma linha de trem contínua de A a B respeitando os limites."
 
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Difícil"
-msgstr ""
+msgstr "Difícil"
 
-#: src/games/train-tracks/TrainTracks.tsx:30
+#: src/games/sudoku/Sudoku.tsx:55
+msgid "Dispones de un máximo de 3 vidas. Si cometes 3 errores, el tablero se bloqueará y habrás perdido la partida."
+msgstr "Você tem no máximo 3 vidas. Se cometer 3 erros, o tabuleiro será bloqueado e você perderá a partida."
+
+#: src/games/train-tracks/TrainTracks.tsx:174
+msgid "El circuito eléctrico de las vías está cerrado."
+msgstr "O circuito elétrico dos trilhos está fechado."
+
+#: src/components/ui/ErrorBoundary.tsx:96
+msgid "El juego encontró un error inesperado. Tu progreso guardado no se ha perdido."
+msgstr "O jogo encontrou um erro inesperado. Seu progresso salvo não foi perdido."
+
+#: src/games/slitherlink/Slitherlink.tsx:43
+msgid "El número en cada celda indica exactamente cuántos de sus cuatro bordes deben ser líneas del circuito."
+msgstr "O número em cada célula indica exatamente quantas de suas quatro bordas devem fazer parte do circuito."
+
+#: src/games/train-tracks/TrainTracks.tsx:31
 msgid "El número en cada fila y columna indica la cantidad EXACTA de piezas de vía que debe haber en esa línea."
-msgstr ""
+msgstr "O número em cada linha e coluna indica a quantidade EXATA de peças de trilho nessa linha."
 
-#: src/games/bridges/Bridges.tsx:27
+#: src/games/bridges/Bridges.tsx:28
 msgid "El número en la isla indica la cantidad EXACTA de puentes conectados a ella."
-msgstr ""
+msgstr "O número na ilha indica a quantidade EXATA de pontes conectadas a ela."
 
-#: src/games/kakuro/Kakuro.tsx:32
+#: src/games/minesweeper/Minesweeper.tsx:59
+msgid "En dispositivos móviles: Toque rápido para excavar y Toque mantenido (Long Press de 260ms) para colocar/quitar una bandera directamente."
+msgstr "No celular: toque rápido para escavar e toque longo (260 ms) para colocar/remover uma bandeira."
+
+#: src/games/minesweeper/Minesweeper.tsx:58
+msgid "En ordenadores: Clic izquierdo para excavar y Clic derecho para colocar una bandera de peligro."
+msgstr "No computador: clique esquerdo para escavar e clique direito para colocar uma bandeira de perigo."
+
+#: src/games/kakuro/Kakuro.tsx:33
 msgid "En un mismo bloque continuo de suma, NO se puede repetir el mismo número."
-msgstr ""
+msgstr "Em um mesmo bloco contínuo de soma, NÃO é permitido repetir o mesmo número."
+
+#: src/components/layout/PageLayout.tsx:102
+msgid "Encender consola"
+msgstr "Ligar console"
 
 #: src/games/registry.ts:56
 msgid "Encuentra la flota de barcos escondida en el océano usando pistas numéricas."
 msgstr "Encontre a frota de navios escondida no oceano usando dicas numéricas."
 
-#: src/games/battleships/Battleships.tsx:76
+#: src/games/battleships/Battleships.tsx:83
 msgid "Encuentra la flota enemiga escondida en el océano."
-msgstr ""
+msgstr "Encontre a frota inimiga escondida no oceano."
 
-#: src/games/battleships/Battleships.tsx:28
+#: src/games/sudoku/Sudoku.tsx:234
+msgid "ERRORES:"
+msgstr "ERROS:"
+
+#: src/games/battleships/Battleships.tsx:35
 msgid "ESTADO DE LA FLOTA"
-msgstr ""
+msgstr "STATUS DA FROTA"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:261
+#: src/pages/HomePage.tsx:294
 msgid "ESTADO: EN DESARROLLO"
-msgstr "ESTADO: EN DESARROLLO"
+msgstr "STATUS: EM DESENVOLVIMENTO"
 
-#: src/pages/HomePage.tsx:261
-#~ msgid "ESTADO: EN DESARROLLO"
-#~ msgstr ""
-
-#: src/games/battleships/Battleships.tsx:156
-#: src/games/bridges/Bridges.tsx:79
-#: src/games/train-tracks/TrainTracks.tsx:106
+#: src/games/battleships/Battleships.tsx:164
+#: src/games/bridges/Bridges.tsx:96
+#: src/games/minesweeper/Minesweeper.tsx:160
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:123
+#: src/games/sudoku/Sudoku.tsx:198
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:116
 msgid "Experto"
-msgstr ""
+msgstr "Especialista"
 
-#: src/games/battleships/Battleships.tsx:154
-#: src/games/bridges/Bridges.tsx:77
-#: src/games/train-tracks/TrainTracks.tsx:104
+#: src/games/battleships/Battleships.tsx:162
+#: src/games/bridges/Bridges.tsx:94
+#: src/games/minesweeper/Minesweeper.tsx:158
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:121
+#: src/games/sudoku/Sudoku.tsx:196
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:114
 msgid "Fácil"
-msgstr ""
+msgstr "Fácil"
 
-#: src/pages/HomePage.tsx:72
+#: src/components/game-shared/GameHeader.tsx:162
+msgid "Generar nuevo nivel"
+msgstr "Gerar novo nível"
+
+#: src/games/sudoku/Sudoku.tsx:462
+msgid "Has cometido 3 errores de precisión. El sistema se ha bloqueado por seguridad."
+msgstr "Você cometeu 3 erros de precisão. O sistema foi bloqueado por segurança."
+
+#: src/games/minesweeper/Minesweeper.tsx:319
+msgid "Has pisado una mina activa. El terreno ha colapsado y la cabina se ha cerrado."
+msgstr "Você pisou em uma mina ativa. O terreno colapsou e a cabine foi selada."
+
+#: src/components/game-shared/GameHeader.tsx:126
+msgid "Información del juego"
+msgstr "Informações do jogo"
+
+#: src/components/ui/ErrorBoundary.tsx:117
+msgid "INTENTAR DE NUEVO"
+msgstr "TENTAR NOVAMENTE"
+
+#: src/pages/HomePage.tsx:101
 msgid "Introduce un cartucho digital para cargar el puzzle. Todo el progreso se autoguarda en el chasis de la consola."
 msgstr "Insira um cartucho digital para carregar o quebra-cabeça. Todo o progresso é salvo."
 
@@ -173,93 +352,198 @@ msgstr "Insira um cartucho digital para carregar o quebra-cabeça. Todo o progre
 msgid "Kakuro"
 msgstr "Kakuro"
 
-#: src/games/kakuro/Kakuro.tsx:26
+#: src/pages/NotFoundPage.tsx:33
+msgid "La página o juego que buscas no existe."
+msgstr "A página ou jogo que você procura não existe."
+
+#: src/games/kakuro/Kakuro.tsx:27
 msgid "La suma de cada bloque debe coincidir con la pista dada."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:31
-msgid "La vía no puede cruzarse a sí misma ni ramificarse."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:33
-msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:83
-msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:82
-msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:29
-msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:28
-msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:155
-#: src/games/bridges/Bridges.tsx:78
-#: src/games/train-tracks/TrainTracks.tsx:105
-msgid "Medio"
-msgstr ""
+msgstr "A soma de cada bloco deve coincidir com a pista dada."
 
 #: src/games/train-tracks/TrainTracks.tsx:32
+msgid "La vía no puede cruzarse a sí misma ni ramificarse."
+msgstr "O trilho não pode se cruzar nem se ramificar."
+
+#: src/games/slitherlink/Slitherlink.tsx:45
+msgid "Las celdas vacías (sin número) pueden tener cualquier cantidad de líneas a su alrededor."
+msgstr "Células vazias (sem número) podem ter qualquer quantidade de linhas ao redor."
+
+#: src/games/kakuro/Kakuro.tsx:34
+msgid "Las pistas diagonales indican sumas horizontales (arriba a la derecha) o verticales (abajo a la izquierda)."
+msgstr "As pistas diagonais indicam somas horizontais (acima à direita) ou verticais (abaixo à esquerda)."
+
+#: src/games/sudoku/Sudoku.tsx:61
+msgid "Las pistas iniciales fijadas por el sistema (números grises) están bloqueadas y no se pueden modificar o borrar."
+msgstr "As pistas iniciais fixadas pelo sistema (números cinza) são bloqueadas e não podem ser alteradas ou apagadas."
+
+#: src/games/battleships/Battleships.tsx:90
+msgid "Los barcos NUNCA pueden tocarse entre sí, ni siquiera en diagonal."
+msgstr "Os navios NUNCA podem se tocar, nem mesmo na diagonal."
+
+#: src/games/battleships/Battleships.tsx:89
+msgid "Los números indican cuántos fragmentos de barco hay EXACTAMENTE en esa fila o columna."
+msgstr "Os números indicam EXATAMENTE quantos fragmentos de navio existem nessa linha ou coluna."
+
+#: src/games/bridges/Bridges.tsx:30
+msgid "Los puentes no pueden cruzarse entre sí ni pasar sobre otra isla."
+msgstr "As pontes não podem se cruzar nem passar por cima de outra ilha."
+
+#: src/games/bridges/Bridges.tsx:29
+msgid "Los puentes solo pueden ser rectos (horizontales o verticales)."
+msgstr "As pontes só podem ser retas (horizontais ou verticais)."
+
+#: src/games/minesweeper/Minesweeper.tsx:43
+msgid "Mecánicas y Pistas"
+msgstr "Mecânicas e Pistas"
+
+#: src/games/battleships/Battleships.tsx:163
+#: src/games/bridges/Bridges.tsx:95
+#: src/games/minesweeper/Minesweeper.tsx:159
+#: src/games/minesweeper/Minesweeper.tsx:174
+#: src/games/slitherlink/Slitherlink.tsx:122
+#: src/games/sudoku/Sudoku.tsx:197
+#: src/games/sudoku/Sudoku.tsx:212
+#: src/games/train-tracks/TrainTracks.tsx:115
+msgid "Medio"
+msgstr "Médio"
+
+#: src/games/minesweeper/components/ControlPanel.tsx:40
+msgid "MINAS / BANDERAS"
+msgstr "MINAS / BANDEIRAS"
+
+#: src/components/layout/Footer.tsx:32
+msgid "NEON POWERED"
+msgstr "NEON POWERED"
+
+#: src/games/train-tracks/TrainTracks.tsx:33
 msgid "No pueden quedar tramos sueltos o vías muertas."
-msgstr ""
+msgstr "Não podem restar trechos soltos ou trilhos sem saída."
 
 #: src/games/registry.ts:109
 msgid "Nonogramas"
-msgstr ""
+msgstr "Nonogramas"
 
-#: src/games/battleships/Battleships.tsx:74
-#: src/games/bridges/Bridges.tsx:21
-#: src/games/kakuro/Kakuro.tsx:23
-#: src/games/train-tracks/TrainTracks.tsx:22
+#: src/games/sudoku/components/VirtualNumpad.tsx:67
+msgid "NOTAS"
+msgstr "NOTAS"
+
+#: src/games/sudoku/Sudoku.tsx:66
+msgid "Notas (Lápiz)"
+msgstr "Notas (Lápis)"
+
+#: src/games/minesweeper/Minesweeper.tsx:412
+#: src/games/sudoku/Sudoku.tsx:555
+msgid "NUEVO TABLERO"
+msgstr "NOVO TABULEIRO"
+
+#: src/games/battleships/Battleships.tsx:81
+#: src/games/bridges/Bridges.tsx:22
+#: src/games/kakuro/Kakuro.tsx:24
+#: src/games/minesweeper/Minesweeper.tsx:37
+#: src/games/slitherlink/Slitherlink.tsx:35
+#: src/games/sudoku/Sudoku.tsx:46
+#: src/games/train-tracks/TrainTracks.tsx:23
 msgid "Objetivo"
-msgstr ""
+msgstr "Objetivo"
 
-#: src/games/bridges/Bridges.tsx:30
+#: src/components/layout/PageLayout.tsx:57
+msgid "OFFLINE"
+msgstr "OFFLINE"
+
+#: src/components/game-shared/GameHeader.tsx:144
+msgid "Pista"
+msgstr "Dica"
+
+#: src/games/minesweeper/Minesweeper.tsx:50
+msgid "Primer Toque Seguro"
+msgstr "Primeiro Toque Seguro"
+
+#: src/games/bridges/Bridges.tsx:31
 msgid "Puedes poner un máximo de 2 puentes entre las mismas dos islas."
-msgstr ""
+msgstr "Você pode colocar no máximo 2 pontes entre as mesmas duas ilhas."
 
-#: src/games/kakuro/Kakuro.tsx:25
+#: src/games/minesweeper/Minesweeper.tsx:213
+msgid "Puedes usar el mouse (izq: excavar, der: bandera) o teclado: Barra Espaciadora para pistas y \"R\" para reiniciar."
+msgstr "Use o mouse (esq: escavar, dir: bandeira) ou teclado: Barra de Espaço para dicas e \"R\" para reiniciar."
+
+#: src/games/sudoku/Sudoku.tsx:356
+msgid "Puedes usar el teclado físico: del 1 al 9, 0 o Retroceso para borrar, y la tecla \"N\" para Notas."
+msgstr "Você pode usar o teclado físico: 1 a 9, 0 ou Backspace para apagar, e a tecla \"N\" para Notas."
+
+#: src/components/layout/PageLayout.tsx:73
+msgid "PWR OK"
+msgstr "PWR OK"
+
+#: src/games/slitherlink/Slitherlink.tsx:218
+#: src/games/sudoku/Sudoku.tsx:340
+msgid "REHACER"
+msgstr "REFAZER"
+
+#: src/components/game-shared/VictoryScreen.tsx:258
+msgid "REINICIAR"
+msgstr "REINICIAR"
+
+#: src/components/game-shared/GameHeader.tsx:179
+msgid "Reiniciar tablero"
+msgstr "Reiniciar tabuleiro"
+
+#: src/games/minesweeper/Minesweeper.tsx:387
+#: src/games/sudoku/Sudoku.tsx:530
+msgid "REINTENTAR TABLERO"
+msgstr "TENTAR TABULEIRO DE NOVO"
+
+#: src/games/kakuro/Kakuro.tsx:26
 msgid "Rellena las casillas blancas con números del 1 al 9."
-msgstr ""
+msgstr "Preencha as casas brancas com números de 1 a 9."
 
-#: src/games/bridges/Bridges.tsx:39
+#: src/games/bridges/Bridges.tsx:40
 msgid "Repite la misma conexión para convertir el puente en DOBLE (rombo central)."
-msgstr ""
+msgstr "Repita a mesma conexão para transformar a ponte em DUPLA (losango central)."
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Repite la misma conexión para puente doble."
-msgstr ""
+msgstr "Repita a mesma conexão para ponte dupla."
 
-#: src/games/battleships/Battleships.tsx:80
-#: src/games/bridges/Bridges.tsx:25
-#: src/games/kakuro/Kakuro.tsx:30
-#: src/games/train-tracks/TrainTracks.tsx:28
+#: src/games/battleships/Battleships.tsx:87
+#: src/games/bridges/Bridges.tsx:26
+#: src/games/kakuro/Kakuro.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:41
+#: src/games/sudoku/Sudoku.tsx:59
+#: src/games/train-tracks/TrainTracks.tsx:29
 msgid "Restricciones"
-msgstr ""
+msgstr "Restrições"
 
 #: src/games/registry.ts:110
 msgid "Revela la imagen oculta coloreando las celdas según los números del borde."
-msgstr ""
+msgstr "Revele a imagem oculta colorindo as células de acordo com os números na borda."
 
-#: src/games/kakuro/Kakuro.tsx:187
+#: src/games/kakuro/Kakuro.tsx:190
 msgid "Selecciona una casilla y usa el teclado o los botones para introducir un número del 1 al 9."
-msgstr ""
+msgstr "Selecione uma casa e use o teclado ou os botões para inserir um número de 1 a 9."
 
-#: src/games/bridges/Bridges.tsx:113
+#: src/games/bridges/Bridges.tsx:123
 msgid "Selecciona una isla y luego otra en línea recta para crear un puente."
-msgstr ""
+msgstr "Selecione uma ilha e depois outra em linha reta para criar uma ponte."
 
 #: src/components/ui/ConsoleHeader.tsx:14
 msgid "SELECCIONAR CARTUCHO"
 msgstr "SELECIONAR CARTUCHO"
+
+#: src/components/ui/LanguageSelector.tsx:39
+msgid "Seleccionar idioma"
+msgstr "Selecionar idioma"
+
+#: src/games/minesweeper/Minesweeper.tsx:46
+msgid "Si la celda no tiene minas vecinas, se quedará en blanco y provocará una propagación automática revelando las celdas seguras contiguas."
+msgstr "Se a célula não tiver minas vizinhas, ficará em branco e abrirá automaticamente as células seguras vizinhas."
+
+#: src/games/slitherlink/Slitherlink.tsx:44
+msgid "Si una casilla tiene un \"0\", significa que ninguno de sus cuatro lados puede tener una línea."
+msgstr "Se uma casa tiver um \"0\", significa que nenhum dos seus quatro lados pode ter uma linha."
+
+#: src/components/game-shared/VictoryScreen.tsx:230
+msgid "SIGUIENTE PUZZLE"
+msgstr "PRÓXIMO QUEBRA-CABEÇA"
 
 #: src/games/registry.ts:82
 msgid "Slitherlink"
@@ -267,74 +551,119 @@ msgstr "Slitherlink"
 
 #: src/games/registry.ts:91
 msgid "Sudoku"
-msgstr ""
+msgstr "Sudoku"
 
-#: src/games/battleships/Battleships.tsx:91
+#: src/components/game-shared/VictoryScreen.tsx:184
+msgid "TIEMPO REGISTRADO"
+msgstr "TEMPO REGISTRADO"
+
+#: src/games/minesweeper/Minesweeper.tsx:345
+#: src/games/sudoku/Sudoku.tsx:488
+msgid "TIEMPO TRANSCURRIDO"
+msgstr "TEMPO DECORRIDO"
+
+#: src/games/battleships/Battleships.tsx:216
+msgid "Toca celdas vacías para ciclar entre: Agua (ola) → Barco → Vacío. Los barcos no pueden tocarse entre sí."
+msgstr "Toque células vazias para alternar: Água (onda) → Navio → Vazio. Os navios não podem se tocar."
+
+#: src/games/train-tracks/TrainTracks.tsx:154
+msgid "Toca celdas vacías para ciclar entre: Vía → Bloqueado (X) → Vacío. Dibuja una línea continua de A a B."
+msgstr "Toque células vazias para alternar: Trilho → Bloqueado (X) → Vazio. Desenhe uma linha contínua de A a B."
+
+#: src/games/slitherlink/Slitherlink.tsx:53
+msgid "Toca de nuevo para colocar una \"X\", marcando con certeza que por ahí no pasa el circuito."
+msgstr "Toque novamente para colocar um \"X\", marcando com certeza que o circuito não passa por ali."
+
+#: src/games/battleships/Battleships.tsx:98
 msgid "Toca de nuevo para marcarla como BARCO (pieza encontrada)."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:39
-msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:38
-msgid "Toca otra isla en línea recta para crear un puente entre ambas."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:39
-msgid "Toca una celda blanca para seleccionarla."
-msgstr ""
-
-#: src/games/train-tracks/TrainTracks.tsx:38
-msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:90
-msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
-msgstr ""
-
-#: src/games/bridges/Bridges.tsx:37
-msgid "Toca una isla para seleccionarla (se iluminará el borde)."
-msgstr ""
-
-#: src/games/battleships/Battleships.tsx:92
-msgid "Toca una tercera vez para dejarla vacía de nuevo."
-msgstr ""
+msgstr "Toque novamente para marcá-la como NAVIO (peça encontrada)."
 
 #: src/games/train-tracks/TrainTracks.tsx:40
-msgid "Toca una tercera vez para volver a dejarla vacía."
-msgstr ""
+msgid "Toca de nuevo para marcarla con una \"X\" (celda bloqueada/prohibida)."
+msgstr "Toque novamente para marcá-la com um \"X\" (célula bloqueada/proibida)."
 
-#: src/games/bridges/Bridges.tsx:31
+#: src/games/slitherlink/Slitherlink.tsx:235
+msgid "Toca los bordes para trazar el bucle. Cíclico: Línea → Bloqueo (X) → Vacío."
+msgstr "Toque nas bordas para traçar o loop. Ciclo: Linha → Bloqueio (X) → Vazio."
+
+#: src/games/bridges/Bridges.tsx:39
+msgid "Toca otra isla en línea recta para crear un puente entre ambas."
+msgstr "Toque em outra ilha em linha reta para criar uma ponte entre ambas."
+
+#: src/games/slitherlink/Slitherlink.tsx:52
+msgid "Toca un borde vacío para trazar una línea (la valla)."
+msgstr "Toque em uma borda vazia para traçar uma linha (a cerca)."
+
+#: src/games/kakuro/Kakuro.tsx:40
+msgid "Toca una celda blanca para seleccionarla."
+msgstr "Toque em uma célula branca para selecioná-la."
+
+#: src/games/train-tracks/TrainTracks.tsx:39
+msgid "Toca una celda vacía para colocar un trozo de vía. (Se orientará automáticamente)."
+msgstr "Toque em uma célula vazia para colocar um trilho. (Orienta-se automaticamente)."
+
+#: src/games/battleships/Battleships.tsx:97
+msgid "Toca una celda vacía para marcarla con AGUA (celda segura)."
+msgstr "Toque em uma célula vazia para marcá-la como ÁGUA (célula segura)."
+
+#: src/games/bridges/Bridges.tsx:38
+msgid "Toca una isla para seleccionarla (se iluminará el borde)."
+msgstr "Toque em uma ilha para selecioná-la (a borda acenderá)."
+
+#: src/games/slitherlink/Slitherlink.tsx:54
+msgid "Toca una tercera vez para dejar el borde vacío de nuevo."
+msgstr "Toque uma terceira vez para deixar a borda vazia novamente."
+
+#: src/games/battleships/Battleships.tsx:99
+msgid "Toca una tercera vez para dejarla vacía de nuevo."
+msgstr "Toque uma terceira vez para deixá-la vazia novamente."
+
+#: src/games/train-tracks/TrainTracks.tsx:41
+msgid "Toca una tercera vez para volver a dejarla vacía."
+msgstr "Toque uma terceira vez para deixá-la vazia novamente."
+
+#: src/games/bridges/Bridges.tsx:32
 msgid "Todas las islas deben quedar conectadas en un solo grupo."
-msgstr ""
+msgstr "Todas as ilhas devem ficar conectadas em um único grupo."
 
 #. js-lingui-explicit-id
 #: src/games/registry.ts:46
 msgid "Train Tracks"
 msgstr "Train Tracks"
 
-#: src/games/registry.ts:46
-#~ msgid "Train Tracks"
-#~ msgstr "Train Tracks"
-
-#: src/games/bridges/Bridges.tsx:40
+#: src/games/bridges/Bridges.tsx:41
 msgid "Una tercera vez borrará los puentes entre esas dos islas."
-msgstr ""
+msgstr "Uma terceira vez removerá as pontes entre essas duas ilhas."
+
+#: src/games/sudoku/Sudoku.tsx:68
+msgid "Usa el botón de \"Notas\" para alternar el modo borrador. Cuando esté activo, podrás colocar posibles candidatos en miniatura en las esquinas de cada casilla vacía."
+msgstr "Use o botão \"Notas\" para alternar o modo rascunho. Quando ativo, você pode colocar candidatos em miniatura nos cantos de cada casa vazia."
+
+#: src/games/kakuro/Kakuro.tsx:42
+msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
+msgstr "Use o botão de apagar (ou Backspace) para esvaziar uma célula."
 
 #: src/games/kakuro/Kakuro.tsx:41
-msgid "Usa el botón de borrar (o Backspace) para vaciar una celda."
-msgstr ""
-
-#: src/games/kakuro/Kakuro.tsx:40
 msgid "Usa el teclado numérico en pantalla o el físico para introducir números."
-msgstr ""
+msgstr "Use o teclado numérico na tela ou o teclado físico para inserir números."
+
+#: src/games/sudoku/Sudoku.tsx:52
+msgid "Vidas y Errores"
+msgstr "Vidas e Erros"
+
+#: src/components/game-shared/GameHeader.tsx:63
+#: src/pages/NotFoundPage.tsx:48
+msgid "Volver al inicio"
+msgstr "Voltar ao início"
+
+#: src/components/game-shared/VictoryScreen.tsx:283
+#: src/components/ui/ErrorBoundary.tsx:145
+#: src/games/minesweeper/Minesweeper.tsx:437
+#: src/games/sudoku/Sudoku.tsx:580
+msgid "VOLVER AL INICIO"
+msgstr "VOLTAR AO INÍCIO"
 
 #. js-lingui-explicit-id
-#: src/pages/HomePage.tsx:264
+#: src/pages/HomePage.tsx:307
 msgid "WINS"
 msgstr "WINS"
-
-#: src/pages/HomePage.tsx:264
-#~ msgid "WINS"
-#~ msgstr "WINS"

@@ -1,4 +1,4 @@
-import { KakuroPuzzle, KakuroCell } from './types'
+import { type KakuroPuzzle, type KakuroCell, type CellType } from './types'
 
 function shuffle<T>(array: T[]): T[] {
   const newArr = [...array]
@@ -18,7 +18,7 @@ export function getSizeForDifficulty(difficulty: string): number {
 }
 
 // Validar que un layout es legal para Kakuro (sin bloques de 1, sin >9, conectado)
-function isValidLayout(layout: string[][], size: number): boolean {
+function isValidLayout(layout: CellType[][], size: number): boolean {
   let whiteCount = 0
   let firstWhite: number[] | null = null
 
@@ -81,8 +81,8 @@ function isValidLayout(layout: string[][], size: number): boolean {
 }
 
 // Genera un patron procedural simetrico, aleatorio y 100% legal
-function generateProceduralLayout(size: number): string[][] {
-  const layout = Array.from({ length: size }, () => Array(size).fill('empty'))
+function generateProceduralLayout(size: number): CellType[][] {
+  const layout: CellType[][] = Array.from({ length: size }, () => Array<CellType>(size).fill('empty'))
   
   if (size === 6) {
     for (let r = 1; r < size; r++) {
@@ -164,7 +164,7 @@ function generateProceduralLayout(size: number): string[][] {
 }
 
 // Obtener los bloques actuales para validar durante el backtracking
-function getBlocksForCell(layout: string[][], grid: number[][], r: number, c: number) {
+function getBlocksForCell(layout: CellType[][], grid: number[][], r: number, c: number) {
   const horizontal: number[] = []
   const vertical: number[] = []
 
@@ -185,7 +185,7 @@ function getBlocksForCell(layout: string[][], grid: number[][], r: number, c: nu
   return { horizontal, vertical }
 }
 
-function solveLayout(layout: string[][], grid: number[][], r: number, c: number, size: number, state: { iterations: number }): boolean {
+function solveLayout(layout: CellType[][], grid: number[][], r: number, c: number, size: number, state: { iterations: number }): boolean {
   if (state.iterations > 100000) return false // Evitar cuelgues
   state.iterations++
 
@@ -222,35 +222,41 @@ function solveLayout(layout: string[][], grid: number[][], r: number, c: number,
 export function generatePuzzle(difficulty: string): KakuroPuzzle {
   const size = getSizeForDifficulty(difficulty)
   
-  let layout: string[][] = []
+  let layout: CellType[][] = []
   let grid: number[][] = []
   let solved = false
   let attempts = 0
-  
+
   // Generar un layout valido proceduralmente y resolverlo
   while (!solved && attempts < 20) {
     attempts++
     layout = generateProceduralLayout(size)
-    grid = Array.from({ length: size }, () => Array(size).fill(0))
+    grid = Array.from({ length: size }, () => Array<number>(size).fill(0))
     solved = solveLayout(layout, grid, 0, 0, size, { iterations: 0 })
   }
 
   if (!solved) {
-    console.error("No se pudo generar Kakuro procedural - Fallback");
-    // Fallback de emergencia
-    layout = Array.from({ length: size }, () => Array(size).fill('empty'))
-    layout[1][1] = 'playable'; layout[1][2] = 'playable'
-    grid = Array.from({ length: size }, () => Array(size).fill(0))
-    grid[1][1] = 1; grid[1][2] = 2
+    console.error('No se pudo generar Kakuro procedural - Fallback')
+    // Fallback de emergencia: cuadrado 2x2 valido (todas las filas y columnas tienen longitud >= 2)
+    layout = Array.from({ length: size }, () => Array<CellType>(size).fill('empty'))
+    layout[1][1] = 'playable'
+    layout[1][2] = 'playable'
+    layout[2][1] = 'playable'
+    layout[2][2] = 'playable'
+    grid = Array.from({ length: size }, () => Array<number>(size).fill(0))
+    grid[1][1] = 1
+    grid[1][2] = 2
+    grid[2][1] = 3
+    grid[2][2] = 4
   }
 
   // Convertir layout a celdas
-  const cells: KakuroCell[][] = Array.from({ length: size }, (_, r) => 
+  const cells: KakuroCell[][] = Array.from({ length: size }, (_, r) =>
     Array.from({ length: size }, (_, c) => ({
       id: `cell-${r}-${c}`,
       row: r,
       col: c,
-      type: layout[r][c] as any,
+      type: layout[r][c],
     }))
   )
 

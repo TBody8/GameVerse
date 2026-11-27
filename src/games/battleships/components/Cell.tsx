@@ -1,6 +1,6 @@
 import { type CellState } from '../logic/types'
 import ShipPiece from './ShipPiece'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, type KeyboardEvent } from 'react'
 import { gsap } from 'gsap'
 import { playTick, playBlock } from '@/utils/audio'
 
@@ -19,19 +19,22 @@ export default function Cell({ row, col, state, grid, isFixed, isHinted, isInval
   const cellRef = useRef<SVGGElement>(null)
 
   useEffect(() => {
-    if (isHinted && cellRef.current) {
+    if (!isHinted || !cellRef.current) return
+
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline()
       tl.fromTo(
         cellRef.current,
         { opacity: 0, scale: 0.8 },
         { opacity: 1, scale: 1.1, duration: 0.3, ease: 'power2.out' }
-      )
-      .to(cellRef.current, {
+      ).to(cellRef.current, {
         scale: 1,
         duration: 0.5,
-        ease: 'elastic.out(1.2, 0.5)'
+        ease: 'elastic.out(1.2, 0.5)',
       })
-    }
+    }, cellRef)
+
+    return () => ctx.revert()
   }, [isHinted])
 
   const handleClick = () => {
@@ -55,10 +58,22 @@ export default function Cell({ row, col, state, grid, isFixed, isHinted, isInval
     onClick()
   }
 
+  const handleKeyDown = (e: KeyboardEvent<SVGGElement>) => {
+    if (isFixed) return
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   return (
     <g
       ref={cellRef}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role={isFixed ? undefined : 'button'}
+      tabIndex={isFixed ? undefined : 0}
+      aria-label={`Row ${row + 1}, Column ${col + 1}: ${state}${isFixed ? ' (fixed)' : ''}`}
       style={{ cursor: isFixed ? 'default' : 'pointer', transformOrigin: `${col * 100 + 50}px ${row * 100 + 50}px` }}
     >
       <rect

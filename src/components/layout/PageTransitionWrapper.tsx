@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useRef, type ReactNode } from 'react'
+import { createContext, useContext, useState, useRef, useEffect, type ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import { gsap } from 'gsap'
 import { playSwooshSound } from '@/utils/audio'
@@ -24,61 +24,85 @@ export function PageTransitionProvider({ children }: PageTransitionProviderProps
   const [location, setLocation] = useLocation()
   const [isTransitioning, setIsTransitioning] = useState(false)
   const overlayRef = useRef<HTMLDivElement>(null)
+  const timelineRef = useRef<gsap.core.Timeline | null>(null)
+  const entryTweenRef = useRef<gsap.core.Tween | null>(null)
+  const raf1Ref = useRef<number | null>(null)
+  const raf2Ref = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      timelineRef.current?.kill()
+      entryTweenRef.current?.kill()
+      if (raf1Ref.current !== null) cancelAnimationFrame(raf1Ref.current)
+      if (raf2Ref.current !== null) cancelAnimationFrame(raf2Ref.current)
+      document.body.style.setProperty('--flicker-speed', '0.15s')
+    }
+  }, [])
 
   const navigateWithTransition = (to: string) => {
     if (isTransitioning || location === to) return
+
+    const screen = document.querySelector('.handheld-bezel') as HTMLElement | null
+    if (!screen) {
+      setLocation(to)
+      return
+    }
+
     setIsTransitioning(true)
 
     // Reproducir swoosh de consola warp
     playSwooshSound()
 
-    const screen = document.querySelector('.handheld-bezel') as HTMLElement
     const overlay = overlayRef.current
 
     // Acelerar parpadeo de scanline CRT sutilmente de fondo
     document.body.style.setProperty('--flicker-speed', '0.04s')
 
-    if (screen) {
-      // Hardware acceleration hint
-      screen.style.willChange = 'transform, filter, opacity'
-    }
+    // Hardware acceleration hint (GPU-only properties)
+    screen.style.willChange = 'transform, opacity'
 
     const isGoingBack = to === '/'
-    
+
     // Configurar la escala de salida y entrada según la inercia del movimiento
-    const exitScale = isGoingBack ? 0.04 : 3.5
-    const entryStartScale = isGoingBack ? 0.4 : 1.08
+    const exitScale = isGoingBack ? 0.88 : 1.15
+    const entryStartScale = isGoingBack ? 0.94 : 1.05
+
+    timelineRef.current?.kill()
+    entryTweenRef.current?.kill()
+    if (raf1Ref.current !== null) cancelAnimationFrame(raf1Ref.current)
+    if (raf2Ref.current !== null) cancelAnimationFrame(raf2Ref.current)
 
     const tl = gsap.timeline({
       onComplete: () => {
         // Actualizar la ruta real de wouter
         setLocation(to)
-        
+
         // Dar tiempo a React para montar la nueva ruta (evitar Jank)
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            const newScreen = document.querySelector('.handheld-bezel') as HTMLElement
-            if (newScreen) {
-              newScreen.style.willChange = 'transform, filter, opacity'
+        raf1Ref.current = requestAnimationFrame(() => {
+          raf2Ref.current = requestAnimationFrame(() => {
+            const newScreen = document.querySelector('.handheld-bezel') as HTMLElement | null
+            if (!newScreen) {
+              setIsTransitioning(false)
+              document.body.style.setProperty('--flicker-speed', '0.15s')
+              return
             }
 
-            // Fase de llegada: zoom desde atrás (warp in) o desde el frente (warp out)
-            gsap.fromTo(
-              '.handheld-bezel',
-              { scale: entryStartScale, filter: 'blur(10px)' },
+            newScreen.style.willChange = 'transform, opacity'
+
+            // Fase de llegada: GPU-only transform + opacity
+            entryTweenRef.current = gsap.fromTo(
+              newScreen,
+              { scale: entryStartScale, opacity: 0 },
               {
                 scale: 1,
-                filter: 'blur(0px)',
-                duration: 0.5,
+                opacity: 1,
+                duration: 0.4,
                 ease: 'power2.out',
-                clearProps: 'all',
+                clearProps: 'transform,opacity',
                 onComplete: () => {
                   setIsTransitioning(false)
-                  document.body.style.setProperty('--flicker-speed', '0.15s') // Resetear parpadeo CRT
-                  const finalScreen = document.querySelector('.handheld-bezel') as HTMLElement
-                  if (finalScreen) {
-                    finalScreen.style.willChange = 'auto'
-                  }
+                  document.body.style.setProperty('--flicker-speed', '0.15s')
+                  newScreen.style.willChange = 'auto'
                 },
               }
             )
@@ -87,32 +111,34 @@ export function PageTransitionProvider({ children }: PageTransitionProviderProps
       },
     })
 
-    // Animación de salida: Zoom masivo + Desenfoque sutil (efecto warp de ida o de vuelta)
-    tl.to('.handheld-bezel', {
-      scale: isGoingBack ? 1.02 : 0.98, // Ligero retroceso de compresión antes del disparo
-      filter: 'blur(4px)',
-      duration: 0.2,
+    timelineRef.current = tl
+
+    // Animación de salida: compresión + zoom + opacity (solo GPU)
+    tl.to(screen, {
+      scale: isGoingBack ? 1.02 : 0.98,
+      duration: 0.15,
       ease: 'power2.in',
-    })
-    .to('.handheld-bezel', {
+    }).to(screen, {
       scale: exitScale,
-      filter: 'blur(16px)',
       opacity: 0,
-      duration: 0.45,
+      duration: 0.35,
       ease: isGoingBack ? 'power3.inOut' : 'power3.in',
     })
-    .fromTo(
-      overlay,
-      { opacity: 0 },
-      {
-        opacity: 1,
-        backgroundColor: 'rgba(5, 150, 105, 0.2)', // Destello esmeralda rápido
-        duration: 0.2,
-        yoyo: true,
-        repeat: 1,
-      },
-      '-=0.35'
-    )
+
+    if (overlay) {
+      tl.fromTo(
+        overlay,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          backgroundColor: 'rgba(5, 150, 105, 0.2)',
+          duration: 0.18,
+          yoyo: true,
+          repeat: 1,
+        },
+        '-=0.28'
+      )
+    }
   }
 
   return (

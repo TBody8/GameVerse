@@ -18,6 +18,27 @@ export default defineConfig({
                 ],
                 runtimeCaching: [
                     {
+                        urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+                        handler: 'StaleWhileRevalidate',
+                        options: {
+                            cacheName: 'google-fonts-stylesheets',
+                        },
+                    },
+                    {
+                        urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+                        handler: 'CacheFirst',
+                        options: {
+                            cacheName: 'google-fonts-webfonts',
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                            expiration: {
+                                maxEntries: 30,
+                                maxAgeSeconds: 365 * 24 * 60 * 60,
+                            },
+                        },
+                    },
+                    {
                         urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/i,
                         handler: 'CacheFirst',
                         options: {
@@ -35,7 +56,7 @@ export default defineConfig({
                 short_name: 'GameVerse',
                 description: 'Puzzles y juegos de lógica. Juega en cualquier lugar.',
                 theme_color: '#059669',
-                background_color: '#F7F6F3',
+                background_color: '#060907',
                 display: 'standalone',
                 start_url: '/',
                 icons: [

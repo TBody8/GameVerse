@@ -3,25 +3,35 @@ import Header from './Header'
 import Footer from './Footer'
 import { useBattery } from '@/hooks/useBattery'
 import { playBootSound } from '@/utils/audio'
-import { Power } from '@phosphor-icons/react'
+import { Power, Lightning } from '@phosphor-icons/react'
+import { t } from '@lingui/macro'
 
 interface PageLayoutProps {
   children: ReactNode
 }
 
+function readPoweredState(): boolean {
+  try {
+    return sessionStorage.getItem('gameverse_powered') === 'true'
+  } catch {
+    return false
+  }
+}
+
 export default function PageLayout({ children }: PageLayoutProps) {
   const batteryLevel = useBattery()
-  
+
   // Guardar el estado de encendido en el estado para requerir un primer tap interactivo (evita bloqueo de audio del navegador)
-  const [isPoweredOn, setIsPoweredOn] = useState(() => {
-    // Si ya interactuó en esta pestaña, mantén la consola encendida
-    return sessionStorage.getItem('gameverse_powered') === 'true'
-  })
-  
+  const [isPoweredOn, setIsPoweredOn] = useState(readPoweredState)
+
   const [bootClass, setBootClass] = useState('')
 
   const handlePowerOn = () => {
-    sessionStorage.setItem('gameverse_powered', 'true')
+    try {
+      sessionStorage.setItem('gameverse_powered', 'true')
+    } catch {
+      // sessionStorage no disponible
+    }
     setIsPoweredOn(true)
     playBootSound()
     setBootClass('boot-flicker')
@@ -44,11 +54,24 @@ export default function PageLayout({ children }: PageLayoutProps) {
           <span className="hardware-title-desktop">[ GAMEVERSE CONSOLE OS V1.0.0 ]</span>
           <span className="hardware-title-mobile">[ GV-OS V1.0 ]</span>
           <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
-            <span>● OFFLINE</span>
-            <span style={{ color: 'var(--color-accent-text)', textShadow: 'var(--shadow-neon-text)' }}>
-              {batteryLevel.isSupported
-                ? `● ${batteryLevel.level}%${batteryLevel.isCharging ? ' ⚡' : ''}`
-                : '● PWR OK'}
+            <span>● {t`OFFLINE`}</span>
+            <span
+              style={{
+                color: 'var(--color-accent-text)',
+                textShadow: 'var(--shadow-neon-text)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+              }}
+            >
+              {batteryLevel.isSupported ? (
+                <>
+                  <span>● {batteryLevel.level}%</span>
+                  {batteryLevel.isCharging && <Lightning size={10} weight="fill" aria-hidden="true" />}
+                </>
+              ) : (
+                <span>● {t`PWR OK`}</span>
+              )}
             </span>
           </div>
         </div>
@@ -56,9 +79,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
         {isPoweredOn ? (
           <>
             <Header />
-            <main className="handheld-main">
-              {children}
-            </main>
+            <main className="handheld-main">{children}</main>
             <Footer />
           </>
         ) : (
@@ -78,6 +99,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
             {/* Botón de Encendido Físico de Neón */}
             <button
               onClick={handlePowerOn}
+              aria-label={t`Encender consola`}
               className="neon-glow-hover"
               style={{
                 width: '74px',
@@ -101,7 +123,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
             >
               <Power size={32} weight="bold" />
             </button>
-            
+
             <span
               className="font-mono text-glow"
               style={{
@@ -113,7 +135,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
                 marginTop: 'var(--space-2)',
               }}
             >
-              [ TOCA PARA ENCENDER ]
+              {t`[ TOCA PARA ENCENDER ]`}
             </span>
           </div>
         )}
